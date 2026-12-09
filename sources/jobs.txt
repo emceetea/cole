@@ -1,0 +1,40 @@
+tmpb/base.ttf|python3 build_font.py ../tmpb/base.ttf 1.0 44 1.05
+tmpb/paut.ttf|PAUTA=4 python3 build_font.py ../tmpb/paut.ttf 1.0 44 1.05
+tmpb/punt.ttf|STYLE=dots python3 build_font.py ../tmpb/punt.ttf 1.0 44 1.05
+tmpb/pautpunt.ttf|STYLE=dots PAUTA=4 python3 build_font.py ../tmpb/pautpunt.ttf 1.0 44 1.05
+tmpb/bold.ttf|python3 build_font.py ../tmpb/bold.ttf 1.0 70 1.05
+tmpb/pautbold.ttf|PAUTA=4 python3 build_font.py ../tmpb/pautbold.ttf 1.0 70 1.05
+tmpb/hueca.ttf|STYLE=hollow WALL=13 python3 build_font.py ../tmpb/hueca.ttf 1.0 100 1.05
+tmpb/inicio.ttf|STYLE=start python3 build_font.py ../tmpb/inicio.ttf 1.0 44 1.05
+tmpb/flechas.ttf|STYLE=arrows python3 build_font.py ../tmpb/flechas.ttf 1.0 44 1.05
+tmpb/media.ttf|STYLE=half python3 build_font.py ../tmpb/media.ttf 1.0 44 1.05
+tmpb/doble.ttf|PAUTA=2 python3 build_font.py ../tmpb/doble.ttf 1.0 44 1.05
+tmpb/lbase.ttf|PAUTA=B python3 build_font.py ../tmpb/lbase.ttf 1.0 44 1.05
+tmpi/base.ttf|MOD=glyphs_imp python3 build_font.py ../tmpi/base.ttf 1.0 44 1.05
+tmpi/bold.ttf|MOD=glyphs_imp python3 build_font.py ../tmpi/bold.ttf 1.0 70 1.05
+tmpi/paut.ttf|MOD=glyphs_imp PAUTA=4 python3 build_font.py ../tmpi/paut.ttf 1.0 44 1.05
+tmpi/pautbold.ttf|MOD=glyphs_imp PAUTA=4 python3 build_font.py ../tmpi/pautbold.ttf 1.0 70 1.05
+tmpi/punt.ttf|MOD=glyphs_imp STYLE=dots python3 build_font.py ../tmpi/punt.ttf 1.0 44 1.05
+tmpi/pautpunt.ttf|MOD=glyphs_imp STYLE=dots PAUTA=4 python3 build_font.py ../tmpi/pautpunt.ttf 1.0 44 1.05
+tmpi/inicio.ttf|MOD=glyphs_imp STYLE=start python3 build_font.py ../tmpi/inicio.ttf 1.0 44 1.05
+tmpi/flechas.ttf|MOD=glyphs_imp STYLE=arrows python3 build_font.py ../tmpi/flechas.ttf 1.0 44 1.05
+tmpi/hueca.ttf|MOD=glyphs_imp STYLE=hollow WALL=13 python3 build_font.py ../tmpi/hueca.ttf 1.0 100 1.05
+tmpi/media.ttf|MOD=glyphs_imp STYLE=half python3 build_font.py ../tmpi/media.ttf 1.0 44 1.05
+tmpi/doble.ttf|MOD=glyphs_imp PAUTA=2 python3 build_font.py ../tmpi/doble.ttf 1.0 44 1.05
+tmpi/lbase.ttf|MOD=glyphs_imp PAUTA=B python3 build_font.py ../tmpi/lbase.ttf 1.0 44 1.05
+tmpn/texto.ttf|FAM=x PEN=80 PAR='{"kx_caps":1.06}' python3 build2.py ../tmpn/texto.ttf
+tmpn/textob.ttf|FAM=x PEN=125 PAR='{"kx_caps":1.06}' python3 build2.py ../tmpn/textob.ttf
+tmpn/serif.ttf|FAM=x PEN=62 SERIF=58 TRACK=24 PAR='{"X":450,"CAPT":662,"A":705,"D":-215,"wl":0.88,"kx_caps":0.98,"g2":true}' python3 build2.py ../tmpn/serif.ttf
+tmpn/serifb.ttf|FAM=x PEN=98 SERIF=62 TRACK=30 PAR='{"X":450,"CAPT":662,"A":705,"D":-215,"wl":0.88,"kx_caps":0.98,"g2":true}' python3 build2.py ../tmpn/serifb.ttf
+tmpn/titular.ttf|FAM=x PEN=120 PAR='{"X":560,"CAPT":760,"A":800,"D":-200,"wl":0.62,"kx_caps":0.62}' python3 build2.py ../tmpn/titular.ttf
+tmpn/plantilla.ttf|FAM=x MODE=stencil PEN=170 GAP=30 PAR='{"X":520,"CAPT":760,"A":780,"D":-200,"kx_caps":1.12,"wl":1.1}' python3 build2.py ../tmpn/plantilla.ttf
+tmpn/fina.ttf|FAM=x PEN=24 PAR='{"X":480,"CAPT":760,"A":780,"D":-220,"kx_caps":0.95}' python3 build2.py ../tmpn/fina.ttf
+tmpn/rotulador.ttf|FAM=x PEN=105 SKEW=13 PAR='{"X":520,"CAPT":760,"A":790,"D":-220,"kx_caps":0.85,"wl":0.9}' python3 build2.py ../tmpn/rotulador.ttf
+tmpn/comic.ttf|FAM=x MODE=comic PEN=120 OUTW=15 SHX=30 SHY=30 SKEW=8 PAR='{"X":540,"CAPT":760,"A":790,"D":-200,"kx_caps":0.8,"wl":0.85}' python3 build2.py ../tmpn/comic.ttf
+tmpn/pincel.ttf|CURVES=0 FAM=x MODE=nib PEN=190 NIBR=0.24 NIBA=40 ROUGH=3.2 STRK=0.9 STRW=0.3 JITTER=4 SKEW=8 PAR='{"X":500,"CAPT":760,"A":800,"D":-220,"kx_caps":0.92}' python3 build2.py ../tmpn/pincel.ttf
+tmpd/albers.ttf|FAM=x MODE=stencil SQ=1 PEN=175 GAP=34 PAR='{"X":520,"CAPT":760,"A":780,"D":-200,"kx_caps":1.15,"wl":1.12}' python3 build2.py ../tmpd/albers.ttf
+tmpd/pinlig.ttf|CURVES=0 FAM=x SET=ligada MODE=nib PEN=120 NIBR=0.3 NIBA=40 ROUGH=2.4 STRK=1.0 STRW=0.25 SKEW=6 PAR='{"X":400,"CAPT":849,"A":846,"D":-457}' python3 build2.py ../tmpd/pinlig.ttf
+tmpd/scar.ttf|CURVES=0 FAM=x MODE=scar PEN=140 WALL=20 WEAR=1.05 SCN=2500 PAR='{"X":540,"CAPT":760,"A":790,"D":-200,"kx_caps":0.95}' python3 build2.py ../tmpd/scar.ttf
+tmpd/bubble.ttf|FAM=x MODE=bubble PEN=250 INL=36 INW=11 SHN=0.17 TRACK=-55 JITTER=4 PAR='{"X":540,"CAPT":720,"A":760,"D":-200,"kx_caps":0.95}' python3 build2.py ../tmpd/bubble.ttf
+tmpd/pixel.ttf|CURVES=0 FAM=x MODE=pixel PEN=110 PIX=64 PAR='{"X":512,"CAPT":768,"A":768,"D":-192,"kx_caps":1.0}' python3 build2.py ../tmpd/pixel.ttf
+tmpd/nba.ttf|FAM=x MODE=varsity SQ=1 PEN=150 VG=14 VW=18 SKEW=9 TRACK=22 PAR='{"X":560,"CAPT":760,"A":790,"D":-200,"kx_caps":0.92,"wl":0.95}' python3 build2.py ../tmpd/nba.ttf

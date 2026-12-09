@@ -1,0 +1,5 @@
+FONTLOG — Cole
+
+Versión 1.002 (diciembre de 2026): primera publicación de la familia Cole (48 fuentes).
+Versión 1.003 (diciembre de 2026): uniones de la letra ligada rediseñadas (trazo continuo y rabitos algo más finos), z más ancha, juego de caracteres GF Latin Core y contornos con curvas. Nuevas formas de e, k (estilo Massallera), v y w (con el lacito de la b), t y q (barras a juego), s (más ancha y con uniones rectas), n, m y ñ (entrada recta) y virgulilla más ancha. Métricas y nombres preparados según los requisitos de Google Fonts; autoría incluida en los metadatos de cada fuente.
+Diseño: Santiago Expósito Jiménez.
