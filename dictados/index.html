@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Buscador de dictados · Modelos de dictados</title>
+<title>Buscador de dictados · Cole</title><meta name="description" content="Busca entre 738 dictados de Primaria por palabra, nivel, dificultad, norma ortográfica, tema o número de palabras; proyéctalos o imprime la hoja con pauta."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Buscador de dictados · Cole"><meta property="og:description" content="Busca entre 738 dictados de Primaria por norma, dificultad, tema o palabra; proyéctalos o imprime la hoja con pauta."><meta property="og:url" content="https://emceetea.github.io/cole/dictados/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Titular;src:url(../assets/cole-titular.woff) format("woff");font-display:swap}
 @font-face{font-family:Texto;src:url(../assets/cole-texto.woff) format("woff");font-display:swap}
@@ -83,10 +83,16 @@ body.imp #hoja{display:flex}
 #hoja .hp{flex:1;min-height:0;overflow:hidden}
 #hoja .hp svg{display:block;width:100%}
 #hoja .hf{font-size:9pt;display:flex;justify-content:space-between;border-top:.2mm solid #000;padding-top:1.5mm}
+.nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:8px 12px}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:6px 12px;border-radius:999px}
+.nav a:hover,.nav a[aria-current]{background:#fff;color:var(--ink)}
+.nav .marca{font-family:Titular;font-weight:400;font-size:20px;text-transform:uppercase;margin-right:auto}
+@media(max-width:760px){.nav .marca{display:none}.nav a{font-size:15px;padding:5px 9px}}
+@media print{.nav{display:none}}
 footer{margin-top:40px;padding-top:12px;border-top:1.5px solid var(--ink);font-size:14px}
 a{color:var(--ink)}
 @media(max-width:700px){.fila>.et{min-width:100%}.tx.F{font-size:23px}}
-</style></head><body><main>
+</style></head><body><nav class="nav" aria-label="Secciones"><a class="marca" href="../">Cole</a><a href="../">Dictados</a><a href="./" aria-current="page">Buscador</a><a href="../como-usar/">Cómo usarlos</a><a href="../fuentes/">Fuentes Cole</a></nav><main>
 <h1>Buscador<br>de dictados</h1><div class="sub">738 dictados para toda la Primaria</div>
 <section class="panel" aria-label="Filtros">
 <div class="fila"><span class="et">Buscar</span><input type="search" id="q" placeholder="Una palabra del dictado o de sus palabras clave (por ejemplo: bicicleta)"></div>
@@ -101,7 +107,7 @@ a{color:var(--ink)}
 <button class="chip" data-w="0-25">Cortos (hasta 25)</button><button class="chip" data-w="26-45">Medios (26–45)</button><button class="chip" data-w="46-999">Largos (más de 45)</button></div>
 <div class="fila"><button class="btn sec pq" id="reset">Borrar filtros</button></div>
 </section>
-<div class="res"><b id="cnt"></b><button class="btn" id="pall">Proyectar estos dictados</button></div>
+<div class="res"><b id="cnt"></b><button class="btn" id="pall">Proyectar estos dictados</button><button class="btn sec" id="azar">Dictado al azar</button></div>
 <div id="out"></div><button class="btn sec" id="mas">Ver más</button>
 <p><a href="../">← Página principal</a></p>
 <footer>Santiago Expósito Jiménez · Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1</footer>
@@ -160,7 +166,7 @@ function card(d,i){const rr=d.rr.length?d.rr:[d.r];
  <div class="tx ${d.f}">${hl(d.x)}</div><div class="kw"><b>Palabras clave:</b> ${hl(d.k.join(", "))}</div>
  <div class="acc"><button class="btn pq" onclick="proy(${i})">Proyectar</button><a class="btn sec pq" href="../nivel${d.l}/proyectable-nivel${d.l}.pdf#page=${d.s}" target="_blank">Abrir en el PDF proyectable</a><button class="btn sec pq" onclick="abrirHoja(${i})">Imprimir hoja</button><span class="kw">Cuaderno, p. ${d.p}</span></div></div></article>`}
 function render(){res=filt();shown=30;$("nr").textContent=st.r.size?`(${st.r.size} marcadas)`:"";$("nt").textContent=st.t.size?`(${st.t.size} marcados)`:"";draw()}
-function draw(){$("cnt").textContent=res.length==1?"1 dictado":res.length+" dictados";$("pall").style.display=res.length?"":"none";
+function draw(){$("cnt").textContent=res.length==1?"1 dictado":res.length+" dictados";$("pall").style.display=$("azar").style.display=res.length?"":"none";
  $("out").innerHTML=res.length?res.slice(0,shown).map(card).join(""):'<div class="vacio">Ningún dictado cumple todos esos filtros. Prueba a quitar alguno.</div>';
  $("mas").style.display=res.length>shown?"":"none"}
 $("mas").onclick=()=>{shown+=30;draw()};
@@ -172,7 +178,7 @@ function showP(){const d=res[pi];$("ph").textContent=(RN[d.r]||d.r);$("pd").text
 function fitP(){const e=$("ptx");e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollHeight>e.clientHeight+2&&f>12){f*=.94;e.style.fontSize=f+"px"}}
 window.addEventListener("resize",()=>{if($("proy").classList.contains("on"))fitP()});
 function cerrar(){$("proy").classList.remove("on");if(document.fullscreenElement)document.exitFullscreen()}
-$("pall").onclick=()=>proy(0);$("pnext").onclick=()=>{pi=(pi+1)%res.length;showP()};$("pprev").onclick=()=>{pi=(pi-1+res.length)%res.length;showP()};$("pcl").onclick=cerrar;
+$("pall").onclick=()=>proy(0);$("azar").onclick=()=>proy(Math.floor(Math.random()*res.length));$("pnext").onclick=()=>{pi=(pi+1)%res.length;showP()};$("pprev").onclick=()=>{pi=(pi-1+res.length)%res.length;showP()};$("pcl").onclick=cerrar;
 document.addEventListener("keydown",e=>{if(!$("proy").classList.contains("on"))return;if(e.key=="ArrowRight"||e.key==" "){e.preventDefault();$("pnext").click()}else if(e.key=="ArrowLeft")$("pprev").click();else if(e.key=="Escape")cerrar()});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)$("proy").classList.remove("on")});
 let hi=0;
