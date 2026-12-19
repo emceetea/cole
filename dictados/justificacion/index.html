@@ -38,9 +38,13 @@ a{color:var(--ink)}
 .nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:8px 12px}
 .nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:6px 12px;border-radius:999px}
 .nav a:hover,.nav a[aria-current]{background:#fff;color:var(--ink)}
-.nav .marca{font-family:Titular;font-weight:400;font-size:20px;text-transform:uppercase;margin-right:auto}
-@media(max-width:760px){.nav .marca{margin-right:0}.nav a{font-size:15px;padding:5px 9px}}
-@media(max-width:760px){body:before{width:150px;height:150px;right:-60px;top:-60px}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto;display:block}.niveles{grid-template-columns:1fr}body{font-size:17px}}</style></head><body><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Secciones"><a class="marca" href="../../" title="Cole · todos los recursos">Cole</a><a href="../../dictados/">Dictados</a><a href="../../dictados/buscador/">Buscador</a><a href="../../dictados/generador/">Generador</a><a href="../../dictados/como-usar/">Cómo usarlos</a><a href="../../dictados/justificacion/" aria-current="page">Justificación</a></nav><main id="contenido"><style>
+.subnav{background:var(--sulf);border-bottom:2px solid var(--ink);display:flex;justify-content:center;gap:4px 6px;padding:6px 12px;overflow-x:auto;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;white-space:nowrap;flex:none}
+.subnav a:hover,.subnav a[aria-current]{background:var(--ink);color:#fff}
+.migas{font-size:14px;margin:-18px 0 14px;color:#3d4a50}.migas a{color:var(--ink)}.migas span{margin:0 6px}
+@media(max-width:760px){.nav{gap:2px;padding:7px 6px}.nav a{font-size:14.5px;padding:5px 8px}.subnav{justify-content:flex-start}.subnav a{font-size:14px;padding:4px 10px}.migas{margin-top:-24px}}
+@media(max-width:760px){body:before{width:150px;height:150px;right:-60px;top:-60px}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto;display:block}.niveles{grid-template-columns:1fr}body{font-size:17px}}</style></head><body><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Secciones de Cole"><a href="../../">Inicio</a><a href="../../dictados/" aria-current="page">Dictados</a><a href="../../fuentes/">Fuentes</a><a href="../../novedades/">Novedades</a></nav><nav class="subnav" aria-label="Dictados"><a href="../../dictados/">Portada</a><a href="../../dictados/buscador/">Buscador</a><a href="../../dictados/generador/">Generador</a><a href="../../dictados/como-usar/">Cómo usarlos</a><a href="../../dictados/justificacion/" aria-current="page">Justificación</a></nav><main id="contenido"><p class="migas"><a href="../../">Cole</a><span>›</span><a href="../../dictados/">Dictados</a><span>›</span>Justificación</p><style>
 .jt{border-collapse:collapse;background:#fff;width:100%;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px #1f2a30;margin:8px 0 18px;font-size:15.5px}
 .jt th,.jt td{padding:9px 12px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
 .jt th{background:#1f2a30;color:#fff;font-weight:600}

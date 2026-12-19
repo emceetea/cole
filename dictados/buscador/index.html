@@ -6,7 +6,7 @@
 @font-face{font-family:Texto;src:url(../../assets/cole-texto-bold.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:Ligada;src:url(../../assets/cole-ligada.woff) format("woff");font-display:swap}
 @font-face{font-family:Serif;src:url(../../assets/cole-serif.woff) format("woff");font-display:swap}
-:root{--ink:#1f2a30;--sulf2:#fbf6e2;--turq:#b5decc;--lae:#ca92a8;--F:#dcefc6;--M:#fee6c2;--D:#fcd5cb}
+:root{--ink:#1f2a30;--sulf:#f5ecc2;--sulf2:#fbf6e2;--turq:#b5decc;--lae:#ca92a8;--F:#dcefc6;--M:#fee6c2;--D:#fcd5cb}
 *{box-sizing:border-box}
 body{margin:0;font-family:Texto,system-ui,sans-serif;color:var(--ink);background:var(--sulf2);font-size:17px;line-height:1.5}
 body:before{content:"";position:fixed;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--lae);opacity:.9;z-index:-1}
@@ -88,12 +88,18 @@ body.imp #hoja{display:flex}
 .nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:6px 12px;border-radius:999px}
 .nav a:hover,.nav a[aria-current]{background:#fff;color:var(--ink)}
 .nav .marca{font-family:Titular;font-weight:400;font-size:20px;text-transform:uppercase;margin-right:auto}
-@media(max-width:760px){.nav .marca{margin-right:0}.nav a{font-size:15px;padding:5px 9px}}
+.subnav{background:var(--sulf);border-bottom:2px solid var(--ink);display:flex;justify-content:center;gap:4px 6px;padding:6px 12px;overflow-x:auto;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;white-space:nowrap;flex:none}
+.subnav a:hover,.subnav a[aria-current]{background:var(--ink);color:#fff}
+.migas{font-size:14px;margin:0 0 10px;color:#3d4a50}.migas a{color:var(--ink)}.migas span{margin:0 6px}
+@media(max-width:760px){.nav{gap:2px;padding:7px 6px}.nav a{font-size:14.5px;padding:5px 8px}.subnav{justify-content:flex-start}.subnav a{font-size:14px;padding:4px 10px}}
+@media print{.subnav,.migas{display:none}}
 @media print{.nav{display:none}}
 footer{margin-top:40px;padding-top:12px;border-top:1.5px solid var(--ink);font-size:14px}
 a{color:var(--ink)}
 @media(max-width:700px){.fila>.et{min-width:100%}.tx.F{font-size:23px}}
-</style></head><body><nav class="nav" aria-label="Secciones"><a class="marca" href="../../" title="Cole · todos los recursos">Cole</a><a href="../">Dictados</a><a href="./" aria-current="page">Buscador</a><a href="../generador/">Generador</a><a href="../como-usar/">Cómo usarlos</a><a href="../justificacion/">Justificación</a></nav><main>
+</style></head><body><nav class="nav" aria-label="Secciones de Cole"><a href="../../">Inicio</a><a href="../" aria-current="page">Dictados</a><a href="../../fuentes/">Fuentes</a><a href="../../novedades/">Novedades</a></nav><nav class="subnav" aria-label="Dictados"><a href="../">Portada</a><a href="./" aria-current="page">Buscador</a><a href="../generador/">Generador</a><a href="../como-usar/">Cómo usarlos</a><a href="../justificacion/">Justificación</a></nav><main><p class="migas"><a href="../../">Cole</a><span>›</span><a href="../">Dictados</a><span>›</span>Buscador</p>
 <h1>Buscador<br>de dictados</h1><div class="sub">756 dictados para toda la Primaria</div>
 <section class="panel" aria-label="Filtros">
 <div class="fila"><span class="et">Buscar</span><input type="search" id="q" aria-label="Buscar una palabra" placeholder="Una palabra del dictado o de sus palabras clave (por ejemplo: bicicleta)"></div>
