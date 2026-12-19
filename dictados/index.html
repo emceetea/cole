@@ -164,7 +164,7 @@ function card(d,i){const rr=d.rr.length?d.rr:[d.r];
  return `<article class="card"><div class="ch" style="background:${COL[d.f]}">${IC[d.tm]||""}<span class="n">N.º ${d.n}</span><span class="t">${esc(d.t)}</span></div>
  <div class="cb"><div class="tags"><span class="tag">${NIV[d.l]}</span><span class="tag ${d.f}">${DIF[d.f]}</span>${rr.map(r=>`<span class="tag">${esc(RN[r]||r)}</span>`).join("")}<span class="tag">${d.w} palabras</span><span class="tag">${esc(d.tn)}</span></div>
  <div class="tx ${d.f}">${hl(d.x)}</div><div class="kw"><b>Palabras clave:</b> ${hl(d.k.join(", "))}</div>
- <div class="acc"><button class="btn pq" onclick="proy(${i})">Proyectar</button><a class="btn sec pq" href="../nivel${d.l}/proyectable-nivel${d.l}.pdf#page=${d.s}" target="_blank">Abrir en el PDF proyectable</a><button class="btn sec pq" onclick="abrirHoja(${i})">Imprimir hoja</button><span class="kw">Cuaderno, p. ${d.p}</span></div></div></article>`}
+ <div class="acc"><button class="btn pq" onclick="proy(${i})">Proyectar</button><a class="btn sec pq" href="../nivel${d.l}/proyectable-nivel${d.l}.pdf#page=${d.s}" target="_blank">Abrir en el PDF proyectable</a><button class="btn sec pq" onclick="copiar(${i},this)">Copiar texto</button><button class="btn sec pq" onclick="abrirHoja(${i})">Imprimir hoja</button><span class="kw">Cuaderno, p. ${d.p}</span></div></div></article>`}
 function render(){res=filt();shown=30;$("nr").textContent=st.r.size?`(${st.r.size} marcadas)`:"";$("nt").textContent=st.t.size?`(${st.t.size} marcados)`:"";draw()}
 function draw(){$("cnt").textContent=res.length==1?"1 dictado":res.length+" dictados";$("pall").style.display=$("azar").style.display=res.length?"":"none";
  $("out").innerHTML=res.length?res.slice(0,shown).map(card).join(""):'<div class="vacio">Ningún dictado cumple todos esos filtros. Prueba a quitar alguno.</div>';
@@ -181,6 +181,7 @@ function cerrar(){$("proy").classList.remove("on");if(document.fullscreenElement
 $("pall").onclick=()=>proy(0);$("azar").onclick=()=>proy(Math.floor(Math.random()*res.length));$("pnext").onclick=()=>{pi=(pi+1)%res.length;showP()};$("pprev").onclick=()=>{pi=(pi-1+res.length)%res.length;showP()};$("pcl").onclick=cerrar;
 document.addEventListener("keydown",e=>{if(!$("proy").classList.contains("on"))return;if(e.key=="ArrowRight"||e.key==" "){e.preventDefault();$("pnext").click()}else if(e.key=="ArrowLeft")$("pprev").click();else if(e.key=="Escape")cerrar()});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)$("proy").classList.remove("on")});
+async function copiar(i,b){const d=res[i];try{await navigator.clipboard.writeText(d.t+"\n\n"+d.x);b.textContent="Copiado"}catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.card').querySelector('.tx'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Texto seleccionado: Ctrl+C"}setTimeout(()=>b.textContent="Copiar texto",2500)}
 let hi=0;
 function abrirHoja(i){hi=i;$("dh").showModal()}
 $("dh").addEventListener("close",()=>{if($("dh").returnValue=="ok")imprimir(res[hi])});
