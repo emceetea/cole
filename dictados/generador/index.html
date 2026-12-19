@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Generador de dictados · Cole</title><meta name="description" content="Dictados graduados para toda la Educación Primaria (756 dictados por normas ortográficas y dificultad, versión proyectable, buscador y hojas con pauta) y fuentes escolares Cole libres: ligada, pautada, punteada, imprenta y más."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Generador de dictados · Cole"><meta property="og:description" content="Dictados graduados para toda la Educación Primaria (756 dictados por normas ortográficas y dificultad, versión proyectable, buscador y hojas con pauta) y fuentes escolares Cole libres: ligada, pautada, punteada, imprenta y más."><meta property="og:url" content="https://emceetea.github.io/cole/dictados/generador/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:Titular;src:url(../../assets/cole-titular.woff) format("woff");font-display:swap}
+@font-face{font-family:Texto;src:url(../../assets/cole-texto.woff) format("woff");font-display:swap}
+@font-face{font-family:Texto;src:url(../../assets/cole-texto-bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Ligada;src:url(../../assets/cole-ligada.woff) format("woff");font-display:swap}
+:root{--ink:#1f2a30;--sulf:#f5ecc2;--sulf2:#fbf6e2;--turq:#b5decc;--lae:#ca92a8}
+*{box-sizing:border-box}html{scroll-padding-top:72px}
+body{margin:0;font-family:Texto,system-ui,sans-serif;color:var(--ink);background:var(--sulf2);font-size:18px;line-height:1.55;overflow-x:hidden;position:relative;min-height:100vh}
+body:before{content:"";position:fixed;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--lae);opacity:.9;z-index:-1}
+body:after{content:"";position:fixed;left:-120px;bottom:-60px;width:420px;height:300px;background:var(--turq);transform:rotate(-38deg);z-index:-1;opacity:.75}
+main{max-width:980px;margin:0 auto;padding:40px 22px 30px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+.hero h1{font-family:Ligada;font-weight:400;font-size:clamp(46px,7vw,78px);line-height:1.15;margin:0}
+.hero .sub{font-family:Ligada;font-size:clamp(26px,3.6vw,38px);margin:.1em 0 .5em}
+.autor{letter-spacing:.32em;font-size:14px;text-transform:uppercase;border-top:1.5px solid var(--ink);padding-top:10px;display:inline-block}
+.hero img{width:100%;border-radius:6px;box-shadow:0 10px 30px rgba(31,42,48,.25)}
+h2{font-family:Titular;font-weight:400;font-size:34px;letter-spacing:.02em;margin:46px 0 14px;text-transform:uppercase}
+.niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.nv{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:18px 16px 20px;text-align:center;text-decoration:none;color:var(--ink);transition:transform .15s}
+.nv:hover{transform:translateY(-3px)}
+.nv b{display:block;font-family:Titular;font-weight:400;font-size:30px;line-height:1.05;margin-top:6px}
+.nv span{display:block;font-size:16px;margin-top:4px}
+.card{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:20px 22px;margin:16px 0}
+.card h3{font-family:Titular;font-weight:400;font-size:26px;margin:0 0 6px;text-transform:uppercase}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:12px;padding:12px 20px;font-weight:700;margin:8px 8px 0 0}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.muestra{font-family:Ligada;font-size:30px;line-height:1.3;margin:6px 0 2px}
+.pend{font-style:italic;color:#7a6320}
+.peq{font-size:15px;color:#4a555b}
+footer{margin-top:44px;padding-top:14px;border-top:1.5px solid var(--ink);font-size:14px;color:#3b464c}
+.top{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.top h1{font-family:Titular;font-weight:400;font-size:clamp(54px,10vw,96px);line-height:.95;margin:0;text-transform:uppercase}
+.top .curso{font-family:Ligada;font-size:32px;margin-top:6px}
+.otros a{margin-right:14px}
+a{color:var(--ink)}
+.saltar{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9}.saltar:focus{left:8px}
+:focus-visible{outline:3px solid #ca92a8;outline-offset:2px}
+.marco-l{font-size:15px;color:#3d4a50;margin:4px 0 14px}.sellos{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.sellos a{font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;background:#fff}.sellos a:hover{background:var(--ink);color:#fff}
+.nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:8px 12px}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:6px 12px;border-radius:999px}
+.nav a:hover,.nav a[aria-current]{background:#fff;color:var(--ink)}
+.nav .marca{font-family:Titular;font-weight:400;font-size:20px;text-transform:uppercase;margin-right:auto}
+@media(max-width:760px){.nav .marca{margin-right:0}.nav a{font-size:15px;padding:5px 9px}}
+@media(max-width:760px){body:before{width:150px;height:150px;right:-60px;top:-60px}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto;display:block}.niveles{grid-template-columns:1fr}body{font-size:17px}}</style></head><body><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Secciones"><a class="marca" href="../../" title="Cole · todos los recursos">Cole</a><a href="../../dictados/">Dictados</a><a href="../../dictados/buscador/">Buscador</a><a href="../../dictados/generador/" aria-current="page">Generador</a><a href="../../dictados/como-usar/">Cómo usarlos</a><a href="../../dictados/justificacion/">Justificación</a></nav><main id="contenido"><style>
+.gen{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.gen{grid-template-columns:minmax(0,1fr)}}
+.gen .card{margin:0}
+.gen .op{display:flex;flex-wrap:wrap;gap:6px}
+.gen .op button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;background:#fff;color:var(--ink);cursor:pointer}
+.gen .op button[aria-pressed=true]{background:var(--ink);color:#fff}
+.g-et{display:block;font-weight:700;margin:14px 0 6px}
+.g-et:first-child{margin-top:0}
+.g-reglas{max-height:300px;overflow:auto;border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font-size:15px;background:#fff}
+.g-reglas h4{margin:10px 0 2px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.g-reglas label{display:flex;gap:8px;padding:3px 0;cursor:pointer}
+.gen select,.gen input[type=text]{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.gen input[type=range]{width:100%;accent-color:var(--lae)}
+.g-fila{display:flex;justify-content:space-between;align-items:baseline}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+@media(max-width:640px){.pasos{grid-template-columns:minmax(0,1fr)}}
+.pasos div{background:var(--sulf);border-radius:12px;padding:10px 12px;font-size:15px}
+.pasos b{display:block;font-size:17px}
+#g-pr{width:100%;min-height:300px;font:inherit;font-size:14.5px;line-height:1.45;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);resize:vertical}
+.g-acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.g-acc .btn{margin:0}
+.g-aviso{border-left:4px solid var(--ink);padding:4px 12px;margin:14px 0 0;font-size:15px}
+#g-st{min-height:1.4em;font-weight:700;margin:8px 0 0}
+</style>
+<h1>Generador de dictados</h1>
+<p class="lead">Crea un dictado nuevo, a tu medida, con la inteligencia artificial que prefieras. <b>No hace falta registrarse.</b></p>
+<div class="pasos">
+<div><b>1. Elige</b>nivel, dificultad, norma y tema.</div>
+<div><b>2. Pulsa un botón</b>«Escribir con ChatGPT» abre ChatGPT con el encargo ya escrito. En Gemini, pega con Ctrl&nbsp;+&nbsp;V.</div>
+<div><b>3. Envía y revisa</b>La IA escribe el dictado. Léelo antes de usarlo en clase.</div>
+</div>
+<div class="gen">
+<form class="card" id="g-f" onsubmit="return false">
+<span class="g-et" id="et-lv">Nivel</span><div class="op" id="g-lv" role="group" aria-labelledby="et-lv"></div>
+<span class="g-et" id="et-df">Dificultad</span><div class="op" id="g-df" role="group" aria-labelledby="et-df"></div>
+<span class="g-et">Norma ortográfica</span><div class="g-reglas" id="g-rg"></div>
+<p class="peq" style="margin:4px 0 0">Puedes marcar varias: el dictado las combinará.</p>
+<div class="g-fila"><label class="g-et" for="g-w">Número de palabras</label><b id="g-wv"></b></div>
+<input type="range" id="g-w" min="10" max="160" step="1">
+<p class="peq" style="margin:2px 0 0">Se ajusta solo al nivel y la dificultad; puedes moverlo.</p>
+<label class="g-et" for="g-tm">Tema</label><select id="g-tm"><option value="">Cualquiera</option><option value="animal">Animales</option><option value="arte">Arte y Plástica</option><option value="bici">Bicicletas</option><option value="ciencia">Ciencia y experimentos</option><option value="comida">Comida y cocina</option><option value="deporte">Deportes</option><option value="dinosaurio">Dinosaurios y fantasía</option><option value="cole">El cole</option><option value="espacio">El espacio</option><option value="tiempo">El tiempo y las estaciones</option><option value="emociones">Emociones</option><option value="familia">Familia y casa</option><option value="cumple">Fiestas y cumpleaños</option><option value="mapa">Geografía</option><option value="juego">Juegos y videojuegos</option><option value="ciudad">La ciudad y Madrid</option><option value="granja">La granja</option><option value="libro">Libros y lectura</option><option value="mar">Mar, ríos y agua</option><option value="mascota">Mascotas</option><option value="viaje">Medios de transporte y viajes</option><option value="musica">Música</option><option value="naturaleza">Naturaleza y huerto</option><option value="oficios">Oficios y profesiones</option><option value="reciclaje">Reciclaje y planeta</option><option value="robot">Robots y tecnología</option><option value="salud">Salud y cuerpo</option></select>
+<label class="g-et" for="g-pq">Palabras que quieres que salgan</label><input type="text" id="g-pq" placeholder="Opcional. Por ejemplo: bufanda, invierno">
+</form>
+<div class="card">
+<label class="g-et" for="g-pr" style="margin-top:0">Encargo para la IA</label>
+<p class="peq" style="margin:0 0 8px">Se escribe solo con lo que elijas. Lleva las normas de estilo del cuaderno y dictados reales como ejemplo. Puedes retocarlo.</p>
+<textarea id="g-pr" spellcheck="false"></textarea>
+<div class="g-acc">
+<button class="btn" type="button" id="g-gpt">Escribir con ChatGPT</button>
+<button class="btn sec" type="button" id="g-gem">Copiar y abrir Gemini</button>
+<button class="btn sec" type="button" id="g-cp">Copiar el encargo</button>
+</div>
+<p id="g-st" role="status"></p>
+<p class="g-aviso"><b>El dictado lo escribe la IA: es un borrador.</b> Revisa la ortografía, la longitud y el contenido antes de usarlo en clase. «Copiar el encargo» sirve para cualquier otra IA.</p>
+</div>
+</div>
+<p class="otros"><a href="../">← Modelos de dictados</a> · <a href="../buscador/">Buscador de dictados</a> · <a href="../como-usar/">Cómo usarlos</a></p>
+<script>{
+const $=i=>document.getElementById(i);
+const R=[["mayus-punto", 1, "Mayúscula y punto"], ["nombres-propios", 1, "Nombres propios"], ["r-rr", 1, "R y RR"], ["c-qu", 1, "Ca, co, cu · que, qui"], ["g-gu", 1, "Ga, go, gu · gue, gui"], ["gue-gui-dieresis", 1, "Güe y güi (diéresis)"], ["z-c", 1, "Za, zo, zu · ce, ci · plural -ces"], ["mp-mb", 1, "M antes de p y b"], ["n-ch-ll", 1, "Ñ, ch y ll"], ["trabadas", 1, "Sílabas trabadas"], ["h", 1, "Palabras con h"], ["signos", 1, "Signos de interrogación y exclamación"], ["coma", 1, "La coma en enumeraciones"], ["b-v", 2, "B y V (mb, nv, -aba, bu-, -ivo)"], ["g-j", 2, "G y J (ge, gi, -aje, -jero)"], ["h2", 2, "La h (hue-, hie-, hum-; haber, hacer)"], ["ll-y", 2, "LL e Y (-illo, -alle; y final)"], ["d-z", 2, "D y Z finales"], ["s-z", 2, "S y Z (-azo, -anza, -ez, -oso)"], ["cc", 2, "-CC- y -C- (-cción, -ción)"], ["ex-extra", 2, "EX- y EXTRA-"], ["acentuacion", 2, "Agudas, llanas y esdrújulas"], ["hay-ahi-ay", 2, "Hay, ahí, ay"], ["hecho-echo", 2, "Hecho / echo · a ver / haber"], ["raya", 2, "La raya en el diálogo"], ["dos-puntos", 2, "Los dos puntos"], ["diptongo-hiato", 3, "Diptongo e hiato"], ["diacritica", 3, "La tilde diacrítica"], ["interrogativos", 3, "Interrogativos y exclamativos"], ["compuestas-mente", 3, "Compuestas y adverbios en -mente"], ["bv3", 3, "B y V cultas (bio-, bene-, vice-, -ívoro)"], ["gj3", 3, "G y J cultas (geo-, -logía, -aje, -jear)"], ["h3", 3, "H culta (hidr-, hiper-, hipo-, hemi-…)"], ["prefijos", 3, "Prefijos: anti-, sub-, super-, pre-…"], ["porque", 3, "Porque, porqué, por qué, por que"], ["sino", 3, "Sino / si no · también / tan bien"], ["mayus3", 3, "Mayúsculas: instituciones, fiestas y obras"], ["abreviaturas", 3, "Abreviaturas, siglas y símbolos"], ["comillas", 3, "Comillas, paréntesis y puntos suspensivos"]];
+const NIV={1:"1.º y 2.º",2:"3.º y 4.º",3:"5.º y 6.º"},DIF={F:"Fácil",M:"Medio",D:"Difícil"};
+const MED={1:{F:17,M:30,D:46},2:{F:46,M:63,D:82},3:{F:65,M:82,D:122}};
+const CUR={1:"1.º y 2.º de Primaria (6-8 años): frases cortas y simples, vocabulario cotidiano y concreto, presente y pasado sencillos, sin subordinadas largas",
+2:"3.º y 4.º de Primaria (8-10 años): frases de longitud media, alguna subordinada sencilla, vocabulario escolar y cotidiano algo más rico",
+3:"5.º y 6.º de Primaria (10-12 años): oraciones más elaboradas, vocabulario culto adecuado a la edad, algún conector y subordinada"};
+const st={l:1,f:"F",r:new Set(),w:17};let D=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chips(el,items,key){el.innerHTML=items.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${st[key]==v}">${t}</button>`).join("");
+ el.onclick=e=>{const b=e.target.closest("button");if(!b)return;st[key]=key=="l"?+b.dataset.v:b.dataset.v;el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  if(key=="l")reglas();st.w=MED[st.l][st.f];$("g-w").value=st.w;$("g-wv").textContent=st.w;pinta()}}
+chips($("g-lv"),[[1,"1.º y 2.º"],[2,"3.º y 4.º"],[3,"5.º y 6.º"]],"l");
+chips($("g-df"),[["F","Fácil"],["M","Medio"],["D","Difícil"]],"f");
+function reglas(){let h="";[1,2,3].filter(l=>l<=st.l).forEach(l=>{h+=`<h4>Nivel ${NIV[l]}</h4>`+R.filter(r=>r[1]==l).map(r=>`<label><input type="checkbox" value="${r[0]}" ${st.r.has(r[0])?"checked":""}> ${esc(r[2])}</label>`).join("")});
+ [...st.r].forEach(id=>{const r=R.find(x=>x[0]==id);if(!r||r[1]>st.l)st.r.delete(id)});$("g-rg").innerHTML=h}
+$("g-rg").onchange=e=>{e.target.checked?st.r.add(e.target.value):st.r.delete(e.target.value);pinta()};
+$("g-w").oninput=e=>{st.w=+e.target.value;$("g-wv").textContent=st.w;pinta()};
+$("g-tm").onchange=pinta;$("g-pq").oninput=pinta;
+function ejemplos(){const out=[];const sel=[...st.r].map(id=>R.find(x=>x[0]==id));const por=sel.length>1?1:2;
+ sel.forEach(r=>{D.filter(d=>d.r==r[2]&&d.f==st.f&&d.l==r[1]).slice(0,por).forEach(d=>out.push(d.x))});
+ if(!out.length)D.filter(d=>d.l==st.l&&d.f==st.f).filter((d,i)=>i%40==0).slice(0,2).forEach(d=>out.push(d.x));
+ return out.slice(0,3)}
+function encargo(){const sel=[...st.r].map(id=>R.find(x=>x[0]==id)[2]);
+ const tema=$("g-tm").value?$("g-tm").selectedOptions[0].textContent:"libre, cercano a la vida de un niño o una niña";
+ const pq=$("g-pq").value.trim();const n=sel.length>1?3:5;
+ return `Eres un maestro de Educación Primaria en España, experto en ortografía. Escribe UN dictado original en castellano de España.
+Nivel: ${CUR[st.l]}.
+Dificultad dentro del nivel: ${DIF[st.f]}.
+${sel.length?`Normas ortográficas que debe trabajar: ${sel.join("; ")}. Incluye al menos ${n} palabras que apliquen ${sel.length>1?"cada una de las normas":"la norma"}, de forma natural.`:"Norma ortográfica: la que elija el docente (si no se indica, ortografía general del nivel)."}
+Tema: ${tema}.${pq?`\nIncluye estas palabras: ${pq}.`:""}
+Longitud: entre ${Math.round(st.w*0.9)} y ${Math.round(st.w*1.1)} palabras (objetivo: ${st.w}).
+Requisitos: texto narrativo o descriptivo con sentido completo, sin diálogo salvo que la norma lo pida; ortografía y puntuación impecables según la RAE; sin marcas comerciales, sin violencia ni temas delicados; nombres propios sencillos y variados; contexto actual y cercano (por ejemplo, Madrid y el siglo XXI); escribe «teléfono» o «pantalla», nunca «tableta»; no uses palabras que no conozca un niño de esa edad, salvo las de la norma.
+Ejemplos del estilo y la dificultad que busco (no los copies):
+${ejemplos().map((x,i)=>`${i+1}. ${x}`).join("\n")}
+Antes de responder, revisa tú mismo la ortografía palabra por palabra.
+Responde solo con esto: el título en la primera línea; el dictado debajo; y al final, una línea que empiece por «Palabras de la norma:» con las palabras del texto que la aplican.`}
+function pinta(){$("g-pr").value=encargo()}
+async function copiar(){try{await navigator.clipboard.writeText($("g-pr").value);return true}catch(e){$("g-pr").select();try{return document.execCommand("copy")}catch(e2){return false}}}
+function aviso(t){$("g-st").textContent=t}
+function falta(){if(!st.r.size){aviso("Marca al menos una norma ortográfica.");return true}return false}
+$("g-gpt").onclick=async()=>{if(falta())return;const ok=await copiar();
+ window.open("https://chatgpt.com/?q="+encodeURIComponent($("g-pr").value),"_blank","noopener");
+ aviso("Se ha abierto ChatGPT con el encargo escrito: pulsa «Enviar»."+(ok?" Si apareciera vacío, pega con Ctrl + V (en Mac, Cmd + V).":""))};
+$("g-gem").onclick=async()=>{if(falta())return;const ok=await copiar();window.open("https://gemini.google.com/app","_blank","noopener");
+ aviso(ok?"Encargo copiado. En Gemini, pega con Ctrl + V (en Mac, Cmd + V) y envía.":"No se ha podido copiar: selecciona el texto del encargo y cópialo a mano.")};
+$("g-cp").onclick=async()=>{if(falta())return;aviso(await copiar()?"Encargo copiado. Pégalo en la IA que uses.":"No se ha podido copiar: selecciona el texto y cópialo a mano.")};
+reglas();$("g-w").value=st.w;$("g-wv").textContent=st.w;pinta();
+fetch("../datos.json").then(r=>r.json()).then(j=>{D=j;pinta()}).catch(()=>{});
+}</script>
+<footer><a href="../../">Cole</a> · <a href="../../dictados/">Dictados</a> · <a href="../../fuentes/">Fuentes</a> · Santiago Expósito Jiménez · Textos, actividades y diseño: Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1 · <a href="../../novedades/">Novedades</a> · <a href="https://github.com/emceetea/cole">Repositorio</a></footer></main></body></html>
