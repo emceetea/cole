@@ -66,6 +66,7 @@ dialog{border:0;border-radius:16px;box-shadow:0 0 0 2px var(--ink),0 10px 40px r
 dialog h3{font-family:Titular;font-weight:400;font-size:24px;margin:0 0 10px;text-transform:uppercase}
 dialog fieldset{border:0;padding:0;margin:0 0 12px}dialog legend{font-weight:700;margin-bottom:4px}
 dialog label{display:flex;gap:8px;padding:3px 0;cursor:pointer}
+@font-face{font-family:HL;src:url(../fuentes/prueba/Cole-Ligada.woff) format("woff")}@font-face{font-family:HLP;src:url(../fuentes/prueba/Cole-Ligada-Punteada.woff) format("woff")}@font-face{font-family:HI;src:url(../fuentes/prueba/Cole-Imprenta.woff) format("woff")}@font-face{font-family:HIP;src:url(../fuentes/prueba/Cole-Imprenta-Punteada.woff) format("woff")}
 #hoja{display:none}
 @page{size:A4;margin:12mm}
 @media print{body{background:#fff}body>*:not(#hoja){display:none!important}}
@@ -105,7 +106,8 @@ a{color:var(--ink)}
 <details id="dt"><summary>Temas <span id="nt"></span></summary><div class="lista" id="lt"></div></details>
 <div class="fila"><span class="et">Palabras</span>de <input type="number" id="wmin" aria-label="Mínimo de palabras" min="0" placeholder="0"> a <input type="number" id="wmax" aria-label="Máximo de palabras" min="0" placeholder="∞">
 <button class="chip" data-w="0-25">Cortos (hasta 25)</button><button class="chip" data-w="26-45">Medios (26–45)</button><button class="chip" data-w="46-999">Largos (más de 45)</button></div>
-<div class="fila"><button class="btn sec pq" id="reset">Borrar filtros</button></div>
+<div class="fila"><span class="et">Selección</span><button class="chip" id="fav" aria-pressed="false">★ Mis dictados (<span id="nfav">0</span>)</button><button class="btn sec pq" id="reset">Borrar filtros</button></div>
+<p class="kw" style="margin:0">Pulsa «☆ Guardar» en los dictados que quieras usar (por ejemplo, los del trimestre) y luego «Mis dictados» para verlos juntos. Se guardan en este navegador.</p>
 </section>
 <div class="res"><b id="cnt"></b><button class="btn" id="pall">Proyectar estos dictados</button><button class="btn sec" id="azar">Dictado al azar</button></div>
 <div id="out"></div><button class="btn sec" id="mas">Ver más</button>
@@ -121,6 +123,10 @@ a{color:var(--ink)}
 <fieldset><legend>Tipo de pauta</legend>
 <label><input type="radio" name="hpau" value="tres" checked> Pauta de tres franjas (techo, cuerpo y suelo)</label>
 <label><input type="radio" name="hpau" value="una"> Una sola línea</label></fieldset>
+<fieldset><legend>Letra del texto de modelo (para copiar)</legend>
+<label><input type="radio" name="hlet" value="" checked> La de su dificultad</label>
+<label><input type="radio" name="hlet" value="HL"> Cole Ligada</label><label><input type="radio" name="hlet" value="HLP"> Cole Ligada Punteada (para repasar)</label>
+<label><input type="radio" name="hlet" value="HI"> Cole Imprenta</label><label><input type="radio" name="hlet" value="HIP"> Cole Imprenta Punteada (para repasar)</label></fieldset>
 <p class="kw">Se imprime en A4, en blanco y negro. La pauta es más grande en el primer nivel y más fina en el tercero.</p>
 <div class="acc"><button class="btn" value="ok">Imprimir</button><button class="btn sec" value="no">Cancelar</button></div></form></dialog>
 <div id="hoja"></div>
@@ -131,7 +137,8 @@ const D=J.D, RN=Object.fromEntries(J.R.map(r=>[r[0],r[2]])), TN=Object.fromEntri
 const DIF={F:"Fácil",M:"Medio",D:"Difícil"}, NIV={1:"Primer nivel",2:"Segundo nivel",3:"Tercer nivel"}, COL={F:"var(--F)",M:"var(--M)",D:"var(--D)"};
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 D.forEach(d=>{d._s=norm(d.t+" "+d.x+" "+d.k.join(" "))});
-const st={q:"",l:new Set(),f:new Set(),r:new Set(),t:new Set(),wmin:null,wmax:null,modo:"o"};
+let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem("cole-mis-dictados")||"[]"))}catch(e){}
+const st={fav:false,q:"",l:new Set(),f:new Set(),r:new Set(),t:new Set(),wmin:null,wmax:null,modo:"o"};
 const $=id=>document.getElementById(id);
 function chips(el,items,set,cls){items.forEach(([v,lab])=>{const b=document.createElement("button");b.className="chip "+(cls?v:"");b.textContent=lab;b.setAttribute("aria-pressed","false");
  b.onclick=()=>{set.has(v)?set.delete(v):set.add(v);b.setAttribute("aria-pressed",set.has(v));render()};el.appendChild(b)})}
@@ -148,11 +155,14 @@ $("wmax").oninput=e=>{st.wmax=e.target.value===""?null:+e.target.value;syncW();r
 document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const[a,z]=b.dataset.w.split("-").map(Number);const on=st.wmin===a&&st.wmax===z;
  st.wmin=on?null:a;st.wmax=on?null:z;$("wmin").value=on?"":a;$("wmax").value=on?"":(z>=999?"":z);if(!on&&z>=999)st.wmax=null;syncW();render()});
 function syncW(){document.querySelectorAll("[data-w]").forEach(b=>{const[a,z]=b.dataset.w.split("-").map(Number);b.setAttribute("aria-pressed",st.wmin===a&&(st.wmax===z||(z>=999&&st.wmax==null)))})}
-$("reset").onclick=()=>{st.q="";$("q").value="";["l","f","r","t"].forEach(k=>st[k].clear());st.wmin=st.wmax=null;$("wmin").value=$("wmax").value="";
+$("fav").onclick=()=>{st.fav=!st.fav;$("fav").setAttribute("aria-pressed",st.fav);render()};guardaFav();
+$("reset").onclick=()=>{st.fav=false;$("fav").setAttribute("aria-pressed","false");st.q="";$("q").value="";["l","f","r","t"].forEach(k=>st[k].clear());st.wmin=st.wmax=null;$("wmin").value=$("wmax").value="";
  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));document.querySelectorAll(".lista input").forEach(i=>i.checked=false);render()};
 let res=[],shown=30;
+function guardaFav(){try{localStorage.setItem("cole-mis-dictados",JSON.stringify([...FAV]))}catch(e){}$("nfav").textContent=FAV.size}
+function togFav(n,b){FAV.has(n)?FAV.delete(n):FAV.add(n);guardaFav();b.textContent=FAV.has(n)?"★ Guardado":"☆ Guardar";b.setAttribute("aria-pressed",FAV.has(n));if(st.fav)render()}
 function filt(){const qs=norm(st.q).split(/\s+/).filter(Boolean);
- return D.filter(d=>(!st.l.size||st.l.has(d.l))&&(!st.f.size||st.f.has(d.f))&&(!st.t.size||st.t.has(d.tm))
+ return D.filter(d=>(!st.fav||FAV.has(d.n))&&(!st.l.size||st.l.has(d.l))&&(!st.f.size||st.f.has(d.f))&&(!st.t.size||st.t.has(d.tm))
   &&(st.wmin==null||d.w>=st.wmin)&&(st.wmax==null||d.w<=st.wmax)
   &&(!st.r.size||(st.modo=="o"?[...st.r].some(r=>d.rr.includes(r)):[...st.r].every(r=>d.rr.includes(r))))
   &&qs.every(w=>d._s.includes(w)))}
@@ -164,7 +174,7 @@ function card(d,i){const rr=d.rr.length?d.rr:[d.r];
  return `<article class="card"><div class="ch" style="background:${COL[d.f]}">${IC[d.tm]||""}<span class="n">N.º ${d.n}</span><span class="t">${esc(d.t)}</span></div>
  <div class="cb"><div class="tags"><span class="tag">${NIV[d.l]}</span><span class="tag ${d.f}">${DIF[d.f]}</span>${rr.map(r=>`<span class="tag">${esc(RN[r]||r)}</span>`).join("")}<span class="tag">${d.w} palabras</span><span class="tag">${esc(d.tn)}</span></div>
  <div class="tx ${d.f}">${hl(d.x)}</div><div class="kw"><b>Palabras clave:</b> ${hl(d.k.join(", "))}</div>
- <div class="acc"><button class="btn pq" onclick="proy(${i})">Proyectar</button><a class="btn sec pq" href="../nivel${d.l}/proyectable-nivel${d.l}.pdf#page=${d.s}" target="_blank">Abrir en el PDF proyectable</a><button class="btn sec pq" onclick="copiar(${i},this)">Copiar texto</button><button class="btn sec pq" onclick="abrirHoja(${i})">Imprimir hoja</button><span class="kw">Cuaderno, p. ${d.p}</span></div></div></article>`}
+ <div class="acc"><button class="btn pq" onclick="proy(${i})">Proyectar</button><button class="btn sec pq" aria-pressed="${FAV.has(d.n)}" onclick="togFav(${d.n},this)">${FAV.has(d.n)?"★ Guardado":"☆ Guardar"}</button><a class="btn sec pq" href="../nivel${d.l}/proyectable-nivel${d.l}.pdf#page=${d.s}" target="_blank">Abrir en el PDF proyectable</a><button class="btn sec pq" onclick="copiar(${i},this)">Copiar texto</button><button class="btn sec pq" onclick="abrirHoja(${i})">Imprimir hoja</button><span class="kw">Cuaderno, p. ${d.p}</span></div></div></article>`}
 function render(){res=filt();shown=30;$("nr").textContent=st.r.size?`(${st.r.size} marcadas)`:"";$("nt").textContent=st.t.size?`(${st.t.size} marcados)`:"";draw()}
 function draw(){$("cnt").textContent=res.length==1?"1 dictado":res.length+" dictados";$("pall").style.display=$("azar").style.display=res.length?"":"none";
  $("out").innerHTML=res.length?res.slice(0,shown).map(card).join(""):'<div class="vacio">Ningún dictado cumple todos esos filtros. Prueba a quitar alguno.</div>';
@@ -185,11 +195,11 @@ async function copiar(i,b){const d=res[i];try{await navigator.clipboard.writeTex
 let hi=0;
 function abrirHoja(i){hi=i;$("dh").showModal()}
 $("dh").addEventListener("close",()=>{if($("dh").returnValue=="ok")imprimir(res[hi])});
-function imprimir(d){const modo=document.querySelector("input[name=hm]:checked").value,pau=document.querySelector("input[name=hpau]:checked").value;
+function imprimir(d){const modo=document.querySelector("input[name=hm]:checked").value,pau=document.querySelector("input[name=hpau]:checked").value,let_=document.querySelector("input[name=hlet]:checked").value;
  const B={1:4.5,2:3.8,3:3.2}[d.l];
  $("hoja").innerHTML=`<div class="hc">Nombre:<span></span>Fecha:<span style="flex:.45"></span></div>
  <div class="ht">${IC[d.tm]||""}<b>N.º ${d.n} · ${esc(d.t)}</b></div><div class="hr">${esc(RN[d.r]||d.r)} · ${NIV[d.l]} · ${DIF[d.f]}</div>
- ${modo=="copiar"?`<div class="hm ${d.f}">${esc(d.x)}</div>`:""}<div class="hp" id="hp"></div>
+ ${modo=="copiar"?`<div class="hm ${let_?"":d.f}" style="${let_?"font-family:"+let_+";font-size:"+(let_.startsWith("HL")?"21pt":"17pt")+";line-height:1.6":""}">${esc(d.x)}</div>`:""}<div class="hp" id="hp"></div>
  <div class="hf"><span>Modelos de dictados · Santiago Expósito Jiménez · CC BY-NC-SA 4.0</span><span>Errores: ______</span></div>`;
  document.body.classList.add("imp");
  const hp=$("hp"),mm=hp.getBoundingClientRect().width/186,rowmm=pau=="tres"?B*4:B*3.4,n=Math.max(1,Math.floor(hp.clientHeight/(rowmm*mm)));
