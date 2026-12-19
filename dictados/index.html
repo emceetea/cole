@@ -95,7 +95,7 @@ a{color:var(--ink)}
 </style></head><body><nav class="nav" aria-label="Secciones"><a class="marca" href="../">Cole</a><a href="../">Dictados</a><a href="./" aria-current="page">Buscador</a><a href="../como-usar/">Cómo usarlos</a><a href="../fuentes/">Fuentes Cole</a></nav><main>
 <h1>Buscador<br>de dictados</h1><div class="sub">738 dictados para toda la Primaria</div>
 <section class="panel" aria-label="Filtros">
-<div class="fila"><span class="et">Buscar</span><input type="search" id="q" placeholder="Una palabra del dictado o de sus palabras clave (por ejemplo: bicicleta)"></div>
+<div class="fila"><span class="et">Buscar</span><input type="search" id="q" aria-label="Buscar una palabra" placeholder="Una palabra del dictado o de sus palabras clave (por ejemplo: bicicleta)"></div>
 <div class="fila"><span class="et">Nivel</span><span id="fl" class="fila"></span></div>
 <div class="fila"><span class="et">Dificultad</span><span id="ff" class="fila"></span></div>
 <details id="dr"><summary>Reglas ortográficas <span id="nr"></span></summary><div class="lista" id="lr"></div>
@@ -103,14 +103,14 @@ a{color:var(--ink)}
 <label><input type="radio" name="modo" value="o" checked> alguna de ellas</label>
 <label><input type="radio" name="modo" value="y"> todas a la vez</label></div></details>
 <details id="dt"><summary>Temas <span id="nt"></span></summary><div class="lista" id="lt"></div></details>
-<div class="fila"><span class="et">Palabras</span>de <input type="number" id="wmin" min="0" placeholder="0"> a <input type="number" id="wmax" min="0" placeholder="∞">
+<div class="fila"><span class="et">Palabras</span>de <input type="number" id="wmin" aria-label="Mínimo de palabras" min="0" placeholder="0"> a <input type="number" id="wmax" aria-label="Máximo de palabras" min="0" placeholder="∞">
 <button class="chip" data-w="0-25">Cortos (hasta 25)</button><button class="chip" data-w="26-45">Medios (26–45)</button><button class="chip" data-w="46-999">Largos (más de 45)</button></div>
 <div class="fila"><button class="btn sec pq" id="reset">Borrar filtros</button></div>
 </section>
 <div class="res"><b id="cnt"></b><button class="btn" id="pall">Proyectar estos dictados</button><button class="btn sec" id="azar">Dictado al azar</button></div>
 <div id="out"></div><button class="btn sec" id="mas">Ver más</button>
 <p><a href="../">← Página principal</a></p>
-<footer>Santiago Expósito Jiménez · Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1</footer>
+<footer>Santiago Expósito Jiménez · Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1 · <a href="../novedades/">Novedades</a></footer>
 </main>
 <div id="proy" role="dialog" aria-label="Proyección"><div class="pt"><h2 id="ph"></h2><span id="pd" class="tag"></span></div>
 <div class="pc" id="pcard"><div class="pn" id="pn"></div><div class="ptx" id="ptx"></div></div>
