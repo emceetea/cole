@@ -169,10 +169,10 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 </style></head><body class="sec-mates"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../">Inicio</a><a href="../../lengua/">Lengua</a><a href="../../matematicas/" aria-current="page">Matemáticas</a><a href="../../naturales/">Naturales</a><a href="../../sociales/">Sociales</a><a href="../../plastica/">Plástica</a><a href="../../atencion-educativa/">Atención Educativa</a><a href="../../aula/">Aula</a><a href="../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Matemáticas"><a href="../../matematicas/">Portada</a><a href="../../matematicas/colebot/" aria-current="page">Colebot</a><a href="../../matematicas/operaciones/">Operaciones</a><a href="../../matematicas/relojes/">Relojes</a><a href="../../matematicas/dinero/">Dinero</a><a href="../../matematicas/recta-y-series/">Recta y series</a><a href="../../matematicas/descomposicion/">C-D-U</a><a href="../../matematicas/tablas/">Tablas</a><a href="../../matematicas/problemas/">Problemas</a><a href="../../matematicas/calendario/">Calendario</a></nav><main id="contenido"><p class="migas"><a href="../../">Cole</a><span>›</span><a href="../../matematicas/">Matemáticas</a><span>›</span>Colebot</p><section class="top"><div><h1>Colebot</h1><div class="curso">Programa el robot</div></div></section>
 <div class="cb-pant on" id="cb-menu">
  <p>Colebot es un robot que obedece las órdenes que le das. Coloca las flechas en orden en la línea de abajo, pulsa «¡Adelante!» y comprueba si llega a la meta. Para la pizarra digital, el ordenador o el teléfono, desde Infantil hasta 6.º.</p>
- <div class="cb-sec"><h3>1. Modo de juego</h3><div class="cb-opc" id="o-modo"><button aria-pressed="true" data-v="libre">Juego libre</button><button data-v="niveles">Niveles: Sancho Ruedas</button><button data-v="historia" disabled>Modo historia (pronto)</button></div>
-  <p class="ayuda" id="o-modo-ayuda">En el juego libre montas tú el tablero o pides uno sorpresa.</p></div>
- <div class="cb-sec cb-sololibre"><h3>2. Temática</h3><div class="cb-opc cb-temas" id="o-tema"></div></div>
- <div class="cb-sec cb-sololibre"><h3>3. Tamaño del tablero</h3><div class="cb-opc" id="o-tam"><button data-v="3x3">3 × 3</button><button data-v="4x4" aria-pressed="true">4 × 4</button><button data-v="5x5">5 × 5</button><button data-v="6x6">6 × 6</button><button data-v="otro">Otro</button>
+ <div class="cb-sec"><h3>1. Modo de juego</h3><div class="cb-opc" id="o-modo"><button aria-pressed="true" data-v="libre">Juego libre</button><button data-v="niveles">Niveles</button><button data-v="historia" disabled>Modo historia (pronto)</button></div>
+  <p class="ayuda" id="o-modo-ayuda">En el juego libre montas tú el tablero o pides uno sorpresa. En «Niveles», cada temática tiene sus propios retos para un curso.</p></div>
+ <div class="cb-sec"><h3>2. Temática</h3><div class="cb-opc cb-temas" id="o-tema"></div></div>
+ <div class="cb-sec cb-tamlibre"><h3>3. Tamaño del tablero</h3><div class="cb-opc" id="o-tam"><button data-v="3x3">3 × 3</button><button data-v="4x4" aria-pressed="true">4 × 4</button><button data-v="5x5">5 × 5</button><button data-v="6x6">6 × 6</button><button data-v="otro">Otro</button>
   <span class="cb-otro" id="o-otro" hidden><select id="o-col" aria-label="Columnas"></select> × <select id="o-fil" aria-label="Filas"></select></span></div></div>
  <div class="cb-sec"><h3>4. Tipo de flechas</h3><div class="cb-opc" id="o-fle"><button data-v="mueven" aria-pressed="true">Flechas que mueven</button><button data-v="giran">Flechas que giran</button></div>
   <p class="ayuda" id="o-fle-ayuda"></p></div>
@@ -241,7 +241,8 @@ const TEMAS={
  robots:{n:"Robots",rob:"robot",meta:"bateria",obj:"engranaje",obs:"caja",tile:["#e3ebf1","#d3dee7"],borde:"#9db1c0",txt:{meta:"la batería",obj:"engranajes",obs:"cajas",uno:"una caja",obj1:"engranaje",todos:"todos los engranajes",obsA:"las cajas"}},
  jardin:{n:"El jardín",rob:"abeja",meta:"colmena",obj:"flor",obs:"piedra",tile:["#c4e6a6","#b2dc93"],borde:"#7fb560",txt:{meta:"la colmena",obj:"flores",obs:"piedras",uno:"una piedra",obj1:"flor",todos:"todas las flores",obsA:"las piedras"}},
  ciudad:{n:"La ciudad",rob:"coche",meta:"meta",obj:"paquete",obs:"cono",tile:["#d9dde0","#cbd0d4"],borde:"#8f979c",txt:{meta:"la meta",obj:"paquetes",obs:"conos",uno:"un cono",obj1:"paquete",todos:"todos los paquetes",obsA:"los conos"}}};
-const PRONTO=["Vida submarina","El bosque","El espacio","La granja","La isla del tesoro"];
+const PRONTO=[["conejo","El huerto","Conejo Alejo · 1.º"],["dadice","Un mundo maravilloso","Dadice"],["oso","La montaña","Oso Cresposo"]];
+const CURSO={sancho:"2.º · La península ibérica",robots:"Juego libre",jardin:"Juego libre",ciudad:"Juego libre"};
 // ================= iconos de los botones =================
 const flecha=r=>`<svg viewBox="0 0 100 100"><path d="M50 10L86 50H63V90H37V50H14Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round" transform="rotate(${r} 50 50)"/></svg>`;
 const giro=s=>`<svg viewBox="0 0 100 100"><g transform="${s<0?"translate(100 0) scale(-1 1)":""}"><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M60 4L90 24L60 44Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g></svg>`;
@@ -272,6 +273,11 @@ pulpo:`<g stroke="${INK}" stroke-width="3" fill="#d9c6e6" stroke-linejoin="round
 jirafa:`<g stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" fill="#f2c043"><path d="M30 60H72V72H30Z"/><path d="M60 62L62 20H70L72 64Z"/><ellipse cx="70" cy="16" rx="10" ry="7"/><path d="M33 72V94M41 72V94M62 72V94M70 72V94" stroke-width="4"/></g><g fill="#8a5a2a"><circle cx="40" cy="65" r="3"/><circle cx="52" cy="66" r="3"/><circle cx="66" cy="40" r="2.5"/><circle cx="66" cy="54" r="2.5"/></g><circle cx="73" cy="14" r="2" fill="${INK}"/><path d="M66 10L64 4M72 9L72 3" stroke="${INK}" stroke-width="2.5"/>`,
 pez:`<path d="M22 50Q40 24 66 38L86 26V74L66 62Q40 76 22 50Z" fill="#cfd8dc" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 42Q48 50 44 58M54 42Q58 50 54 58" stroke="${INK}" stroke-width="2" fill="none"/><circle cx="32" cy="46" r="3.5" fill="${INK}"/><path d="M26 56Q30 60 34 57" stroke="${INK}" stroke-width="2.5" fill="none"/><circle cx="14" cy="34" r="3" fill="#3db5e8"/><circle cx="10" cy="24" r="2" fill="#3db5e8"/>`,
 comida:`<path d="M20 50H80Q78 80 50 82Q22 80 20 50Z" fill="#e07a3a" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="50" cy="50" rx="30" ry="7" fill="#f6d36b" stroke="${INK}" stroke-width="3"/><circle cx="42" cy="46" r="5" fill="#c0392b" stroke="${INK}" stroke-width="2"/><circle cx="56" cy="45" r="4" fill="#7cc576" stroke="${INK}" stroke-width="2"/>`});
+Object.assign(D,{
+sarten:`<g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"><rect x="58" y="44" width="38" height="11" rx="5" fill="#6b4a2f" transform="rotate(-25 58 50)"/><circle cx="38" cy="56" r="28" fill="#3b4246"/></g><circle cx="38" cy="56" r="19" fill="#5d686e"/><path d="M26 48Q32 42 40 43" stroke="#9aa5ab" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+cochemorado:D.coche.replace(/#e0503a/g,"#7d3cc8")});
+D.sanchoSin=D.sancho.replace(/SANCHO RUEDAS/,"");
+for(const [k,t] of [["sanchoB","bla, bla"],["sanchoJ","ja, ja"],["sanchoJJ","ja, ja, ja"]])D[k]=`<g transform="translate(2 30) scale(.64)">${D.sanchoSin}</g><path d="M58 30Q50 40 52 44Q58 38 64 36Z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="72" cy="22" rx="25" ry="15" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="72" y="26" text-anchor="middle" font-family="CLig,sans-serif" font-size="${t.length>7?10:12}" fill="${INK}">${t}</text>`;
 const SIGNO=new Set(["–","!","¡","¿","?",".",",","¿ ?","¡ !"]);
 // c: celdas por filas. Cada celda: "lago", "sancho", "d:dibujo", "s:signo" o una palabra (ligada)
 const NIVELES=[
@@ -297,7 +303,104 @@ const NIVELES=[
   {p:"Toca la casilla con el signo que utilizas para separar palabras y hacer pausas en una oración.",t:"c",ok:[[2,1]]},
   {p:"Escribe, de las palabras de las casillas, una para nombre de persona, otra para nombre de lugar y otra para nombre de animal.",t:"e",n:3}]}
 ];
-const PRONTO_NIV=[[4,"Un «xuegu», un amigo","Principado de Asturias"],[5,"Una Navidad mágica en Duendilandia","Cantabria"],[6,"Un euskerrefugio muy especial","País Vasco"],[7,"Excursión al Ecoparque de La Rioja","La Rioja"],[8,"Unos San Fermines sin basura","Navarra"],[9,"Querido guardián del Ebro","Aragón"],[10,"Unas casitas por Sant Jordi","Cataluña"],[11,"Aprendiendo a comer entre naranjos","Comunidad Valenciana"],[12,"Un huerto vertical en Murcia","Región de Murcia"],[13,"Un huerto en Tierra de Gigantes","Castilla-La Mancha"],[14,"Aprendiendo a cuidarme desde la Alhambra","Andalucía"],[15,"Un día en el teatro de Mérida","Extremadura"]];
+const NIVELES_MAS=[
+{n:4,tit:"Un «xuegu», un amigo",ca:"Principado de Asturias",
+ c:[["La","d:u4_10","lago","sancho"],["d:u4_01","Punto final","Bonito","d:u4_31"],["El","d:u4_12","Punto y seguido","d:u4_32"],["Precioso","d:u4_13","d:u4_23","Punto y aparte"]],
+ d:3,reto:"Ayuda a Sancho Ruedas a jugar al escondite en el parque.",fin:[1,3],nfin:"al parque",
+ act:[{p:"Toca las dos casillas del tablero que sean cosas completamente diferentes.",t:"c",ok:[[3,1],[1,2]]},
+  {p:"Utiliza los artículos que hay en las casillas del tablero para que las oraciones se entiendan: ___ bosque tiene muchos árboles. ___ clase de música tiene muchos instrumentos.",t:"e",sol:["el la"]},
+  {p:"Colorea la casilla que tiene el punto que utilizamos al terminar de escribir un texto.",t:"c",ok:[[1,1]]},
+  {p:"Escribe la palabra de la casilla que es un lugar con una pizarra, donde lees y escribes, juegas con tus amigos y aprendes a construir un lugar mejor.",t:"e",sol:["aula","clase","colegio","escuela","el aula","la clase","el colegio","la escuela"]}]},
+{n:5,tit:"Una Navidad mágica en Duendilandia",ca:"Cantabria",
+ c:[["Ca","Las","Qui","d:u5_30"],["d:u5_01","d:u5_11","i:15","Que"],["Ce","Los","d:u5_22","Ci"],["d:u5_03","d:u5_13","lago","sancho"]],
+ d:3,reto:"Ayuda a Sancho Ruedas a jugar un partido de tenis.",fin:[0,1],nfin:"a la raqueta para jugar al tenis",
+ act:[{p:"Colorea la casilla que indica alegría y la casilla que expresa tristeza.",t:"c",ok:[[0,3],[1,1]]},
+  {p:"Rodea la casilla que tiene una cosa grande y una pequeña.",t:"c",ok:[[3,0]]},
+  {p:"Escribe correctamente el nombre de la cosa pequeña.",t:"e",sol:["casita"]},
+  {p:"Utiliza los artículos del tablero para que las oraciones sean en plural: ___ perros están buscando la pelota. ___ mesas de clase son verdes.",t:"e",sol:["los las"]},
+  {p:"Con las sílabas del tablero, completa las palabras: (casa) ___sa · (raqueta) ra___ta · (15) ___nce.",t:"e",sol:["ca que qui"]}]},
+{n:6,tit:"Un euskerrefugio muy especial",ca:"País Vasco",
+ c:[["Za","Las","d:u6_20","d:u6_30"],["d:u6_01","Ce","d:cochemorado","lago"],["Cucharilla","Los","Cucharón","sancho"],["d:u6_03","El","La","Ci"]],
+ obs:[[2,1]],d:3,reto:"Ayuda a Sancho Ruedas a llegar a la meta, esquivando el lago y el coche morado.",fin:[3,0],nfin:"a la meta",
+ act:[{p:"Busca en las casillas y escribe el aumentativo de la palabra cuchara.",t:"e",sol:["cucharón","cucharon"]},
+  {p:"Utiliza los artículos de las casillas para los siguientes nombres: ___ zapatillas · ___ moneda · ___ coche · ___ zapatos.",t:"e",sol:["las la el los"]},
+  {p:"Con las sílabas del tablero, completa las palabras: (céntimos) ___ntimos · (zapatos) ___patos · (50) ___ncuenta.",t:"e",sol:["ce za ci"]},
+  {p:"Con ayuda de los dibujos, escribe las palabras que faltan: Ayer fui con mi mamá a comprar unos ___ de vestir, y me quedé con los 50 ___ que sobraron para comprarme un ___ de naranja.",t:"e",sol:["zapatos céntimos zumo"]}]},
+{n:7,tit:"Excursión al Ecoparque de La Rioja",ca:"La Rioja",
+ c:[["i:¡AAARG!","lago","d:u7_20","i:¡GROAR!"],["sancho","d:u7_11","d:u7_21","Gue"],["Gui","d:u7_12","Biblioteca","d:u7_32"],["Ejército","d:u7_13","Dentadura","Logroño"]],
+ d:0,carga:"u8_00",deja:true,reto:"Ayuda a Sancho Ruedas a llevar al ratón a roer la red donde está el león.",fin:[2,0],nfin:"hasta el león",
+ act:[{p:"Colorea el bocadillo de un cómic y las viñetas de un cómic.",t:"c",ok:[[1,1],[3,2]]},
+  {p:"Encuentra en el tablero los nombres colectivos de: diente · soldado · libro.",t:"e",sol:["dentadura ejército biblioteca"]},
+  {p:"Con las sílabas del tablero, completa las palabras: ___tarra · ___ño · espa___tis · ___rrero.",t:"e",sol:["gui gui gue gue"]},
+  {p:"Completa con el sonido que harían estas imágenes del tablero: si gritase el caballero, haría ___. El león haría ___.",t:"e",sol:["aaarg groar"]}]},
+{n:8,tit:"Unos San Fermines sin basura",ca:"Navarra",
+ c:[["d:sarten","lago","Güe","d:u8_30"],["d:u8_01","d:u8_11","Biblioteca","d:u8_31"],["sancho","Ejército","Planta","d:u8_32"],["Güi","d:u8_13","d:u8_23","d:u8_33"]],
+ d:1,par:[{x:3,y:3,n:"el pez",lleva:"u8_33"},{x:2,y:3,n:"el pimiento",lleva:"u8_23"}],deja:true,
+ reto:"Ayuda a Sancho Ruedas a preparar, en la sartén, trucha rellena de pimiento: recoge el pez y el pimiento y llévalos a la sartén.",fin:[0,0],nfin:"a la sartén",
+ act:[{p:"Escribe las palabras que signifiquen lo mismo (búscalas en el tablero): Tengo que regar la ___ de mi habitación. Mi papá sacó dinero del ___ para hacer la compra. Me siento en el ___ del parque cuando termino de jugar. El ascensor llega hasta la segunda ___ del edificio.",t:"e"},
+  {p:"Coge las sílabas que aparecen en el tablero y completa las palabras: ci___ña · pin___no.",t:"e",sol:["güe güi","gue gui"]},
+  {p:"Completa el cuento con las palabras y dibujos del tablero: Érase una vez un joven ___ que vivía en ___ y le gustaba mucho comer ___. Un día, mientras leía un libro en la ___, el ___ le pidió su ___ para cantarle una canción a su amigo ___. Al final, Sancho Ruedas estuvo tan agradecido que les dio las gracias con un ___ del ojo.",t:"e"}]},
+{n:9,tit:"Querido guardián del Ebro",ca:"Aragón",
+ c:[["Un","Querido","Unos","Ji"],["sancho","d:u9_11","Gi","Una"],["d:u9_02","Unas","Zaragoza","Ge"],["Je","d:u9_13","Buenos días","d:u9_33"]],
+ d:3,par:[{x:0,y:2,n:"el panadero",lleva:"u9_02"},{x:1,y:3,n:"la panadería",deja:true}],orden:true,
+ reto:"Ayuda a Sancho Ruedas: lleva al panadero a la panadería y luego ve a la ciudad.",fin:[2,2],nfin:"a la ciudad",
+ act:[{p:"¿Qué palabra del tablero utilizas en un diario cuando empiezas? Tócala.",t:"c",ok:[[1,0]]},
+  {p:"Con las sílabas del tablero y con los dibujos, completa las palabras: ___nio · pá___na · ___rafa · ___sús.",t:"e",sol:["ge gi ji je"]},
+  {p:"Con las palabras del tablero, rellena los espacios teniendo en cuenta el género y el número: ___ flores · ___ caracoles · ___ casa · ___ pantalones · ___ coche · ___ árbol.",t:"e",sol:["unas unos una unos un un"]},
+  {p:"Pinta las imágenes del tablero que se relacionan entre sí y que tienen en común «pan».",t:"c",ok:[[0,2],[1,3],[3,3]]}]},
+{n:10,tit:"Unas casitas por Sant Jordi",ca:"Cataluña",
+ c:[["d:u10_00","Listo","d:u10_20","d:u10_30"],["d:u10_01","Ramón","lago","María"],["sancho","d:u10_12","d:u10_22","Alegre"],["d:u10_03","Rápido","d:u10_23","d:u10_33"]],
+ d:0,par:[{x:1,y:1,n:"Ramón",lleva:"hombre"},{x:3,y:1,n:"María",lleva:"mujer"}],deja:true,
+ reto:"Ayuda a Sancho Ruedas a recoger a Ramón y María y llevarlos a la panadería.",fin:[2,2],nfin:"a la panadería",
+ act:[{p:"¿Cómo es Sancho Ruedas? Escríbelo con las palabras del tablero: Sancho Ruedas es…",t:"e"},
+  {p:"Colorea los dibujos que son palabras que vienen de PAN.",t:"c",ok:[[2,2],[0,3]]},
+  {p:"De los dibujos del tablero, escribe si la R que llevan suena FUERTE o SUAVE: Sancho Ruedas · panadero · carta · Ramón · cara · María.",t:"e"},
+  {p:"¿Qué sientes cuando ves la imagen del dragón? Siento…",t:"e"}]},
+{n:11,tit:"Aprendiendo a comer entre naranjos",ca:"Comunidad Valenciana",
+ c:[["d:u11_00","Pequeñita","Blanco","Bl"],["d:u11_01","Br","Alta","d:u11_31"],["Azulado","d:u11_12","d:u11_22","sancho"],["d:u11_03","d:u11_13","Enorme","Orihuela"]],
+ d:3,par:[{x:0,y:0,n:"la bruja",lleva:"u11_00"}],orden:true,
+ reto:"Ayuda a Sancho Ruedas a recoger a la bruja y a llevarla a coger el libro.",fin:[2,2],nfin:"hasta el libro",
+ act:[{p:"Encuentra los dibujos de las cosas que tienen que ver con la escuela.",t:"c",ok:[[0,1],[2,2]]},
+  {p:"Colorea los adjetivos que mencionan el tamaño.",t:"c",ok:[[1,0],[2,1],[2,3]]},
+  {p:"Colorea los adjetivos que mencionan el color.",t:"c",ok:[[2,0],[0,2]]},
+  {p:"Escribe, con ayuda de las sílabas y dibujos del tablero, las palabras: ca___e · ___uja · som___ero · om___igo · ha___ar.",t:"e"},
+  {p:"Adivina, adivinanza: corta bien y no es cuchillo, afila y no es afilador, y te presta sus servicios para que escribas mejor. Es el…",t:"e",sol:["sacapuntas","el sacapuntas"]}]},
+{n:12,tit:"Un huerto vertical en Murcia",ca:"Región de Murcia",
+ c:[["d:u12_00","d:sanchoB","lago","Mp"],["d:u12_01","Murcia","d:u12_21","Ola"],["Mb","d:u12_12","d:u12_22","sancho"],["Hola","d:sanchoJ","d:sanchoJJ","d:u12_33"]],
+ d:1,par:[{x:1,y:0,n:"el Sancho que dice «bla, bla»"},{x:1,y:3,n:"el Sancho que dice «ja, ja»"},{x:2,y:3,n:"el Sancho que dice «ja, ja, ja»"}],
+ reto:"Ayuda a Sancho Ruedas a visitar a los otros Sanchos y terminar en Murcia.",fin:[1,1],nfin:"a Murcia",
+ act:[{p:"¿Qué dos palabras del tablero suenan igual, pero se escriben diferente? Tócalas.",t:"c",ok:[[3,1],[0,3]]},
+  {p:"¿Qué cosas hace Sancho Ruedas en los dibujos del tablero?",t:"e"},
+  {p:"Utiliza las letras del tablero y completa las palabras: co___a · ca___ana · ta___or · bo___ero.",t:"e",sol:["mb mp mb mb"]},
+  {p:"Murcia me da medio nombre, una letra has de cambiar, mas cuando llegues al lago, mi nombre podrás terminar. ¿Qué es?",t:"e",sol:["murciélago","el murciélago"]}]},
+{n:13,tit:"Un huerto en Tierra de Gigantes",ca:"Castilla-La Mancha",
+ c:[["lago","d:u13_10","i:100","d:u13_30"],["sancho","d:u13_11","Soñé","-illa"],["d:u13_02","Sonrío","d:u13_22","d:u13_32"],["-illo","d:u13_13","d:u13_23","Comeré"]],
+ d:2,reto:"Ayuda a Sancho Ruedas a visitar los molinos de viento.",fin:[3,0],nfin:"hasta los molinos de viento",
+ act:[{p:"Colorea los dibujos que forman la palabra paraguas.",t:"c",ok:[[2,2],[0,0]]},
+  {p:"Colorea los dibujos que forman la palabra ciempiés.",t:"c",ok:[[2,0],[1,1]]},
+  {p:"Colorea los dibujos que forman la palabra girasol.",t:"c",ok:[[0,2],[1,0]]},
+  {p:"Encuentra en el tablero las formas de los verbos soñar, comer y sonreír, y colócalas: Hoy ___ · Mañana ___ · Ayer ___.",t:"e",sol:["sonrío comeré soñé"]},
+  {p:"Coge las casillas -illo e -illa para formar nuevas palabras con: bastón · mesa · agua.",t:"e"},
+  {p:"Acaba esta rima utilizando -illo o -illa (usa alguna imagen del tablero): María, mi prima pequeñilla, come sopa en una…",t:"e",sol:["mesilla"]}]},
+{n:14,tit:"Aprendiendo a cuidarme desde la Alhambra",ca:"Andalucía",
+ c:[["Catalán","d:u14_10","pendientes","d:u12_33"],["pulsera","lago","Felicidad","collar"],["d:u14_02","Gallego","s:–","s:¿"],["Euskera","sancho","joyería","s:!"]],
+ d:3,par:[{x:1,y:0,n:"el anillo",lleva:"u14_10"},{x:0,y:2,n:"el lagarto",deja:true,lleva:"u14_02"}],orden:true,deja:true,
+ reto:"Ayuda a Sancho Ruedas a darle el anillo al lagarto y llevarlo después a la ciudad.",fin:[3,0],nfin:"a la ciudad",
+ act:[{p:"Busca en el tablero otras lenguas que se utilizan en España.",t:"c",ok:[[0,0],[1,2],[0,3]]},
+  {p:"Lee la oración «Los peces nadan en el mar». ¿Qué hacen los peces?",t:"e",sol:["nadan","nadar"]},
+  {p:"¿Qué signo utilizas para escribir un diálogo? Rodéalo.",t:"c",ok:[[2,2]]},
+  {p:"Completa con las palabras del tablero del campo semántico de joyería: Mi mamá lleva un ___ en su dedo anular. Los ___ de Julia son con forma de aro. Mi tío lleva una ___ en la muñeca izquierda.",t:"e",sol:["anillo pendientes pulsera"]}]},
+{n:15,tit:"Un día en el teatro de Mérida",ca:"Extremadura",
+ c:[["Amigo","d:u15_10","lago","d:u15_30"],["Cáceres","i:22 de junio","s:¿ ?","Pájaro"],["d:u15_02","s:¡ !","d:u15_22","d:u15_32"],["Ven a nuestra fiesta","sancho","Anzuelo","d:u15_33"]],
+ lagoOk:true,d:3,par:[{x:3,y:3,n:"el pez",lleva:"u15_33"}],orden:true,deja:true,
+ reto:"Ayuda a Sancho Ruedas a devolver el pez a su estanque.",fin:[2,0],nfin:"al estanque",
+ act:[{p:"Ordena las palabras del tablero por orden alfabético.",t:"e"},
+  {p:"Escribe un sinónimo de amigo y un antónimo.",t:"e"},
+  {p:"Escribe el singular de estas palabras: paredes · avestruces · redes · narices.",t:"e",sol:["pared avestruz red nariz"]},
+  {p:"Completa el cartel para nuestro festival de teatro del colegio, con las palabras del tablero (lugar, fecha e invitación).",t:"e"}]}
+];
+NIVELES.push(...NIVELES_MAS);
+const PRONTO_NIV=[];
 let LVL=null,ACT=null,MARCAS={};
 // dibujos originales de Santiago, vectorizados
 const DIBUJOS=new Set(["cuadro","pantalon","camiseta","libro","lago","botella","mesa","acueducto","nina","nino","hombre","mujer","jirafa","pulpo","pez"]);
@@ -306,11 +409,20 @@ function celdaSVG(v,x,y){
  if(v=="sancho")return "";
  if(v=="lago")v="d:lago";
  if(v.startsWith("d:")){const n=v.slice(2);
-  if(DIBUJOS.has(n))return `<image href="dibujos/${n}.svg" x="${X+7}" y="${Y+7}" width="86" height="86" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`;
+  if(DIBUJOS.has(n)||/^u\d+_/.test(n))return `<image href="dibujos/${n}.svg" x="${X+7}" y="${Y+7}" width="86" height="86" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`;
   return `<g transform="translate(${X+6} ${Y+6}) scale(.88)" pointer-events="none">${D[n]}</g>`}
- const sig=v.startsWith("s:"),t=sig?v.slice(2):v;
- const fs=sig?66:t.length<=2?58:Math.min(40,150/Math.max(3,t.length));
- return `<text x="${X+50}" y="${Y+(sig?68:60)}" text-anchor="middle" font-family="${sig?"CImpB":"CLig"},sans-serif" font-size="${fs}" fill="${INK}" pointer-events="none">${t}</text>`}
+ const sig=v.startsWith("s:"),imp=v.startsWith("i:"),t=(sig||imp)?v.slice(2):v;
+ if(sig)return `<text x="${X+50}" y="${Y+68}" text-anchor="middle" font-family="CImpB,sans-serif" font-size="66" fill="${INK}" pointer-events="none">${t}</text>`;
+ // repartir en 1, 2 o 3 líneas y elegir la que deja la letra más grande
+ const pal=t.split(" ");let mejor=null;
+ for(let n=1;n<=Math.min(3,pal.length);n++){
+  const lin=[];let resto=pal.slice();for(let k=n;k>0;k--){const tam=resto.join(" ").length/k;let l=resto.shift();while(resto.length>=k&&(l+" "+resto[0]).length<=tam+2)l+=" "+resto.shift();lin.push(l)}
+  if(resto.length)lin[lin.length-1]+=" "+resto.join(" ");
+  const larga=Math.max(...lin.map(l=>l.length)),fs=Math.min(larga<=2?58:44,160/Math.max(3,larga),88/(n*1.08));
+  if(!mejor||fs>mejor.fs)mejor={lin,fs,larga}}
+ let {lin,fs}=mejor;const apretar=fs<27;if(apretar)fs=Math.min(27,88/(lin.length*1.08));
+ const alto=fs*1.08,y0=Y+50-(lin.length-1)*alto/2+fs*.3;
+ return `<text text-anchor="middle" font-family="${imp?"CImpB":"CLig"},sans-serif" font-size="${fs}" fill="${INK}" pointer-events="none">${lin.map((l,i)=>`<tspan x="${X+50}" y="${y0+i*alto}"${apretar&&l.length*fs*.55>86?` textLength="86" lengthAdjust="spacingAndGlyphs"`:""}>${l}</tspan>`).join("")}</text>`}
 function abrirNiveles(){
  $("cb-menu").classList.remove("on");$("cb-juego").classList.remove("on");$("cb-niv").classList.add("on");
  $("cb-nivlista").innerHTML=NIVELES.map(l=>`<button class="cb-nivcard" data-n="${l.n}"><b>${l.n}</b><span>${l.tit}</span><small>${l.ca}</small></button>`).join("")+PRONTO_NIV.map(([n,t,c])=>`<button class="cb-nivcard" disabled><b>${n}</b><span>${t}</span><small>${c} · pronto</small></button>`).join("");
@@ -319,6 +431,7 @@ function empezarNivel(n){
  LVL=NIVELES.find(l=>l.n==n);cfg.cols=cfg.rows=4;T=TEMAS.sancho;
  const obs=new Set();let rob={x:0,y:0,d:LVL.d};
  LVL.c.forEach((fila,y)=>fila.forEach((v,x)=>{if(v=="lago"&&!LVL.lagoOk)obs.add(k(x,y));if(v=="sancho"){rob.x=x;rob.y=y}}));
+ (LVL.obs||[]).forEach(([x,y])=>obs.add(k(x,y)));
  TAB={robot:rob,meta:null,objs:new Set(),obs};
  SEQ=[];destino=null;ids=new Map();porId=new Map();ACT=null;MARCAS={};
  paleta();vista();editando=false;$("cb-herr").classList.remove("on");
@@ -333,7 +446,7 @@ function actividades(){
   (a.t=="c"?`<div class="cb-actb"><button data-a="marcar">👆 Marcar en el tablero</button><button data-a="comprobar">Comprobar</button><span class="cb-res"></span></div>`
   :`<div class="cb-actb"><input type="text" aria-label="Respuesta ${i+1}" placeholder="Escribe aquí tu respuesta">${a.sol?`<button data-a="comprobar">Comprobar</button>`:""}<span class="cb-res"></span></div>`)+`</div>`).join("");
 }
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.]/g,"").replace(/\s+/g," ").trim();
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:¡!¿?«»"()·-]/g," ").replace(/\by\b/g," ").replace(/\s+/g," ").trim();
 document.addEventListener("click",e=>{
  const b=e.target.closest(".cb-act button");if(!b)return;
  const caja=b.closest(".cb-act"),i=+caja.dataset.i,a=LVL.act[i],res=caja.querySelector(".cb-res");
@@ -348,25 +461,36 @@ function dibujarMarcas(){
  const svg=document.querySelector("#cb-tab svg");if(!svg)return;svg.querySelectorAll(".cb-marca").forEach(m=>m.remove());
  if(ACT===null)return;for(const o of (MARCAS[ACT]||[])){const [x,y]=o.split(",").map(Number);const c=document.createElementNS("http://www.w3.org/2000/svg","rect");
   c.setAttribute("class","cb-marca");c.setAttribute("x",x*100+5);c.setAttribute("y",y*100+5);c.setAttribute("width",90);c.setAttribute("height",90);c.setAttribute("rx",40);c.setAttribute("fill","none");c.setAttribute("stroke","#e05a5a");c.setAttribute("stroke-width",6);c.setAttribute("pointer-events","none");svg.appendChild(c)}}
-function cargaSVG(){return (EST.carga||[]).map((c,i)=>`<g transform="translate(${30+i*14} ${44}) scale(.4)">${D[c]}</g>`).join("")}
+function cargaSVG(){return (EST.carga||[]).map((c,i)=>{const x=24+i*18,y=36;return (D[c]&&!DIBUJOS.has(c))?`<g transform="translate(${x} ${y}) scale(.42)">${D[c]}</g>`:`<image href="dibujos/${c}.svg" x="${x}" y="${y}" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>`}).join("")}
 function ponerCarga(){const g=$("cb-carga");if(g)g.innerHTML=cargaSVG()}
 function llegadaNivel(){
- if(!LVL)return;const [fx,fy]=LVL.fin;
- if(EST.x==fx&&EST.y==fy){SON.coger();chispas(fx,fy,["#f2c230","#fff3a8","#ef9a55"],10)}}
-function resultadoNivel(){
+ if(!LVL)return;const P=LVL.par||[];
+ P.forEach((p,i)=>{if(EST.x==p.x&&EST.y==p.y&&!EST.vis.has(i)&&(!LVL.orden||P.slice(0,i).every((_,j)=>EST.vis.has(j)))){
+  EST.vis.add(i);if(p.deja)EST.carga=[];if(p.lleva)EST.carga.push(p.lleva);ponerCarga();SON.coger();chispas(p.x,p.y,["#f2c230","#fff3a8","#5bc489"],12);
+  msg(`✔ Sancho Ruedas ha pasado por ${p.n}.`,"bien")}});
  const [fx,fy]=LVL.fin;
- if(EST.x==fx&&EST.y==fy){if(LVL.deja){EST.carga=[];ponerCarga()}SON.bien();fiesta();
-  msg(`🎉 ¡Muy bien! Sancho Ruedas ha llegado ${LVL.nfin}. <small>Lo has hecho con ${aplanar(SEQ).length} órdenes. Ahora escribe en tu cuaderno las indicaciones que le has dado.</small>`,"bien")}
- else msg(`Sancho Ruedas no ha llegado ${LVL.nfin}. Revisa las órdenes o prueba el paso a paso.`,"mal")}
+ if(EST.x==fx&&EST.y==fy&&EST.vis.size==P.length){SON.coger();chispas(fx,fy,["#f2c230","#fff3a8","#ef9a55"],10)}}
+function resultadoNivel(){
+ const [fx,fy]=LVL.fin,P=LVL.par||[],faltan=P.filter((_,i)=>!EST.vis.has(i)).map(p=>p.n);
+ const enFin=EST.x==fx&&EST.y==fy;
+ if(enFin&&!faltan.length){if(LVL.deja){EST.carga=[];ponerCarga()}SON.bien();fiesta();
+  msg(`🎉 ¡Muy bien! Sancho Ruedas ha llegado ${LVL.nfin}. <small>Lo has hecho con ${aplanar(SEQ).length} órdenes. Ahora escribe en tu cuaderno las indicaciones que le has dado.</small>`,"bien");return}
+ const lista=faltan.length>1?faltan.slice(0,-1).join(", ")+" y "+faltan[faltan.length-1]:faltan[0];
+ if(enFin)msg(`Sancho Ruedas ha llegado ${LVL.nfin}, pero antes tenía que pasar por ${lista}${LVL.orden?" (y en orden)":""}.`,"mal");
+ else msg(`Sancho Ruedas no ha llegado ${LVL.nfin}${faltan.length?`, y le falta pasar por ${lista}`:""}. Revisa las órdenes o prueba el paso a paso.`,"mal")}
 
 // ================= menú =================
 const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false};
 function grupo(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
-$("o-tema").innerHTML=Object.entries(TEMAS).map(([k,t])=>`<button data-v="${k}" aria-pressed="${k==cfg.tema}"><svg viewBox="0 0 100 100">${D[t.rob]}</svg>${t.n}</button>`).join("")+PRONTO.map(n=>`<button disabled><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#eee" stroke="#bbb" stroke-width="4"/><text x="50" y="62" font-size="34" text-anchor="middle" fill="#999">?</text></svg>${n}<small>pronto</small></button>`).join("");
+function pintarTemas(){
+ const niv=cfg.modo=="niveles";
+ $("o-tema").innerHTML=Object.entries(TEMAS).map(([k,t])=>{const off=niv&&k!="sancho";return `<button data-v="${k}" aria-pressed="${k==cfg.tema}" ${off?"disabled":""}><svg viewBox="0 0 100 100">${D[t.rob]}</svg>${t.n}<small>${CURSO[k]||""}</small></button>`}).join("")+
+  PRONTO.map(([f,n,c])=>`<button disabled><img src="personajes/${f}.svg" alt="" style="width:64px;height:64px;object-fit:contain">${n}<small>${c} · pronto</small></button>`).join("")}
+pintarTemas();
 grupo("o-tema",v=>cfg.tema=v);
 cfg.modo="libre";
-grupo("o-modo",v=>{cfg.modo=v;document.querySelectorAll(".cb-sololibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"){cfg.fle="giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v=="giran"));$("o-fle-ayuda").textContent=AYF.giran}
- $("o-modo-ayuda").textContent=v=="niveles"?"Las 15 unidades de Sancho Ruedas: tableros de 4 × 4 con contenidos de Lengua y otras áreas, actividades y un reto en cada una. Elige abajo el tipo de flechas.":"En el juego libre montas tú el tablero o pides uno sorpresa."});
+grupo("o-modo",v=>{cfg.modo=v;if(v=="niveles")cfg.tema="sancho";pintarTemas();document.querySelectorAll(".cb-tamlibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"){cfg.fle="giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v=="giran"));$("o-fle-ayuda").textContent=AYF.giran}
+ $("o-modo-ayuda").textContent=v=="niveles"?"Cada temática tiene sus niveles para un curso. Ya está lista «La península ibérica» con Sancho Ruedas (2.º): 15 unidades con tablero de contenidos, actividades y reto.":"En el juego libre montas tú el tablero o pides uno sorpresa."});
 for(const s of ["o-col","o-fil"])$(s).innerHTML=[2,3,4,5,6,7,8].map(n=>`<option ${n==5?"selected":""}>${n}</option>`).join("");
 grupo("o-tam",v=>{$("o-otro").hidden=v!="otro";if(v!="otro"){const [c,r]=v.split("x");cfg.cols=+c;cfg.rows=+r}else leerOtro()});
 function leerOtro(){cfg.cols=+$("o-col").value;cfg.rows=+$("o-fil").value}
@@ -383,7 +507,7 @@ function tableroInicial(){
  const c=cfg.cols,r=cfg.rows;
  TAB={robot:{x:0,y:r-1,d:0},meta:{x:c-1,y:0},objs:new Set(),obs:new Set()};
 }
-function copiaEstado(){EST={x:TAB.robot.x,y:TAB.robot.y,d:TAB.robot.d,rot:TAB.robot.d*90,objs:new Set(TAB.objs),obs:new Set(TAB.obs),err:false,carga:LVL&&LVL.carga?[LVL.carga]:[]}}
+function copiaEstado(){EST={x:TAB.robot.x,y:TAB.robot.y,d:TAB.robot.d,rot:TAB.robot.d*90,objs:new Set(TAB.objs),obs:new Set(TAB.obs),err:false,carga:LVL&&LVL.carga?[LVL.carga]:[],vis:new Set()}}
 // ================= dibujo del tablero =================
 function dibujar(){
  const c=cfg.cols,r=cfg.rows,S=100,s=[];
