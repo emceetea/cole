@@ -95,14 +95,15 @@ body.imp #hoja{display:flex}
 .subnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;white-space:nowrap;flex:none}
 .subnav a:hover,.subnav a[aria-current]{background:var(--ink);color:#fff}
 .migas{font-size:14px;margin:0 0 10px;color:#3d4a50}.migas a{color:var(--ink)}.migas span{margin:0 6px}
-@media(max-width:400px){.nav a{font-size:13.5px!important;padding:5px 6px!important}}
+@media(max-width:400px){.nav a{font-size:13.5px!important;padding:5px 7px!important}}
+@media(max-width:900px){.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;flex:none}}
 @media(max-width:760px){.nav{gap:2px;padding:7px 6px}.nav a{font-size:14.5px;padding:5px 8px}.subnav{justify-content:flex-start}.subnav a{font-size:14px;padding:4px 10px}}
 @media print{.subnav,.migas{display:none}}
 @media print{.nav{display:none}}
 footer{margin-top:40px;padding-top:12px;border-top:1.5px solid var(--ink);font-size:14px}
 a{color:var(--ink)}
 @media(max-width:700px){.fila>.et{min-width:100%}.tx.F{font-size:23px}}
-</style></head><body class="sec-dict"><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../" aria-current="page">Lengua</a><a href="../../../matematicas/">Matemáticas</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Dictados"><a href="../">Portada</a><a href="./" aria-current="page">Buscador</a><a href="../generador/">Generador</a><a href="../como-usar/">Cómo usarlos</a><a href="../justificacion/">Justificación</a></nav><main><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../">Lengua</a><span>›</span><a href="../">Dictados</a><span>›</span>Buscador</p>
+</style></head><body class="sec-dict"><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../" aria-current="page">Lengua</a><a href="../../../matematicas/">Matemáticas</a><a href="../../../plastica/">Plástica</a><a href="../../../atencion-educativa/">Atención Educativa</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Dictados"><a href="../">Portada</a><a href="./" aria-current="page">Buscador</a><a href="../generador/">Generador</a><a href="../como-usar/">Cómo usarlos</a><a href="../justificacion/">Justificación</a></nav><main><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../">Lengua</a><span>›</span><a href="../">Dictados</a><span>›</span>Buscador</p>
 <h1>Buscador<br>de dictados</h1><div class="sub">756 dictados para toda la Primaria</div>
 <section class="panel" aria-label="Filtros">
 <div class="fila"><span class="et">Buscar</span><input type="search" id="q" aria-label="Buscar una palabra" placeholder="Una palabra del dictado o de sus palabras clave (por ejemplo: bicicleta)"></div>
@@ -121,8 +122,8 @@ a{color:var(--ink)}
 <div class="res"><b id="cnt"></b><button class="btn" id="pall">Proyectar estos dictados</button><button class="btn sec" id="azar">Dictado al azar</button></div>
 <div id="out"></div><button class="btn sec" id="mas">Ver más</button>
 <p class="otros"><a href="../">← Modelos de dictados</a> · <a href="../generador/">Generador de dictados</a> · <a href="../como-usar/">Cómo usarlos</a></p>
-<footer><a href="../../../">Cole</a> · <a href="../../">Lengua</a> · <a href="../../../matematicas/">Matemáticas</a> · <a href="../../../aula/">Aula</a> · <a href="../../../fuentes/">Fuentes</a> · Santiago Expósito Jiménez · Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1 · <a href="../../../novedades/">Novedades</a></footer>
-</main>
+<footer><a href="../../../">Cole</a> · <a href="../../">Lengua</a> · <a href="../../../matematicas/">Matemáticas</a> · <a href="../../../plastica/">Plástica</a> · <a href="../../../atencion-educativa/">Atención Educativa</a> · <a href="../../../aula/">Aula</a> · <a href="../../../fuentes/">Fuentes</a> · Santiago Expósito Jiménez · Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1 · <a href="../../../novedades/">Novedades</a></footer>
+</main><script>document.querySelectorAll(".nav,.subnav").forEach(function(n){var a=n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script>
 <div id="proy" role="dialog" aria-label="Proyección"><div class="pt"><h2 id="ph"></h2><span id="pd" class="tag"></span></div>
 <div class="pc" id="pcard"><div class="pn" id="pn"></div><div class="ptx" id="ptx"></div></div>
 <div class="pf"><span id="pi"></span><span><button id="pprev">← Anterior</button> <button id="pnext">Siguiente →</button> <button id="pcl">Cerrar (Esc)</button></span></div></div><dialog id="dh"><form method="dialog"><h3>Hoja para imprimir</h3>
