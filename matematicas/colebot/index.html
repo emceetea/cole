@@ -114,7 +114,10 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .cb-seq.vacia::before{content:"Arrastra aquí las flechas, o tócalas para añadirlas.";color:#7a868c;font-size:16px;padding:16px 6px}
 .cb-chip{width:58px;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--ink);touch-action:none;user-select:none;cursor:grab;flex:none;position:relative}
 .cb-chip svg{width:72%;height:72%;pointer-events:none}
-.cb-chip.act{outline:4px solid #f2c230;outline-offset:2px}
+.cb-chip{transition:transform .15s,box-shadow .15s,opacity .2s}
+.cb-chip.act{transform:scale(1.14);box-shadow:0 0 0 2.5px var(--ink),0 0 0 7px #f2c230,0 0 18px 6px rgba(242,194,48,.75);z-index:2}
+.cb-chip.hecha{opacity:.5}
+.cb-loop.act{box-shadow:0 0 0 2px var(--ink),0 0 0 6px #f2c230}
 .cb-chip.err{background:#e86a5c!important}
 .cb-loop{display:flex;align-items:stretch;border-radius:14px;box-shadow:0 0 0 2px var(--ink);background:#cdbdf2;padding:4px;gap:4px;touch-action:none;flex:none;max-width:100%}
 .cb-loop.sel{outline:4px dashed #6c4fc2;outline-offset:2px}
@@ -528,8 +531,9 @@ function resultado(){
  if(enMeta)msg(`Has llegado a ${T.txt.meta}, pero te ${falta==1?"falta":"faltan"} ${falta} ${falta==1?T.txt.obj1:T.txt.obj} por ${cfg.acc=="coger"?"coger":"recoger"}.`,"mal");
  else if(TAB.meta)msg(`${T.quien||"Colebot"} no ha llegado a ${T.txt.meta}. Revisa las órdenes o prueba el paso a paso.`,"mal");
  else msg("¡Hecho!")}
-function marcar(i,cl){document.querySelectorAll(".cb-chip").forEach(c=>c.classList.remove("act"));if(i<0)return;const n=PLANO[i];const el=document.querySelector(`.cb-chip[data-id="${ids.get(n)}"]`);if(el)el.classList.add(cl||"act")}
-function reiniciar(){corriendo=false;pasoIdx=-1;copiaEstado();document.querySelectorAll(".cb-chip").forEach(c=>c.classList.remove("act","err"));dibujar();
+function marcar(i,cl){document.querySelectorAll(".cb-chip.act,.cb-loop.act").forEach(c=>c.classList.remove("act"));if(i<0){document.querySelectorAll(".cb-chip.hecha").forEach(c=>c.classList.remove("hecha"));return}const n=PLANO[i];const el=document.querySelector(`.cb-chip[data-id="${ids.get(n)}"]`);if(el){el.classList.remove("hecha");el.classList.add(cl||"act");const lp=el.closest(".cb-loop");if(lp)lp.classList.add("act")}}
+function hecha(i){const n=PLANO[i];const el=document.querySelector(`.cb-chip[data-id="${ids.get(n)}"]`);if(el){el.classList.remove("act");el.classList.add("hecha")}}
+function reiniciar(){corriendo=false;pasoIdx=-1;copiaEstado();document.querySelectorAll(".cb-chip").forEach(c=>c.classList.remove("act","err","hecha"));document.querySelectorAll(".cb-loop.act").forEach(c=>c.classList.remove("act"));dibujar();
  if(LVL){msg(LVL.reto);return}
  msg(TAB.meta?`Lleva a ${T.quien||"Colebot"} hasta ${T.txt.meta}${TAB.objs.size?` ${cfg.acc=="coger"?"cogiendo":"pasando por"} ${T.txt.todos}`:""}${TAB.obs.size?` sin chocar con ${T.txt.obsA}`:""}.`:"Coloca la meta con «Editar tablero».")}
 async function todo(){
@@ -537,7 +541,7 @@ async function todo(){
  PLANO=aplanar(SEQ);if(!PLANO.length){msg("Primero pon alguna orden en la línea.","mal");return}
  reiniciar();corriendo=true;msg(`${T.quien||"Colebot"} está en marcha…`);
  document.documentElement.style.setProperty("--vel",$("cb-vel").value+"s");
- for(let i=0;i<PLANO.length;i++){if(!corriendo)return;marcar(i);FLUJO={a:seguido(PLANO[i-1],PLANO[i]),b:seguido(PLANO[i],PLANO[i+1])};const r=await ejecutar(PLANO[i]);if(r!==true){marcar(i,"err");msg(r+` <small>(orden ${i+1})</small>`,"mal");corriendo=false;return}}
+ for(let i=0;i<PLANO.length;i++){if(!corriendo)return;marcar(i);FLUJO={a:false,b:false};const r=await ejecutar(PLANO[i]);if(r!==true){marcar(i,"err");msg(r+` <small>(orden ${i+1})</small>`,"mal");corriendo=false;return}hecha(i);await espera(Math.min(220,+$("cb-vel").value*450))}
  marcar(-1);corriendo=false;resultado()}
 async function paso(){
  if(corriendo)return;if(editando)alternarEdicion();
@@ -547,7 +551,7 @@ async function paso(){
  corriendo=true;marcar(pasoIdx);msg(`Orden ${pasoIdx+1} de ${PLANO.length}: <b>${NOMBRE[PLANO[pasoIdx].c]}</b>`);
  FLUJO={a:false,b:false};const r=await ejecutar(PLANO[pasoIdx]);corriendo=false;
  if(r!==true){marcar(pasoIdx,"err");msg(r+` <small>(orden ${pasoIdx+1})</small>`,"mal");pasoIdx=PLANO.length;return}
- pasoIdx++;if(pasoIdx>=PLANO.length){marcar(-1);resultado()}}
+ hecha(pasoIdx);pasoIdx++;if(pasoIdx>=PLANO.length){marcar(-1);resultado()}}
 $("cb-go").onclick=todo;$("cb-paso").onclick=paso;$("cb-reini").onclick=()=>reiniciar();
 // ================= editor =================
 const HERR=[["robot","Robot"],["meta","Meta"],["obj","Objeto"],["obs","Obstáculo"],["goma","Borrar"]];
