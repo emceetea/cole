@@ -171,12 +171,21 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .cb-nivcard b{font-family:Titular;font-weight:400;font-size:30px;line-height:1;color:#c8642f}
 .cb-nivcard small{color:#3d4a50}.cb-nivcard:disabled{opacity:.5;cursor:default}
 .cb-lvltit{display:none;font-size:20px;margin:0 0 10px}.cb-modoniv .cb-lvltit{display:block}
-.cb-modoniv #cb-editar,.cb-modoniv #cb-sorpresa{display:none}
+.cb-modoniv #cb-editar,.cb-modoniv #cb-sorpresa,.cb-modoniv .cb-retol{display:none}
+.cb-retol{font:700 15px Texto,sans-serif;display:inline-flex;align-items:center;gap:6px}.cb-retol select{font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px 6px;max-width:min(330px,70vw)}
 #cb-acts{display:none}.cb-modoniv #cb-acts{display:block;margin-top:14px}
 .cb-act{border-top:1.5px dashed #c9c9c9;padding:8px 0}.cb-act p{margin:0 0 6px;font-size:18px}
 .cb-act.activa{background:#fff6cc;border-radius:10px;padding:8px}
 .cb-actb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cb-actb button{font:700 15px Texto,sans-serif;border:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);border-radius:12px;padding:6px 12px;cursor:pointer}
+.cb-modo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}.cb-modo button{font:700 15px Texto,sans-serif;border:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);border-radius:12px;padding:6px 12px;cursor:pointer}.cb-modo button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.cb-huecos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1}
+.cb-h2{min-width:90px;min-height:42px;border:2px dashed #8a979d;border-radius:10px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px 10px;font:24px CLig,Texto,sans-serif;cursor:pointer}
+.cb-h2.lleno{border-style:solid;border-color:var(--ink);background:#fffbe6}.cb-h2.sobre{background:#e3f4ff;border-color:#2f7fc1}
+.cb-banco2{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px;padding:8px;background:#f4efe6;border-radius:12px}
+.cb-pal2{font:24px CLig,Texto,sans-serif;border:0;background:#fff;box-shadow:0 0 0 2px var(--ink);border-radius:10px;padding:3px 11px;cursor:grab;touch-action:none;user-select:none}
+.cb-pal2.usada{opacity:.35}.cb-ghost2{position:fixed;pointer-events:none;z-index:99;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 6px 16px rgba(0,0,0,.3)!important}
+.cb-arr .cb-actb input{display:none}.cb-esc .cb-banco2,.cb-esc .cb-huecos{display:none}
 .cb-actb input{font:18px CLig,Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px 8px;min-width:240px;flex:1}
 .cb-res{font-weight:700}.cb-res.ok{color:#2e9d4f}.cb-res.no{color:#c0392b}
 @media(max-width:860px){.cb-mesa{grid-template-columns:1fr}.cb-pal{grid-template-columns:repeat(6,1fr)}.cb-btn{border-radius:12px}}
@@ -200,11 +209,6 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
  <div class="cb-sec"><h3>Tipo de flechas</h3><div class="cb-opc" id="o-fle"><button data-v="mueven" aria-pressed="true">Flechas que mueven</button><button data-v="giran">Flechas que giran</button></div>
   <p class="ayuda" id="o-fle-ayuda"></p></div>
 
- <div class="cb-sec cb-tamlibre"><h3>Objetivo del juego</h3>
-  <div class="cb-opc" id="o-obj"><button data-v="auto" aria-pressed="true">Llegar a la meta (cogiendo los objetos)</button><button data-v="meta">Solo llegar a la meta</button><button data-v="coger">Coger todos los objetos</button><button data-v="evitar">Llegar a la meta sin tocar los objetos</button><button data-v="recorrer">Pasar por todas las casillas</button></div>
-  <p style="margin:12px 0 6px;font-weight:700">Condiciones (puedes marcar varias)</p>
-  <div class="cb-opc" id="o-cond"><button data-v="sinIzq" aria-pressed="false">Sin girar a la izquierda</button><button data-v="sinDer" aria-pressed="false">Sin girar a la derecha</button><button data-v="atras" aria-pressed="false">Solo marcha atrás</button><button data-v="norep" aria-pressed="false">Sin pisar dos veces la misma casilla</button><button data-v="max" aria-pressed="false">Máximo de órdenes</button><select id="o-max" aria-label="Número máximo de órdenes" hidden></select></div>
-  <p class="ayuda" id="o-obj-ayuda">Las condiciones quitan flechas de la paleta o ponen límites. «Solo marcha atrás» usa las flechas que giran.</p></div>
  <div class="cb-sec cb-tamlibre"><h3>Estilo del tablero</h3>
   <p style="margin:0 0 6px;font-weight:700">Colores</p>
   <div class="cb-opc" id="o-col2"><button data-v="tema" aria-pressed="true">Los de la temática</button><button data-v="pastel">Pastel</button><button data-v="hierba">Hierba</button><button data-v="arena">Arena</button><button data-v="mar">Mar</button><button data-v="gris">Gris</button><button data-v="bn">Blanco y negro</button></div>
@@ -227,7 +231,7 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 </div>
 <div class="cb-pant" id="cb-juego">
  <p class="cb-lvltit" id="cb-lvltit"></p>
- <div class="cb-barra"><button id="cb-volver">← Menú</button><button id="cb-editar" aria-pressed="false">✏️ Editar tablero</button><button id="cb-sorpresa">🎲 Tablero sorpresa</button><span class="esp"></span>
+ <div class="cb-barra"><button id="cb-volver">← Menú</button><button id="cb-editar" aria-pressed="false">✏️ Editar tablero</button><button id="cb-sorpresa">🎲 Tablero sorpresa</button><label class="cb-retol">🎯 Reto <select id="cb-reto" aria-label="Reto"></select><select id="cb-max" aria-label="Número máximo de órdenes" hidden></select></label><span class="esp"></span>
   <label style="font-weight:700;font-size:15px">Velocidad <select id="cb-vel" style="font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:3px"><option value=".8">Lenta</option><option value=".45" selected>Normal</option><option value=".22">Rápida</option></select></label>
   <button id="cb-son" aria-pressed="true" title="Sonido">🔊</button></div>
  <div class="cb-herr" id="cb-herr"><b>Toca una casilla para poner:</b></div>
@@ -276,10 +280,9 @@ paquete:`<g stroke="${INK}" stroke-width="3.5"><rect x="20" y="26" width="60" he
 const TEMAS={
  sancho:{n:"Sancho Ruedas",quien:"Sancho Ruedas",rob:"sancho",meta:"ciudad",obj:"anillo",obs:"olivo",tile:["#f2e2bd","#e8d4a8"],borde:"#c9a66b",txt:{meta:"la ciudad",obj:"anillos",obs:"olivos",uno:"un olivo",obj1:"anillo",todos:"todos los anillos",obsA:"los olivos"}},
  robots:{n:"Robots",rob:"robot",meta:"bateria",obj:"engranaje",obs:"caja",tile:["#e3ebf1","#d3dee7"],borde:"#9db1c0",txt:{meta:"la batería",obj:"engranajes",obs:"cajas",uno:"una caja",obj1:"engranaje",todos:"todos los engranajes",obsA:"las cajas"}},
- jardin:{n:"El jardín",rob:"abeja",meta:"colmena",obj:"flor",obs:"piedra",tile:["#c4e6a6","#b2dc93"],borde:"#7fb560",txt:{meta:"la colmena",obj:"flores",obs:"piedras",uno:"una piedra",obj1:"flor",todos:"todas las flores",obsA:"las piedras"}},
- ciudad:{n:"La ciudad",rob:"coche",meta:"meta",obj:"paquete",obs:"cono",tile:["#d9dde0","#cbd0d4"],borde:"#8f979c",txt:{meta:"la meta",obj:"paquetes",obs:"conos",uno:"un cono",obj1:"paquete",todos:"todos los paquetes",obsA:"los conos"}}};
+ jardin:{n:"El jardín",rob:"abeja",meta:"colmena",obj:"flor",obs:"piedra",tile:["#c4e6a6","#b2dc93"],borde:"#7fb560",txt:{meta:"la colmena",obj:"flores",obs:"piedras",uno:"una piedra",obj1:"flor",todos:"todas las flores",obsA:"las piedras"}},};
 const PRONTO=[["conejo","El huerto","Conejo Alejo · 1.º"],["dadice","Un mundo maravilloso","Dadice"],["oso","La montaña","Oso Cresposo"]];
-const CURSO={sancho:"2.º · La península ibérica",robots:"Juego libre",jardin:"Juego libre",ciudad:"Juego libre"};
+const CURSO={sancho:"2.º · La península ibérica",robots:"Juego libre",jardin:"Juego libre"};
 // ================= iconos de los botones =================
 const flecha=r=>`<svg viewBox="0 0 100 100"><path d="M50 10L86 50H63V90H37V50H14Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round" transform="rotate(${r} 50 50)"/></svg>`;
 const giro=s=>`<svg viewBox="0 0 100 100"><g transform="${s<0?"translate(100 0) scale(-1 1)":""}"><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M60 4L90 24L60 44Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g></svg>`;
@@ -456,9 +459,9 @@ carta:`<g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"><rect x="14
 moneda:`<circle cx="50" cy="50" r="30" fill="#f2c230" stroke="${INK}" stroke-width="3.5"/><circle cx="50" cy="50" r="20" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M40 40Q44 34 50 33" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".8"/>`,
 valla:`<g stroke="${INK}" stroke-width="3.5"><rect x="20" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="71" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="10" y="30" width="80" height="26" rx="3" fill="#fff"/></g><g fill="#e0533d">${[0,1,2,3].map(i=>`<path d="M${17+i*19} 32h10l-8 22h-10z"/>`).join("")}</g><rect x="10" y="30" width="80" height="26" rx="3" fill="none" stroke="${INK}" stroke-width="3.5"/>`,
 bache:`<path d="M16 56Q18 36 42 38Q60 26 76 42Q90 56 74 68Q54 82 32 74Q14 70 16 56Z" fill="#555c61" stroke="${INK}" stroke-width="3.5"/><path d="M14 40L22 46M84 32L76 40M86 76L78 70" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`});
-const VARS={sancho:{objs:["anillo","libro","botella","camiseta"],obss:["olivo","lago","cono"]},robots:{objs:["engranaje","tuerca","tornillo"],obss:["caja","barril","aceite"]},jardin:{objs:["flor","seta","fresa"],obss:["piedra","charco","tronco"]},ciudad:{objs:["paquete","carta","moneda"],obss:["cono","valla","bache"]}};
+const VARS={sancho:{objs:["anillo","libro","botella","camiseta"],obss:["olivo","lago","cono"]},robots:{objs:["engranaje","tuerca","tornillo"],obss:["caja","barril","aceite"]},jardin:{objs:["flor","seta","fresa"],obss:["piedra","charco","tronco"]}};
 for(const t in VARS)Object.assign(TEMAS[t],VARS[t]);
-TEMAS.sancho.txt.objA="los anillos";TEMAS.robots.txt.objA="los engranajes";TEMAS.jardin.txt.objA="las flores";TEMAS.ciudad.txt.objA="los paquetes";
+TEMAS.sancho.txt.objA="los anillos";TEMAS.robots.txt.objA="los engranajes";TEMAS.jardin.txt.objA="las flores";
 const NOMS={anillo:"un anillo",libro:"un libro",botella:"una botella",camiseta:"una camiseta",olivo:"un olivo",lago:"el lago",cono:"un cono",engranaje:"un engranaje",tuerca:"una tuerca",tornillo:"un tornillo",caja:"una caja",barril:"un barril",aceite:"una mancha de aceite",flor:"una flor",seta:"una seta",fresa:"una fresa",piedra:"una piedra",charco:"un charco",tronco:"un tronco",paquete:"un paquete",carta:"una carta",moneda:"una moneda",valla:"una valla",bache:"un bache"};
 const FICH=["acueducto","botella","camiseta","cuadro","hombre","jirafa","lago","libro","mesa","mujer","nina","nino","pantalon","pez","pulpo","u10_00","u10_01","u10_03","u10_12","u10_20","u10_22","u10_23","u10_30","u10_33","u11_00","u11_01","u11_03","u11_12","u11_13","u11_22","u11_31","u12_00","u12_01","u12_12","u12_21","u12_22","u12_33","u13_02","u13_10","u13_11","u13_13","u13_22","u13_23","u13_30","u13_32","u14_02","u14_10","u15_02","u15_10","u15_22","u15_30","u15_32","u15_33","u4_01","u4_10","u4_12","u4_13","u4_23","u4_31","u4_32","u5_01","u5_03","u5_11","u5_13","u5_22","u5_30","u6_01","u6_03","u6_20","u6_30","u7_11","u7_12","u7_13","u7_20","u7_21","u7_32","u8_00","u8_01","u8_11","u8_13","u8_23","u8_30","u8_31","u8_32","u8_33","u9_02","u9_11","u9_13","u9_33"],PERS=["conejo","dadice","oso","zanahoria"];
 let MIA={quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der",imgs:{}};
@@ -523,10 +526,32 @@ function empezarNivel(n){
  $("cb-juego").scrollIntoView({behavior:"smooth",block:"start"})}
 function actividades(){
  const box=$("cb-acts");
- box.innerHTML=`<h3>Actividades del tablero</h3>`+LVL.act.map((a,i)=>`<div class="cb-act" data-i="${i}"><p><b>${i+1}.</b> ${a.p}</p>`+
+ const hayE=LVL.act.some(a=>a.t=="e");
+ box.className="cb-sec "+(MODOR=="arr"?"cb-arr":"cb-esc");
+ box.innerHTML=`<h3>Actividades del tablero</h3>`+(hayE?`<div class="cb-modo"><b>Para responder:</b><button data-m="esc" aria-pressed="${MODOR=="esc"}">✍️ Escribir</button><button data-m="arr" aria-pressed="${MODOR=="arr"}">🧩 Arrastrar o tocar palabras</button></div>`:"")+LVL.act.map((a,i)=>`<div class="cb-act" data-i="${i}"><p><b>${i+1}.</b> ${a.p}</p>`+
   (a.t=="c"?`<div class="cb-actb"><button data-a="marcar">👆 Marcar en el tablero</button><button data-a="comprobar">Comprobar</button><span class="cb-res"></span></div>`
-  :`<div class="cb-actb"><input type="text" aria-label="Respuesta ${i+1}" placeholder="Escribe aquí tu respuesta">${a.sol?`<button data-a="comprobar">Comprobar</button>`:""}<span class="cb-res"></span></div>`)+`</div>`).join("");
+  :`<div class="cb-actb"><input type="text" aria-label="Respuesta ${i+1}" placeholder="Escribe aquí tu respuesta"><span class="cb-huecos">${Array.from({length:huecos(a)},(_,j)=>`<span class="cb-h2" data-h="${j}" role="button" aria-label="Hueco ${j+1}"></span>`).join("")}</span>${a.sol?`<button data-a="comprobar">Comprobar</button>`:""}<span class="cb-res"></span></div><div class="cb-banco2">${bancoAct(a).map(w=>`<button class="cb-pal2" data-w="${w.replace(/"/g,"&quot;")}">${w}</button>`).join("")}</div>`)+`</div>`).join("");
 }
+let MODOR="esc";try{MODOR=localStorage.getItem("colebot-resp")||"esc"}catch(e){}
+function huecos(a){const b=(a.p.match(/___/g)||[]).length;if(b)return b;if(a.sol)return Math.max(1,norm(a.sol[0]).split(" ").length);return a.n||3}
+function palabrasTablero(){const out=[];for(const f of LVL.c)for(const v of f){if(!v||typeof v!="string"||v.startsWith("d:")||v=="lago"||v=="sancho"||v=="."||v=="")continue;out.push(v.replace(/^[si]:/,""))}return out}
+function bancoAct(a){const vis=new Map();const add=w=>{w=w.trim();if(!w)return;const n=norm(w)||w;if(!vis.has(n))vis.set(n,w)};
+ palabrasTablero().forEach(add);if(a.sol)a.sol[0].split(/[\s,]+/).filter(w=>norm(w)!="").forEach(add);
+ const l=[...vis.values()];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
+function syncAct(caja){const hs=[...caja.querySelectorAll(".cb-h2")];caja.querySelector("input").value=hs.map(h=>h.dataset.w||"").filter(Boolean).join(" ");
+ const us=new Set(hs.map(h=>h.dataset.w).filter(Boolean));caja.querySelectorAll(".cb-pal2").forEach(b=>b.classList.toggle("usada",us.has(b.dataset.w)));const r=caja.querySelector(".cb-res");if(r){r.textContent="";r.className="cb-res"}}
+function ponEn(h,w){h.dataset.w=w;h.textContent=w;h.classList.add("lleno");SON.giro();syncAct(h.closest(".cb-act"))}
+document.addEventListener("click",e=>{
+ const m=e.target.closest(".cb-modo button");if(m){MODOR=m.dataset.m;try{localStorage.setItem("colebot-resp",MODOR)}catch(err){}const box=$("cb-acts");box.className="cb-sec "+(MODOR=="arr"?"cb-arr":"cb-esc");box.querySelectorAll(".cb-modo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==MODOR));return}
+ const h=e.target.closest(".cb-h2");if(h&&h.dataset.w){delete h.dataset.w;h.textContent="";h.classList.remove("lleno");syncAct(h.closest(".cb-act"))}});
+let arr2=null;
+document.addEventListener("pointerdown",e=>{const b=e.target.closest(".cb-pal2");if(!b)return;e.preventDefault();arr2={b,x0:e.clientX,y0:e.clientY,g:null}});
+document.addEventListener("pointermove",e=>{if(!arr2)return;if(!arr2.g){if(Math.hypot(e.clientX-arr2.x0,e.clientY-arr2.y0)<8)return;arr2.g=arr2.b.cloneNode(true);arr2.g.classList.add("cb-ghost2");document.body.appendChild(arr2.g)}
+ arr2.g.style.left=e.clientX+"px";arr2.g.style.top=e.clientY+"px";document.querySelectorAll(".cb-h2.sobre").forEach(x=>x.classList.remove("sobre"));arr2.g.style.display="none";const el=document.elementFromPoint(e.clientX,e.clientY);arr2.g.style.display="";const h=el&&el.closest(".cb-h2");if(h&&h.closest(".cb-act")==arr2.b.closest(".cb-act"))h.classList.add("sobre")});
+document.addEventListener("pointerup",e=>{if(!arr2)return;const {b,g}=arr2;arr2=null;document.querySelectorAll(".cb-h2.sobre").forEach(x=>x.classList.remove("sobre"));const caja=b.closest(".cb-act");
+ if(g){g.style.display="none";const el=document.elementFromPoint(e.clientX,e.clientY);g.remove();const h=el&&el.closest(".cb-h2");if(h&&h.closest(".cb-act")==caja)ponEn(h,b.dataset.w);return}
+ const libre=[...caja.querySelectorAll(".cb-h2")].find(h=>!h.dataset.w);if(libre)ponEn(libre,b.dataset.w);else{SON.choque();const r=caja.querySelector(".cb-res");r.textContent="Todos los huecos están llenos: toca uno para vaciarlo.";r.className="cb-res no"}});
+document.addEventListener("pointercancel",()=>{if(arr2&&arr2.g)arr2.g.remove();arr2=null});
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:¡!¿?«»"()·-]/g," ").replace(/\by\b/g," ").replace(/\s+/g," ").trim();
 document.addEventListener("click",e=>{
  const b=e.target.closest(".cb-act button");if(!b)return;
@@ -745,6 +770,7 @@ function resultado(){
  const gana=t=>{SON.bien();fiesta();msg(`🎉 ¡Muy bien! ${t}. <small>Lo has hecho con ${n} ${n==1?"orden":"órdenes"}${cfg.cond.max?` (máximo ${cfg.max})`:""}.</small>`,"bien")};
  const noMeta=()=>msg(TAB.meta?`${q} no ha llegado a ${X.meta}. Revisa las órdenes o prueba el paso a paso.`:"Coloca la meta con «Editar tablero».","mal");
  const o=cfg.obj;
+ if(o=="libre"){msg(`¡Hecho! ${q} ha hecho ${n} ${n==1?"orden":"órdenes"}. <small>Elige un reto si quieres comprobar algo.</small>`);return}
  if(o=="meta"){enMeta?gana(`${q} ha llegado a ${X.meta}`):noMeta();return}
  if(o=="evitar"){enMeta?gana(`${q} ha llegado a ${X.meta} sin tocar ${X.objA}`):noMeta();return}
  if(o=="coger"){if(!TAB.objs.size){msg("Pon algún objeto con «Editar tablero».","mal");return}
@@ -756,6 +782,7 @@ function resultado(){
  else noMeta()}
 function retoTexto(){
  const X=TX(),q=T.quien||"Colebot",o=cfg.obj,ob=TAB.obs.size?` sin chocar con ${X.obsA}`:"";let t;
+ if(o=="libre")return `Juego libre: mueve a ${q} por el tablero como quieras.`;
  if(o=="coger")t=TAB.objs.size?`${q} tiene que ${cfg.acc=="coger"?"coger":"recoger"} ${X.todos}${ob}.`:"Pon algún objeto con «Editar tablero».";
  else if(o=="recorrer")t=`${q} tiene que pasar por todas las casillas${ob}.`;
  else if(!TAB.meta)t="Coloca la meta con «Editar tablero».";
@@ -763,6 +790,7 @@ function retoTexto(){
  else if(o=="evitar")t=`Lleva a ${q} hasta ${X.meta} sin tocar ${X.objA}${TAB.obs.size?` ni chocar con ${X.obsA}`:""}.`;
  else t=`Lleva a ${q} hasta ${X.meta}${TAB.objs.size?` ${cfg.acc=="coger"?"cogiendo":"pasando por"} ${X.todos}`:""}${ob}.`;
  const C=cfg.cond,cs=[C.sinIzq&&"sin girar a la izquierda",C.sinDer&&"sin girar a la derecha",C.atras&&"solo marcha atrás",C.norep&&"sin pisar dos veces la misma casilla",C.max&&`con ${cfg.max} órdenes como máximo`].filter(Boolean);
+ if(RETO=="azar")t="🎲 Reto al azar: "+t;
  return t+(cs.length?`<br><small>Condiciones: ${cs.join(", ")}.</small>`:"")}
 function marcar(i,cl){document.querySelectorAll(".cb-chip.act,.cb-loop.act").forEach(c=>c.classList.remove("act"));if(i<0){document.querySelectorAll(".cb-chip.hecha").forEach(c=>c.classList.remove("hecha"));return}const n=PLANO[i];const el=document.querySelector(`.cb-chip[data-id="${ids.get(n)}"]`);if(el){el.classList.remove("hecha");el.classList.add(cl||"act");const lp=el.closest(".cb-loop");if(lp)lp.classList.add("act")}}
 function hecha(i){const n=PLANO[i];const el=document.querySelector(`.cb-chip[data-id="${ids.get(n)}"]`);if(el){el.classList.remove("act");el.classList.add("hecha")}}
@@ -840,23 +868,32 @@ function sorpresa(){
   if(cfg.fle=="mueven")TAB.robot.d=0;
   reiniciar();return}
  tableroInicial();reiniciar()}
-$("cb-sorpresa").onclick=()=>{if(corriendo)return;sorpresa()};
+$("cb-sorpresa").onclick=()=>{if(corriendo)return;if(RETO=="azar")aplicaReto("azar",true);else sorpresa()};
 function ponSonido(v){sonido=v;$("cb-son").setAttribute("aria-pressed",sonido);$("cb-son").textContent=sonido?"🔊":"🔇";$("o-son").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v=="si")==sonido));guardaPref()}
 $("cb-son").onclick=()=>ponSonido(!sonido);
+
+// ================= retos =================
+const RETOS=[["libre","Sin reto (mover libremente)"],["azar","🎲 Al azar"],["auto","Llegar a la meta (cogiendo los objetos)"],["meta","Solo llegar a la meta"],["coger","Coger todos los objetos"],["evitar","Llegar a la meta sin tocar los objetos"],["recorrer","Pasar por todas las casillas"],
+ ["auto+sinIzq","Llegar a la meta sin girar a la izquierda"],["auto+sinDer","Llegar a la meta sin girar a la derecha"],["auto+atras","Llegar a la meta solo marcha atrás"],["auto+norep","Llegar a la meta sin pisar dos veces la misma casilla"],["auto+max","Llegar a la meta con pocas órdenes"],["coger+max","Coger todos los objetos con pocas órdenes"]];
+$("cb-reto").innerHTML=RETOS.map(([v,n])=>`<option value="${v}" ${v=="auto"?"selected":""}>${n}</option>`).join("");
+$("cb-max").innerHTML=[3,4,5,6,7,8,9,10,12,14,16,20].map(n=>`<option value="${n}" ${n==8?"selected":""}>máx. ${n}</option>`).join("");
+let RETO="auto",RETOAZAR="",FLE0=null;
+function aplicaReto(v,nuevo){
+ if(FLE0){cfg.fle=FLE0;FLE0=null;marca("o-fle",cfg.fle);$("o-fle-ayuda").textContent=AYF[cfg.fle]}
+ RETO=v;let r=v;if(v=="azar"){const op=RETOS.map(x=>x[0]).filter(x=>x!="libre"&&x!="azar"&&!(x.endsWith("atras")&&cfg.fle=="mueven"));r=op[Math.floor(Math.random()*op.length)];RETOAZAR=r}
+ const [o,c]=r.split("+");cfg.obj=o;cfg.cond={};if(c)cfg.cond[c]=true;$("cb-max").hidden=c!="max";
+ if(c=="atras"&&cfg.fle=="mueven"){FLE0="mueven";cfg.fle="giran";marca("o-fle","giran");$("o-fle-ayuda").textContent=AYF.giran}
+ paleta();vista();
+ const necesita=(o=="coger"||o=="evitar")&&!TAB.objs.size||(["auto","meta","evitar"].includes(o)&&!TAB.meta);
+ if(nuevo||necesita)sorpresa();else reiniciar()}
+$("cb-reto").onchange=()=>{if(corriendo){$("cb-reto").value=RETO;return}aplicaReto($("cb-reto").value)};
+$("cb-max").onchange=()=>{cfg.max=+$("cb-max").value;vista();reiniciar()};
 // ================= preferencias del menú =================
 function guardaPref(){try{localStorage.setItem("colebot-pref",JSON.stringify({son:sonido,col2:cfg.col2,cas:cfg.cas}))}catch(e){}}
 function marca(id,v){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v))}
 grupo("o-son",v=>ponSonido(v=="si"));
 grupo("o-col2",v=>{cfg.col2=v;guardaPref();prevTab()});
 grupo("o-cas",v=>{cfg.cas=v;guardaPref();prevTab()});
-grupo("o-obj",v=>{cfg.obj=v});
-$("o-max").innerHTML=[3,4,5,6,7,8,9,10,12,14,16,20].map(n=>`<option ${n==8?"selected":""}>${n}</option>`).join("");
-$("o-max").onchange=()=>cfg.max=+$("o-max").value;
-$("o-cond").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v,on=!cfg.cond[v];cfg.cond[v]=on;b.setAttribute("aria-pressed",on);
- if(v=="max")$("o-max").hidden=!on;
- if(v=="atras"&&on&&cfg.fle=="mueven"){cfg.fle="giran";marca("o-fle","giran");$("o-fle-ayuda").textContent=AYF.giran}
-});
-$("o-fle").addEventListener("click",()=>{if(cfg.fle=="mueven"&&cfg.cond.atras){cfg.cond.atras=false;$("o-cond").querySelector('[data-v="atras"]').setAttribute("aria-pressed",false)}});
 function prevTab(){const t=cfg.tema=="mia"?temaMia():TEMAS[cfg.tema]||TEMAS.robots;const T0=T;T=t;let h=`<svg viewBox="-6 -6 312 312" role="img" aria-label="Vista previa del tablero"><rect x="-6" y="-6" width="312" height="312" rx="14" fill="${estilo().b}"/>`;for(let y=0;y<3;y++)for(let x=0;x<3;x++)h+=casilla(x,y,100).replace('class="cb-tile" ',"");T=T0;$("o-prev").innerHTML=h+"</svg>"}
 try{const p=JSON.parse(localStorage.getItem("colebot-pref")||"null");if(p){if(p.col2&&(p.col2=="tema"||PALT[p.col2])){cfg.col2=p.col2;marca("o-col2",p.col2)}if(p.cas){cfg.cas=p.cas;marca("o-cas",p.cas)}if(p.son===false)ponSonido(false)}}catch(e){}
 prevTab();
@@ -900,10 +937,11 @@ $("mi-borrar").onclick=()=>{if(!confirm("¿Borrar tu temática de este navegador
 // ================= cambiar de pantalla =================
 $("cb-jugar").onclick=()=>{
  if(cfg.modo=="niveles"){abrirNiveles();return}
- LVL=null;document.body.classList.remove("cb-modoniv");
+ LVL=null;FLE0=null;document.body.classList.remove("cb-modoniv");
  if($("o-tam").querySelector('[aria-pressed="true"]').dataset.v=="otro")leerOtro();
  T=cfg.tema=="mia"?temaMia():TEMAS[cfg.tema];if(!T.objs)T.objs=[T.obj];if(!T.obss)T.obss=[T.obs];SEQ=[];destino=null;ids=new Map();porId=new Map();
- tableroInicial();if(["coger","evitar","recorrer"].includes(cfg.obj)){copiaEstado();sorpresa()}paleta();vista();editando=false;$("cb-herr").classList.remove("on");$("cb-editar").setAttribute("aria-pressed",false);
+ tableroInicial();copiaEstado();aplicaReto($("cb-reto").value);
+ paleta();vista();editando=false;$("cb-herr").classList.remove("on");$("cb-editar").setAttribute("aria-pressed",false);
  $("cb-menu").classList.remove("on");$("cb-juego").classList.add("on");reiniciar();
  $("cb-juego").scrollIntoView({behavior:"smooth",block:"start"})};
 $("cb-volver").onclick=()=>{corriendo=false;$("cb-juego").classList.remove("on");if(LVL){LVL=null;ACT=null;document.body.classList.remove("cb-modoniv");abrirNiveles()}else $("cb-menu").classList.add("on")};
