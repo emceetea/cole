@@ -131,11 +131,10 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .cb-herr.on{display:flex}
 .cb-herr button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .cb-herr svg{width:26px;height:26px;vertical-align:middle;pointer-events:none}
-.cb-robot{transition:transform var(--vel,.45s) cubic-bezier(.45,.05,.3,1)}
+.cb-robot{will-change:transform}
 .cb-cuerpo,.a-obj,.a-meta,.ala,.cb-chispa{transform-box:fill-box;transform-origin:center}
 .cb-cuerpo{animation:cbRespira 1.8s ease-in-out infinite}
-.mueve .cb-cuerpo{animation:cbRueda .26s ease-in-out infinite}
-@keyframes cbRespira{50%{transform:translateY(-2.5px) scale(1.03)}}
+@keyframes cbRespira{50%{transform:translateY(-1.2px) scale(1.012)}}
 @keyframes cbRueda{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-3deg)}75%{transform:translateY(-4px) rotate(3deg)}}
 .ala{animation:cbAla .18s ease-in-out infinite alternate}
 @keyframes cbAla{to{transform:scaleY(.55)}}
@@ -396,7 +395,12 @@ function dibujar(){
  s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px) rotate(${EST.rot}deg)"><g class="cb-cuerpo"><g transform="translate(-50 -50)">${D[T.rob]}<g id="cb-carga">${cargaSVG()}</g></g></g></g></svg>`);
  $("cb-tab").innerHTML=s.join("");if(LVL)dibujarMarcas();
 }
-function moverRobot(){const g=$("cb-rob");if(!g)return;g.style.transform=`translate(${EST.x*100+50}px,${EST.y*100+50}px) rotate(${EST.rot}deg)`;g.classList.add("mueve");clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove("mueve"),parseFloat($("cb-vel").value)*1000)}
+function moverRobot(dur,curva){const g=$("cb-rob");if(!g)return;g.getBoundingClientRect();g.style.transition=`transform ${dur||300}ms ${curva||"cubic-bezier(.45,0,.55,1)"}`;g.style.transform=`translate(${EST.x*100+50}px,${EST.y*100+50}px) rotate(${EST.rot}deg)`}
+// continuidad entre pasos iguales: sin frenar entre casillas
+let FLUJO={a:false,b:false};
+const MOV=["fwd","back","up","down","left","right"];
+const seguido=(x,y)=>!!x&&!!y&&x.c==y.c&&MOV.includes(x.c);
+function curvaPaso(){const {a,b}=FLUJO;return a&&b?"linear":a?"cubic-bezier(0,0,.4,1)":b?"cubic-bezier(.5,0,1,1)":"cubic-bezier(.45,0,.55,1)"}
 function chispas(x,y,colores,n){const svg=document.querySelector("#cb-tab svg");if(!svg||!svg.animate)return;
  for(let i=0;i<n;i++){const c=document.createElementNS("http://www.w3.org/2000/svg","circle");const a=Math.random()*Math.PI*2,d=30+Math.random()*40;
   c.setAttribute("cx",x*100+50);c.setAttribute("cy",y*100+50);c.setAttribute("r",4+Math.random()*4);c.setAttribute("fill",colores[i%colores.length]);svg.appendChild(c);
@@ -498,8 +502,8 @@ async function ejecutar(n){
  // flechas que mueven: giran hacia ese lado y avanzan
  let dir=null;
  if(cfg.fle=="mueven"&&["up","right","down","left"].includes(c)){const nd=["up","right","down","left"].indexOf(c);let dif=((nd-EST.d)%4+4)%4;if(dif==3)dif=-1;if(dif==2)dif=2;
-  if(dif){EST.rot+=dif*90;EST.d=nd;moverRobot();SON.giro();await espera(vel*.7)}c="fwd"}
- if(c=="tl"||c=="tr"){EST.d=(EST.d+(c=="tr"?1:3))%4;EST.rot+=c=="tr"?90:-90;moverRobot();SON.giro();await espera(vel);return true}
+  if(dif){EST.rot+=dif*90;EST.d=nd;const t=vel*(Math.abs(dif)==2?.9:.6);moverRobot(t,"cubic-bezier(.45,0,.55,1)");SON.giro();await espera(t);FLUJO.a=false}c="fwd"}
+ if(c=="tl"||c=="tr"){EST.d=(EST.d+(c=="tr"?1:3))%4;EST.rot+=c=="tr"?90:-90;moverRobot(vel*.75,"cubic-bezier(.45,0,.55,1)");SON.giro();await espera(vel*.75);return true}
  if(c=="fwd"||c=="back"||c=="saltar"||c=="empujar"){
   const sg=c=="back"?-1:1,pasos=c=="saltar"?2:1;
   const nx=EST.x+DX[EST.d]*sg*pasos,ny=EST.y+DY[EST.d]*sg*pasos;
@@ -508,9 +512,9 @@ async function ejecutar(n){
    if(!dentro(bx,by)||EST.obs.has(k(bx,by))){await choque();return "¡No se puede empujar! Detrás no hay sitio."}
    EST.obs.delete(k(nx,ny));EST.obs.add(k(bx,by));const g=document.querySelector(`[data-b="${nx},${ny}"]`);if(g){g.setAttribute("data-b",k(bx,by));g.style.transition=`transform ${vel/1000}s`;g.setAttribute("transform",`translate(${bx*100} ${by*100})`)}}
   else if(EST.obs.has(k(nx,ny))){await choque();return LVL?"¡Cuidado! El lago no se puede pisar.":`¡Choque! Hay ${T.txt.uno} en el camino.`}
-  EST.x=nx;EST.y=ny;moverRobot();SON.paso();
-  if(c=="saltar"){const g=$("cb-rob");if(g&&g.animate)g.animate([{filter:"none"},{filter:"drop-shadow(0 18px 6px rgba(0,0,0,.35))"},{filter:"none"}],{duration:vel})}
-  await espera(vel);
+  EST.x=nx;EST.y=ny;const dur=c=="saltar"?vel*1.3:vel;moverRobot(dur,c=="saltar"?"cubic-bezier(.45,0,.55,1)":curvaPaso());if(!FLUJO.a)SON.paso();
+  if(c=="saltar"){const g=document.querySelector("#cb-rob .cb-cuerpo");if(g&&g.animate)g.animate([{transform:"scale(1)",filter:"none"},{transform:"scale(1.35)",filter:"drop-shadow(0 18px 6px rgba(0,0,0,.35))"},{transform:"scale(1)",filter:"none"}],{duration:dur,easing:"ease-in-out"})}
+  await espera(FLUJO.b&&c!="saltar"?dur-25:dur);
   if(cfg.acc!="coger")recoger();
   llegadaNivel();
   return true}
@@ -533,7 +537,7 @@ async function todo(){
  PLANO=aplanar(SEQ);if(!PLANO.length){msg("Primero pon alguna orden en la línea.","mal");return}
  reiniciar();corriendo=true;msg(`${T.quien||"Colebot"} está en marcha…`);
  document.documentElement.style.setProperty("--vel",$("cb-vel").value+"s");
- for(let i=0;i<PLANO.length;i++){if(!corriendo)return;marcar(i);const r=await ejecutar(PLANO[i]);if(r!==true){marcar(i,"err");msg(r+` <small>(orden ${i+1})</small>`,"mal");corriendo=false;return}}
+ for(let i=0;i<PLANO.length;i++){if(!corriendo)return;marcar(i);FLUJO={a:seguido(PLANO[i-1],PLANO[i]),b:seguido(PLANO[i],PLANO[i+1])};const r=await ejecutar(PLANO[i]);if(r!==true){marcar(i,"err");msg(r+` <small>(orden ${i+1})</small>`,"mal");corriendo=false;return}}
  marcar(-1);corriendo=false;resultado()}
 async function paso(){
  if(corriendo)return;if(editando)alternarEdicion();
@@ -541,7 +545,7 @@ async function paso(){
  if(pasoIdx>=PLANO.length){reiniciar();return}
  document.documentElement.style.setProperty("--vel",$("cb-vel").value+"s");
  corriendo=true;marcar(pasoIdx);msg(`Orden ${pasoIdx+1} de ${PLANO.length}: <b>${NOMBRE[PLANO[pasoIdx].c]}</b>`);
- const r=await ejecutar(PLANO[pasoIdx]);corriendo=false;
+ FLUJO={a:false,b:false};const r=await ejecutar(PLANO[pasoIdx]);corriendo=false;
  if(r!==true){marcar(pasoIdx,"err");msg(r+` <small>(orden ${pasoIdx+1})</small>`,"mal");pasoIdx=PLANO.length;return}
  pasoIdx++;if(pasoIdx>=PLANO.length){marcar(-1);resultado()}}
 $("cb-go").onclick=todo;$("cb-paso").onclick=paso;$("cb-reini").onclick=()=>reiniciar();
