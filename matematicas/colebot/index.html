@@ -536,7 +536,7 @@ let MODOR="esc";try{MODOR=localStorage.getItem("colebot-resp")||"esc"}catch(e){}
 function huecos(a){const b=(a.p.match(/___/g)||[]).length;if(b)return b;if(a.sol)return Math.max(1,norm(a.sol[0]).split(" ").length);return a.n||3}
 function palabrasTablero(){const out=[];for(const f of LVL.c)for(const v of f){if(!v||typeof v!="string"||v.startsWith("d:")||v=="lago"||v=="sancho"||v=="."||v=="")continue;out.push(v.replace(/^[si]:/,""))}return out}
 function bancoAct(a){const vis=new Map();const add=w=>{w=w.trim();if(!w)return;const n=norm(w)||w;if(!vis.has(n))vis.set(n,w)};
- palabrasTablero().forEach(add);if(a.sol)a.sol[0].split(/[\s,]+/).filter(w=>norm(w)!="").forEach(add);
+ palabrasTablero().forEach(add);const may=palabrasTablero().filter(w=>/^[A-ZÁÉÍÓÚÑ¿¡]/.test(w)).length>palabrasTablero().length/2;if(a.sol)a.sol[0].split(/[\s,]+/).filter(w=>norm(w)!="").forEach(w=>add(may?w[0].toUpperCase()+w.slice(1):w));
  const l=[...vis.values()];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 function syncAct(caja){const hs=[...caja.querySelectorAll(".cb-h2")];caja.querySelector("input").value=hs.map(h=>h.dataset.w||"").filter(Boolean).join(" ");
  const us=new Set(hs.map(h=>h.dataset.w).filter(Boolean));caja.querySelectorAll(".cb-pal2").forEach(b=>b.classList.toggle("usada",us.has(b.dataset.w)));const r=caja.querySelector(".cb-res");if(r){r.textContent="";r.className="cb-res"}}
