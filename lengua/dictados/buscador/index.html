@@ -12,6 +12,8 @@ body{margin:0;font-family:Texto,system-ui,sans-serif;color:var(--ink);background
 body:before{content:"";position:fixed;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--lae);opacity:.9;z-index:-1}
 main{max-width:1040px;margin:0 auto;padding:30px 20px 40px}
 h1{font-family:Titular;font-weight:400;font-size:clamp(44px,8vw,76px);line-height:.95;margin:0;text-transform:uppercase}
+.sec-dict h1{font-family:Ligada;text-transform:none;line-height:1.15;font-size:clamp(46px,8vw,78px)}
+.sec-dict .sub{font-family:Texto!important;font-size:22px!important;margin-top:8px}
 .sub{font-family:Ligada;font-size:28px;margin:4px 0 18px}
 .panel{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:16px 18px;display:grid;gap:12px}
 .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -100,7 +102,7 @@ body.imp #hoja{display:flex}
 footer{margin-top:40px;padding-top:12px;border-top:1.5px solid var(--ink);font-size:14px}
 a{color:var(--ink)}
 @media(max-width:700px){.fila>.et{min-width:100%}.tx.F{font-size:23px}}
-</style></head><body><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../" aria-current="page">Lengua</a><a href="../../../matematicas/">Matemáticas</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Dictados"><a href="../">Portada</a><a href="./" aria-current="page">Buscador</a><a href="../generador/">Generador</a><a href="../como-usar/">Cómo usarlos</a><a href="../justificacion/">Justificación</a></nav><main><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../">Lengua</a><span>›</span><a href="../">Dictados</a><span>›</span>Buscador</p>
+</style></head><body class="sec-dict"><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../" aria-current="page">Lengua</a><a href="../../../matematicas/">Matemáticas</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Dictados"><a href="../">Portada</a><a href="./" aria-current="page">Buscador</a><a href="../generador/">Generador</a><a href="../como-usar/">Cómo usarlos</a><a href="../justificacion/">Justificación</a></nav><main><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../">Lengua</a><span>›</span><a href="../">Dictados</a><span>›</span>Buscador</p>
 <h1>Buscador<br>de dictados</h1><div class="sub">756 dictados para toda la Primaria</div>
 <section class="panel" aria-label="Filtros">
 <div class="fila"><span class="et">Buscar</span><input type="search" id="q" aria-label="Buscar una palabra" placeholder="Una palabra del dictado o de sus palabras clave (por ejemplo: bicicleta)"></div>
