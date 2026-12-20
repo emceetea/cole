@@ -31,6 +31,8 @@ footer{margin-top:44px;padding-top:14px;border-top:1.5px solid var(--ink);font-s
 .top h1{font-family:Titular;font-weight:400;font-size:clamp(54px,10vw,96px);line-height:.95;margin:0;text-transform:uppercase}
 .top .curso{font-family:Ligada;font-size:32px;margin-top:6px}
 .otros a{margin-right:14px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.tres .card{margin:0;display:flex;flex-direction:column}.tres .card .btn{margin-top:auto;align-self:flex-start}.tres .card p{font-size:16px}
+@media(max-width:760px){.tres{grid-template-columns:minmax(0,1fr)}}
 a{color:var(--ink)}
 .saltar{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9}.saltar:focus{left:8px}
 :focus-visible{outline:3px solid #ca92a8;outline-offset:2px}
@@ -70,7 +72,7 @@ a{color:var(--ink)}
 <input id="pm-t" type="text" value="2.º A · ¡Bienvenidos!" style="width:100%;font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;margin-top:4px">
 <p class="muestra" id="pm-v" style="font-family:PL;font-size:44px;line-height:1.5;margin:4px 0;overflow-wrap:anywhere"></p></div>
 <style>@font-face{font-family:PL;src:url(fuentes/prueba/Cole-Ligada.woff) format("woff")}</style>
-<script>{const t=document.getElementById("pm-t"),v=document.getElementById("pm-v"),a=()=>document.getElementById("pm-a");const up=()=>{v.textContent=t.value;if(a())a().href="fuentes/?t="+encodeURIComponent(t.value)+"#probador"};t.oninput=up;up();addEventListener("DOMContentLoaded",up);}</script>
-<div class="acc"><a class="btn" id="pm-a" href="fuentes/#probador">Ver las 57 fuentes</a><a class="btn sec" href="descargas/Fuentes-Cole.zip">Descargar todas (ZIP, 21 MB)</a></div></section>
+<script>{const t=document.getElementById("pm-t"),v=document.getElementById("pm-v"),a=()=>document.getElementById("pm-a");const up=()=>{v.textContent=t.value;if(a())a().href="fuentes/probador/?t="+encodeURIComponent(t.value)};t.oninput=up;up();addEventListener("DOMContentLoaded",up);}</script>
+<div class="acc"><a class="btn" href="fuentes/">Entrar</a><a class="btn sec" id="pm-a" href="fuentes/probador/">Probador</a><a class="btn sec" href="descargas/Fuentes-Cole.zip">Descargar (ZIP)</a></div></section>
 </div>
 <p class="prox peq">Más recursos en preparación. <a href="novedades/">Ver las novedades</a></p><footer><a href="./">Cole</a> · <a href="./dictados/">Dictados</a> · <a href="./fuentes/">Fuentes</a> · Santiago Expósito Jiménez · Textos, actividades y diseño: Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1 · <a href="./novedades/">Novedades</a> · <a href="https://github.com/emceetea/cole">Repositorio</a></footer></main></body></html>
