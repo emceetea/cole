@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colebot · Matemáticas · Cole</title><meta name="description" content="Colebot: robot programable en la web para trabajar el pensamiento computacional, de Infantil a 6.º. Tableros, flechas, botón de acción y bucles. Gratis y sin registro."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Colebot · Matemáticas · Cole"><meta property="og:description" content="Colebot: robot programable en la web para trabajar el pensamiento computacional, de Infantil a 6.º. Tableros, flechas, botón de acción y bucles. Gratis y sin registro."><meta property="og:url" content="https://emceetea.github.io/cole/matematicas/colebot/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:Titular;src:url(../../assets/cole-titular.woff) format("woff");font-display:swap}
+@font-face{font-family:Texto;src:url(../../assets/cole-texto.woff) format("woff");font-display:swap}
+@font-face{font-family:Texto;src:url(../../assets/cole-texto-bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Ligada;src:url(../../assets/cole-ligada.woff) format("woff");font-display:swap}
+@font-face{font-family:TitTangram;src:url(../../assets/../fuentes/prueba/Cole-Tangram-Color.woff) format("woff");font-display:swap}
+@font-face{font-family:TitRotulador;src:url(../../assets/../fuentes/prueba/Cole-Rotulador.woff) format("woff");font-display:swap}
+@font-face{font-family:TitPincel;src:url(../../assets/../fuentes/prueba/Cole-Pincel.woff) format("woff");font-display:swap}
+@font-face{font-family:TitComic;src:url(../../assets/../fuentes/prueba/Cole-Comic.woff) format("woff");font-display:swap}
+@font-face{font-family:TitPompas;src:url(../../assets/../fuentes/prueba/Cole-Pompas.woff) format("woff");font-display:swap}
+.sec-lengua main h1,.sec-dict main h1{font-family:Ligada!important;text-transform:none!important;font-weight:400!important;line-height:1.15!important}
+.sec-lengua .top h1,.sec-dict .top h1{font-size:clamp(50px,9vw,88px)}
+.sec-lengua main>h1,.sec-dict main>h1{font-size:clamp(46px,7.5vw,76px);margin:6px 0 10px}
+.sec-lengua .top .curso,.sec-dict .top .curso{font-family:Texto;font-size:24px;margin-top:10px}
+.sec-mates main h1{font-family:TitTangram!important;font-weight:400!important;text-transform:uppercase;font-size:clamp(30px,6.4vw,64px)!important;line-height:1.25!important;overflow-wrap:anywhere}
+.duabox{background:#fffdf4;border:2px solid #1f2a30;border-radius:14px;padding:14px 18px;margin:12px 0 18px}.duabox p{margin:6px 0}.duabox ul{margin:4px 0 6px}
+.sec-aula main h1{font-family:TitRotulador!important;font-weight:400!important}
+.sec-plastica main h1{font-family:TitPincel!important;font-weight:400!important;text-transform:none!important;line-height:1.15!important}
+.sec-plastica .top h1,.sec-ateduc .top h1{font-size:clamp(34px,10vw,80px);overflow-wrap:break-word}
+.sec-naturales main h1{font-family:TitComic!important;font-weight:400!important;text-transform:none!important;line-height:1.2!important}
+.sec-sociales main h1{font-family:Titular!important;font-weight:400!important;text-transform:uppercase!important;line-height:1.1!important}
+.sec-naturales .top h1,.sec-sociales .top h1{font-size:clamp(46px,13vw,80px);overflow-wrap:break-word}
+.sec-ateduc main h1{font-family:TitPompas!important;font-weight:400!important;text-transform:none!important;line-height:1.15!important}
+:root{--ink:#1f2a30;--sulf:#f5ecc2;--sulf2:#fbf6e2;--turq:#b5decc;--lae:#ca92a8}
+*{box-sizing:border-box}html{scroll-padding-top:72px}
+body{margin:0;font-family:Texto,system-ui,sans-serif;color:var(--ink);background:var(--sulf2);font-size:18px;line-height:1.55;overflow-x:hidden;position:relative;min-height:100vh}
+body:before{content:"";position:fixed;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--lae);opacity:.9;z-index:-1}
+body:after{content:"";position:fixed;left:-120px;bottom:-60px;width:420px;height:300px;background:var(--turq);transform:rotate(-38deg);z-index:-1;opacity:.75}
+main{max-width:980px;margin:0 auto;padding:40px 22px 30px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+.hero h1{font-family:Ligada;font-weight:400;font-size:clamp(46px,7vw,78px);line-height:1.15;margin:0}
+.hero .sub{font-family:Ligada;font-size:clamp(26px,3.6vw,38px);margin:.1em 0 .5em}
+.autor{letter-spacing:.32em;font-size:14px;text-transform:uppercase;border-top:1.5px solid var(--ink);padding-top:10px;display:inline-block}
+.hero img{width:100%;border-radius:6px;box-shadow:0 10px 30px rgba(31,42,48,.25)}
+h2{font-family:Titular;font-weight:400;font-size:34px;letter-spacing:.02em;margin:46px 0 14px;text-transform:uppercase}
+.niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.nv{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:18px 16px 20px;text-align:center;text-decoration:none;color:var(--ink);transition:transform .15s}
+.nv:hover{transform:translateY(-3px)}
+.nv b{display:block;font-family:Titular;font-weight:400;font-size:30px;line-height:1.05;margin-top:6px}
+.nv span{display:block;font-size:16px;margin-top:4px}
+.card{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:20px 22px;margin:16px 0}
+.card h3{font-family:Titular;font-weight:400;font-size:26px;margin:0 0 6px;text-transform:uppercase}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:12px;padding:12px 20px;font-weight:700;margin:8px 8px 0 0}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.muestra{font-family:Ligada;font-size:30px;line-height:1.3;margin:6px 0 2px}
+.pend{font-style:italic;color:#7a6320}
+.peq{font-size:15px;color:#4a555b}
+footer{margin-top:44px;padding-top:14px;border-top:1.5px solid var(--ink);font-size:14px;color:#3b464c}
+.top{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.top h1{font-family:Titular;font-weight:400;font-size:clamp(54px,10vw,96px);line-height:.95;margin:0;text-transform:uppercase}
+.top .curso{font-family:Ligada;font-size:32px;margin-top:6px}
+.otros a{margin-right:14px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.tres .card{margin:0;display:flex;flex-direction:column}.tres .card .btn{margin-top:auto;align-self:flex-start}.tres .card p{font-size:16px}
+@media(max-width:760px){.tres{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--ink)}
+.saltar{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9}.saltar:focus{left:8px}
+:focus-visible{outline:3px solid #ca92a8;outline-offset:2px}
+.marco-l{font-size:15px;color:#3d4a50;margin:4px 0 14px}.sellos{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.sellos a{font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;background:#fff}.sellos a:hover{background:var(--ink);color:#fff}
+.nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:8px 12px}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:6px 12px;border-radius:999px}
+.nav a:hover,.nav a[aria-current]{background:#fff;color:var(--ink)}
+.subnav{background:var(--sulf);border-bottom:2px solid var(--ink);display:flex;justify-content:center;gap:4px 6px;padding:6px 12px;overflow-x:auto;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;white-space:nowrap;flex:none}
+.subnav a:hover,.subnav a[aria-current]{background:var(--ink);color:#fff}
+.migas{font-size:14px;margin:-18px 0 14px;color:#3d4a50}.migas a{color:var(--ink)}.migas span{margin:0 6px}
+@media(max-width:400px){.nav a{font-size:13.5px!important;padding:5px 7px!important}}
+@media(max-width:900px){.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;flex:none}}
+@media(max-width:760px){.nav{gap:2px;padding:7px 6px}.nav a{font-size:14.5px;padding:5px 8px}.subnav{justify-content:flex-start}.subnav a{font-size:14px;padding:4px 10px}.migas{margin-top:-24px}}
+@media(max-width:760px){body:before{width:150px;height:150px;right:-60px;top:-60px}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto;display:block}.niveles{grid-template-columns:1fr}body{font-size:17px}}.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:middle;font-family:Texto;text-transform:none;letter-spacing:0}
+.tag.prep{border:1.5px dashed var(--ink);background:var(--sulf)}.tag.ok{border:1.5px solid var(--ink);background:var(--turq)}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:14px 0}
+.rcard{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:16px 18px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s}
+a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--ink);background:#fffdf5;border:0}
+.rcard h3{font-family:Titular;font-weight:400;font-size:24px;margin:0 0 6px;text-transform:uppercase}.rcard p{font-size:16px;margin:0 0 8px}
+.rcard em{font-style:normal;font-weight:700;margin-top:auto}
+.rcard .tag{align-self:flex-start;margin-left:0}
+.ciclos{font-size:14px;color:#3d4a50}
+.incl li{margin:4px 0}
+.cb-pant{display:none}.cb-pant.on{display:block}
+.cb-sec{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:14px 16px;margin:0 0 14px}
+.cb-sec h3{font-family:Titular;font-weight:400;font-size:24px;text-transform:uppercase;margin:0 0 8px}
+.cb-sec .ayuda{font-size:15px;color:#3d4a50;margin:6px 0 0}
+.cb-opc{display:flex;flex-wrap:wrap;gap:10px}
+.cb-opc button{font:700 16px Texto,sans-serif;border:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);border-radius:14px;padding:9px 14px;cursor:pointer}
+.cb-opc button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.cb-opc button:disabled{opacity:.45;cursor:default}
+.cb-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.cb-temas button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px}
+.cb-temas svg{width:64px;height:64px}
+.cb-temas small{font-weight:400;font-size:12px}
+.cb-otro{display:inline-flex;gap:6px;align-items:center;font-weight:700}
+.cb-otro select{font:16px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px 6px}
+.cb-jugar{font-size:22px!important;padding:14px 26px!important;border:0;cursor:pointer}
+/* juego */
+.cb-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.cb-barra button,.cb-acc button,.cb-herr button{font:700 15px Texto,sans-serif;border:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);border-radius:12px;padding:7px 12px;cursor:pointer}
+.cb-barra .esp{flex:1}
+.cb-mesa{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.cb-tab{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:8px;touch-action:manipulation}
+.cb-tab svg{display:block;width:100%;height:auto;max-height:66vh}
+.cb-lado{display:flex;flex-direction:column;gap:12px}
+.cb-msg{background:#fff;border-radius:14px;box-shadow:0 0 0 2px var(--ink);padding:10px 12px;font-size:19px;min-height:52px;line-height:1.3}
+.cb-msg.bien{background:#dff5d8}.cb-msg.mal{background:#fde3e0}
+.cb-pal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#fff;border-radius:14px;box-shadow:0 0 0 2px var(--ink);padding:10px}
+.cb-pal .tit,.cb-seqbox .tit{grid-column:1/-1;font-weight:700;font-size:14px;color:#3d4a50}
+.cb-btn{aspect-ratio:1;border:0;border-radius:14px;cursor:grab;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px var(--ink),0 4px 0 var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+.cb-btn:active{transform:translateY(2px);box-shadow:0 0 0 2.5px var(--ink),0 2px 0 var(--ink)}
+.cb-btn svg{width:70%;height:70%;pointer-events:none}
+.k-mov{background:#8fd3f4}.k-gir{background:#a8e2b8}.k-acc{background:#f8c08a}.k-bucle{background:#cdbdf2}
+.cb-seqbox{background:#fff;border-radius:14px;box-shadow:0 0 0 2px var(--ink);padding:10px;margin-top:14px}
+.cb-seqhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.cb-seqhead .tit{flex:1}
+.cb-seq{display:flex;flex-wrap:wrap;gap:8px;min-height:74px;padding:8px;border-radius:12px;background:repeating-linear-gradient(90deg,#f4f7f9 0 64px,#eef2f5 64px 72px);align-items:flex-start;touch-action:none}
+.cb-seq.vacia::before{content:"Arrastra aquí las flechas, o tócalas para añadirlas.";color:#7a868c;font-size:16px;padding:16px 6px}
+.cb-chip{width:58px;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--ink);touch-action:none;user-select:none;cursor:grab;flex:none;position:relative}
+.cb-chip svg{width:72%;height:72%;pointer-events:none}
+.cb-chip.act{outline:4px solid #f2c230;outline-offset:2px}
+.cb-chip.err{background:#e86a5c!important}
+.cb-loop{display:flex;align-items:stretch;border-radius:14px;box-shadow:0 0 0 2px var(--ink);background:#cdbdf2;padding:4px;gap:4px;touch-action:none;flex:none;max-width:100%}
+.cb-loop.sel{outline:4px dashed #6c4fc2;outline-offset:2px}
+.cb-loophead{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:54px;cursor:grab;user-select:none}
+.cb-loophead svg{width:30px;height:30px;pointer-events:none}
+.cb-veces{font:700 18px Texto,sans-serif;border:0;background:#fff;border-radius:10px;box-shadow:0 0 0 2px var(--ink);width:44px;padding:2px 0;cursor:pointer}
+.cb-inner{display:flex;flex-wrap:wrap;gap:6px;min-width:66px;min-height:62px;padding:4px;border-radius:10px;background:#efe9fd;align-items:center}
+.cb-inner:empty::before{content:"Mete aquí flechas";font-size:12px;color:#6c5a99;padding:0 4px}
+.cb-ghost{position:fixed;pointer-events:none;z-index:99;opacity:.9;transform:translate(-50%,-50%) scale(1.05)}
+.cb-hueco{width:8px;height:58px;border-radius:4px;background:#f2c230;flex:none}
+.cb-acc{display:flex;gap:8px;flex-wrap:wrap}
+.cb-acc .go{background:#2e9d4f;color:#fff;box-shadow:0 0 0 2px var(--ink),0 4px 0 var(--ink);font-size:20px;padding:10px 18px}
+.cb-herr{display:none;gap:8px;flex-wrap:wrap;background:#fff7d6;border-radius:14px;box-shadow:0 0 0 2px var(--ink);padding:10px;margin-bottom:10px;align-items:center}
+.cb-herr.on{display:flex}
+.cb-herr button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.cb-herr svg{width:26px;height:26px;vertical-align:middle;pointer-events:none}
+.cb-robot{transition:transform var(--vel,.45s) ease-in-out}
+.cb-tile{cursor:default}.cb-edit .cb-tile{cursor:pointer}
+@media(max-width:860px){.cb-mesa{grid-template-columns:1fr}.cb-pal{grid-template-columns:repeat(6,1fr)}.cb-btn{border-radius:12px}}
+@media(max-width:480px){.cb-pal{grid-template-columns:repeat(4,1fr)}.cb-chip{width:50px;height:50px}.cb-msg{font-size:17px}}
+</style></head><body class="sec-mates"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../">Inicio</a><a href="../../lengua/">Lengua</a><a href="../../matematicas/" aria-current="page">Matemáticas</a><a href="../../naturales/">Naturales</a><a href="../../sociales/">Sociales</a><a href="../../plastica/">Plástica</a><a href="../../atencion-educativa/">Atención Educativa</a><a href="../../aula/">Aula</a><a href="../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Matemáticas"><a href="../../matematicas/">Portada</a><a href="../../matematicas/colebot/" aria-current="page">Colebot</a><a href="../../matematicas/operaciones/">Operaciones</a><a href="../../matematicas/relojes/">Relojes</a><a href="../../matematicas/dinero/">Dinero</a><a href="../../matematicas/recta-y-series/">Recta y series</a><a href="../../matematicas/descomposicion/">C-D-U</a><a href="../../matematicas/tablas/">Tablas</a><a href="../../matematicas/problemas/">Problemas</a><a href="../../matematicas/calendario/">Calendario</a></nav><main id="contenido"><p class="migas"><a href="../../">Cole</a><span>›</span><a href="../../matematicas/">Matemáticas</a><span>›</span>Colebot</p><section class="top"><div><h1>Colebot</h1><div class="curso">Programa el robot</div></div></section>
+<div class="cb-pant on" id="cb-menu">
+ <p>Colebot es un robot que obedece las órdenes que le das. Coloca las flechas en orden en la línea de abajo, pulsa «¡Adelante!» y comprueba si llega a la meta. Para la pizarra digital, el ordenador o el teléfono, desde Infantil hasta 6.º.</p>
+ <div class="cb-sec"><h3>1. Modo de juego</h3><div class="cb-opc" id="o-modo"><button aria-pressed="true" data-v="libre">Juego libre</button><button data-v="niveles" disabled>Niveles (pronto)</button><button data-v="historia" disabled>Modo historia (pronto)</button></div>
+  <p class="ayuda">En el juego libre montas tú el tablero o pides uno sorpresa.</p></div>
+ <div class="cb-sec"><h3>2. Temática</h3><div class="cb-opc cb-temas" id="o-tema"></div></div>
+ <div class="cb-sec"><h3>3. Tamaño del tablero</h3><div class="cb-opc" id="o-tam"><button data-v="3x3">3 × 3</button><button data-v="4x4" aria-pressed="true">4 × 4</button><button data-v="5x5">5 × 5</button><button data-v="6x6">6 × 6</button><button data-v="otro">Otro</button>
+  <span class="cb-otro" id="o-otro" hidden><select id="o-col" aria-label="Columnas"></select> × <select id="o-fil" aria-label="Filas"></select></span></div></div>
+ <div class="cb-sec"><h3>4. Tipo de flechas</h3><div class="cb-opc" id="o-fle"><button data-v="mueven" aria-pressed="true">Flechas que mueven</button><button data-v="giran">Flechas que giran</button></div>
+  <p class="ayuda" id="o-fle-ayuda"></p></div>
+ <div class="cb-sec"><h3>5. Botones avanzados</h3>
+  <p style="margin:0 0 6px;font-weight:700">Botón de acción</p>
+  <div class="cb-opc" id="o-acc"><button data-v="no" aria-pressed="true">Sin acción</button><button data-v="coger">Coger</button><button data-v="saltar">Saltar</button><button data-v="empujar">Empujar</button></div>
+  <p style="margin:12px 0 6px;font-weight:700">Bucle «Repetir»</p>
+  <div class="cb-opc" id="o-bucle"><button data-v="no" aria-pressed="true">Sin bucle</button><button data-v="si">Con bucle</button></div>
+  <p class="ayuda" id="o-acc-ayuda">Para los mayores: el botón de acción cambia de significado según lo que elijas, y el bucle repite varias veces las flechas que tiene dentro.</p></div>
+ <p><button class="btn cb-jugar" id="cb-jugar">¡A jugar! →</button></p>
+</div>
+<div class="cb-pant" id="cb-juego">
+ <div class="cb-barra"><button id="cb-volver">← Menú</button><button id="cb-editar" aria-pressed="false">✏️ Editar tablero</button><button id="cb-sorpresa">🎲 Tablero sorpresa</button><span class="esp"></span>
+  <label style="font-weight:700;font-size:15px">Velocidad <select id="cb-vel" style="font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:3px"><option value=".8">Lenta</option><option value=".45" selected>Normal</option><option value=".22">Rápida</option></select></label>
+  <button id="cb-son" aria-pressed="true" title="Sonido">🔊</button></div>
+ <div class="cb-herr" id="cb-herr"><b>Toca una casilla para poner:</b></div>
+ <div class="cb-mesa">
+  <div class="cb-tab" id="cb-tab"></div>
+  <div class="cb-lado">
+   <div class="cb-msg" id="cb-msg" aria-live="polite"></div>
+   <div class="cb-pal" id="cb-pal"></div>
+   <div class="cb-acc"><button class="go" id="cb-go">▶ ¡Adelante!</button><button id="cb-paso">Paso a paso</button><button id="cb-reini">↺ Volver a empezar</button></div>
+  </div>
+ </div>
+ <div class="cb-seqbox"><div class="cb-seqhead"><span class="tit" id="cb-cuenta">Línea de órdenes</span><button class="btn" style="border:0;cursor:pointer;font:700 15px Texto;padding:7px 12px;margin:0" id="cb-quitar">⌫ Quitar la última</button><button class="btn" style="border:0;cursor:pointer;font:700 15px Texto;padding:7px 12px;margin:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink)" id="cb-borrar">🗑 Borrar todo</button></div>
+  <div class="cb-seq vacia" id="cb-seq"></div>
+  <p class="ayuda" style="font-size:14px;color:#3d4a50;margin:8px 0 0">Para quitar una orden, arrástrala fuera de la línea. Para cambiar el orden, arrástrala a su nuevo sitio.</p></div>
+</div>
+<h2>Ideas para usarlo</h2>
+<ul>
+<li><b>Infantil y 1.º:</b> tablero de 3 × 3 o 4 × 4 con flechas que mueven. Primero se dice en voz alta el camino y luego se programa.</li>
+<li><b>2.º a 4.º:</b> tableros más grandes con obstáculos y objetos, y flechas que giran: hay que pensar hacia dónde mira el robot.</li>
+<li><b>5.º y 6.º:</b> botón de acción y bucles. Reto: llegar a la meta con el menor número de órdenes posible.</li>
+<li><b>Paso a paso:</b> cuando algo falla, se ejecuta orden a orden para encontrar el error.</li>
+</ul>
+<p class="otros"><a href="../">← Matemáticas</a> · <a href="../../">Inicio</a></p>
+<script>
+(function(){
+const $=id=>document.getElementById(id),INK="#1f2a30";
+// ================= dibujos (100×100, el frente hacia arriba) =================
+const D={
+robot:`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><rect x="12" y="26" width="13" height="50" rx="5" fill="#59656b"/><rect x="75" y="26" width="13" height="50" rx="5" fill="#59656b"/><rect x="21" y="16" width="58" height="68" rx="18" fill="#8ec5f0"/><rect x="29" y="22" width="42" height="22" rx="10" fill="${INK}"/></g><circle cx="41" cy="33" r="5" fill="#7ff0ff"/><circle cx="59" cy="33" r="5" fill="#7ff0ff"/><circle cx="50" cy="64" r="7" fill="#f2c230" stroke="${INK}" stroke-width="3"/>`,
+abeja:`<g stroke="${INK}" stroke-width="3.5"><ellipse cx="26" cy="50" rx="17" ry="12" fill="#e4f5ff" transform="rotate(-20 26 50)"/><ellipse cx="74" cy="50" rx="17" ry="12" fill="#e4f5ff" transform="rotate(20 74 50)"/><ellipse cx="50" cy="60" rx="19" ry="27" fill="#f7c62f"/></g><path d="M33 56H67M34 70H66" stroke="${INK}" stroke-width="7"/><path d="M50 87l-4 8h8z" fill="${INK}"/><circle cx="50" cy="29" r="14" fill="${INK}"/><circle cx="44" cy="24" r="3.5" fill="#fff"/><circle cx="56" cy="24" r="3.5" fill="#fff"/><path d="M44 17Q38 6 33 6M56 17Q62 6 67 6" stroke="${INK}" stroke-width="3" fill="none"/>`,
+coche:`<g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"><rect x="17" y="20" width="12" height="18" rx="4" fill="${INK}"/><rect x="71" y="20" width="12" height="18" rx="4" fill="${INK}"/><rect x="17" y="62" width="12" height="18" rx="4" fill="${INK}"/><rect x="71" y="62" width="12" height="18" rx="4" fill="${INK}"/><rect x="25" y="10" width="50" height="80" rx="16" fill="#e0503a"/><rect x="32" y="27" width="36" height="16" rx="5" fill="#bfe6ff"/><rect x="34" y="70" width="32" height="10" rx="4" fill="#bfe6ff"/></g><circle cx="35" cy="15" r="4" fill="#ffe066"/><circle cx="65" cy="15" r="4" fill="#ffe066"/>`,
+flor:`<g stroke="${INK}" stroke-width="3">${[0,72,144,216,288].map(a=>`<circle cx="${50+17*Math.sin(a*Math.PI/180)}" cy="${50-17*Math.cos(a*Math.PI/180)}" r="13" fill="#f48fb1"/>`).join("")}<circle cx="50" cy="50" r="10" fill="#ffd54f"/></g>`,
+colmena:`<g stroke="${INK}" stroke-width="3.5" fill="#f2b632"><rect x="30" y="16" width="40" height="18" rx="9"/><rect x="22" y="32" width="56" height="19" rx="9"/><rect x="18" y="49" width="64" height="19" rx="9"/><rect x="24" y="66" width="52" height="18" rx="9"/></g><ellipse cx="50" cy="73" rx="8" ry="7" fill="${INK}"/>`,
+piedra:`<path d="M20 68Q16 44 34 34Q46 20 64 30Q84 36 82 58Q84 80 58 82Q30 86 20 68Z" fill="#a3acb1" stroke="${INK}" stroke-width="3.5"/><path d="M40 46Q48 40 56 44" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`,
+engranaje:`<g fill="#b0bec5" stroke="${INK}" stroke-width="3">${[0,45,90,135,180,225,270,315].map(a=>`<rect x="44" y="18" width="12" height="16" rx="2" transform="rotate(${a} 50 50)"/>`).join("")}<circle cx="50" cy="50" r="20"/></g><circle cx="50" cy="50" r="7" fill="#fff" stroke="${INK}" stroke-width="3"/>`,
+bateria:`<g stroke="${INK}" stroke-width="3.5"><rect x="40" y="12" width="20" height="9" rx="2" fill="#59656b"/><rect x="28" y="20" width="44" height="66" rx="8" fill="#7cc576"/></g><path d="M54 30L40 56h12l-6 20 16-28H50z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`,
+caja:`<g stroke="${INK}" stroke-width="3.5"><rect x="16" y="16" width="68" height="68" rx="6" fill="#b88552"/><path d="M16 16L84 84M84 16L16 84" stroke-width="3"/><rect x="16" y="16" width="68" height="68" rx="6" fill="none"/></g>`,
+cono:`<g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"><rect x="20" y="78" width="60" height="9" rx="3" fill="#f39c33"/><path d="M50 12L72 78H28Z" fill="#f39c33"/></g><path d="M41 40H59M36 58H64" stroke="#fff" stroke-width="7"/>`,
+meta:`<line x1="32" y1="12" x2="32" y2="90" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><g stroke="${INK}" stroke-width="2.5"><rect x="32" y="14" width="46" height="32" fill="#fff"/>${[0,1,2,3].map(i=>[0,1].map(j=>(i+j)%2?"":`<rect x="${32+i*11.5}" y="${14+j*16}" width="11.5" height="16" fill="${INK}"/>`).join("")).join("")}</g>`,
+paquete:`<g stroke="${INK}" stroke-width="3.5"><rect x="20" y="26" width="60" height="50" rx="4" fill="#c8955b"/></g><rect x="45" y="26" width="10" height="50" fill="#f1dbb0" stroke="${INK}" stroke-width="2"/>`};
+const TEMAS={
+ robots:{n:"Robots",rob:"robot",meta:"bateria",obj:"engranaje",obs:"caja",tile:["#e3ebf1","#d3dee7"],borde:"#9db1c0",txt:{meta:"la batería",obj:"engranajes",obs:"cajas",uno:"una caja",obj1:"engranaje",todos:"todos los engranajes",obsA:"las cajas"}},
+ jardin:{n:"El jardín",rob:"abeja",meta:"colmena",obj:"flor",obs:"piedra",tile:["#c4e6a6","#b2dc93"],borde:"#7fb560",txt:{meta:"la colmena",obj:"flores",obs:"piedras",uno:"una piedra",obj1:"flor",todos:"todas las flores",obsA:"las piedras"}},
+ ciudad:{n:"La ciudad",rob:"coche",meta:"meta",obj:"paquete",obs:"cono",tile:["#d9dde0","#cbd0d4"],borde:"#8f979c",txt:{meta:"la meta",obj:"paquetes",obs:"conos",uno:"un cono",obj1:"paquete",todos:"todos los paquetes",obsA:"los conos"}}};
+const PRONTO=["Vida submarina","El bosque","El espacio","La granja","La isla del tesoro"];
+// ================= iconos de los botones =================
+const flecha=r=>`<svg viewBox="0 0 100 100"><path d="M50 10L86 50H63V90H37V50H14Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round" transform="rotate(${r} 50 50)"/></svg>`;
+const giro=s=>`<svg viewBox="0 0 100 100"><g transform="${s<0?"translate(100 0) scale(-1 1)":""}"><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M60 4L90 24L60 44Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g></svg>`;
+const ICO={
+ up:flecha(0),right:flecha(90),down:flecha(180),left:flecha(270),
+ fwd:flecha(0),back:flecha(180),tl:giro(-1),tr:giro(1),
+ coger:`<svg viewBox="0 0 100 100"><path d="M30 88V46Q30 38 37 38T44 46V24Q44 16 51 16T58 24V44V20Q58 12 65 12T72 20V48V30Q72 22 79 22T86 30V64Q86 88 62 88Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M30 60Q14 50 12 62Q18 76 30 82" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></svg>`,
+ saltar:`<svg viewBox="0 0 100 100"><path d="M12 80Q50 -6 88 80" fill="none" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M12 80Q50 -6 88 80" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M74 66L92 92L66 88Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></svg>`,
+ empujar:`<svg viewBox="0 0 100 100"><rect x="56" y="30" width="36" height="40" rx="4" fill="#fff" stroke="${INK}" stroke-width="6"/><path d="M8 50H40" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M8 50H40" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M36 34L54 50L36 66Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></svg>`,
+ bucle:`<svg viewBox="0 0 100 100"><path d="M78 40A30 30 0 1 0 80 62" fill="none" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M78 40A30 30 0 1 0 80 62" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M62 30L88 22L86 50Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></svg>`};
+const NOMBRE={up:"arriba",right:"derecha",down:"abajo",left:"izquierda",fwd:"adelante",back:"atrás",tl:"girar a la izquierda",tr:"girar a la derecha",coger:"coger",saltar:"saltar",empujar:"empujar",bucle:"repetir"};
+const CLASE=c=>c=="bucle"?"k-bucle":["coger","saltar","empujar"].includes(c)?"k-acc":["tl","tr"].includes(c)?"k-gir":"k-mov";
+// ================= menú =================
+const cfg={tema:"jardin",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false};
+function grupo(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
+$("o-tema").innerHTML=Object.entries(TEMAS).map(([k,t])=>`<button data-v="${k}" aria-pressed="${k==cfg.tema}"><svg viewBox="0 0 100 100">${D[t.rob]}</svg>${t.n}</button>`).join("")+PRONTO.map(n=>`<button disabled><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#eee" stroke="#bbb" stroke-width="4"/><text x="50" y="62" font-size="34" text-anchor="middle" fill="#999">?</text></svg>${n}<small>pronto</small></button>`).join("");
+grupo("o-tema",v=>cfg.tema=v);
+for(const s of ["o-col","o-fil"])$(s).innerHTML=[2,3,4,5,6,7,8].map(n=>`<option ${n==5?"selected":""}>${n}</option>`).join("");
+grupo("o-tam",v=>{$("o-otro").hidden=v!="otro";if(v!="otro"){const [c,r]=v.split("x");cfg.cols=+c;cfg.rows=+r}else leerOtro()});
+function leerOtro(){cfg.cols=+$("o-col").value;cfg.rows=+$("o-fil").value}
+$("o-col").onchange=$("o-fil").onchange=leerOtro;
+const AYF={mueven:"Cada flecha lleva al robot hacia ese lado de la pantalla. Lo más fácil para empezar.",giran:"«Adelante» y «atrás» avanzan hacia donde mira el robot; las flechas curvas lo giran sin avanzar. Hay que ponerse en su lugar."};
+grupo("o-fle",v=>{cfg.fle=v;$("o-fle-ayuda").textContent=AYF[v]});$("o-fle-ayuda").textContent=AYF.mueven;
+const AYA={no:"",coger:"Coger: los objetos solo se recogen si el robot pulsa el botón de acción encima de ellos.",saltar:"Saltar: el robot salta por encima de la casilla que tiene delante (aunque haya un obstáculo).",empujar:"Empujar: el robot empuja el obstáculo que tiene delante una casilla, si hay sitio."};
+grupo("o-acc",v=>{cfg.acc=v;$("o-acc-ayuda").textContent=AYA[v]||"Para los mayores: el botón de acción cambia de significado según lo que elijas, y el bucle repite varias veces las flechas que tiene dentro."});
+grupo("o-bucle",v=>cfg.bucle=v=="si");
+// ================= estado del juego =================
+let T,TAB,EST,SEQ=[],destino=null,corriendo=false,pasoIdx=-1,PLANO=[],editando=false,herr="obs",sonido=true;
+const k=(x,y)=>x+","+y,DX=[0,1,0,-1],DY=[-1,0,1,0];
+function tableroInicial(){
+ const c=cfg.cols,r=cfg.rows;
+ TAB={robot:{x:0,y:r-1,d:0},meta:{x:c-1,y:0},objs:new Set(),obs:new Set()};
+}
+function copiaEstado(){EST={x:TAB.robot.x,y:TAB.robot.y,d:TAB.robot.d,rot:TAB.robot.d*90,objs:new Set(TAB.objs),obs:new Set(TAB.obs),err:false}}
+// ================= dibujo del tablero =================
+function dibujar(){
+ const c=cfg.cols,r=cfg.rows,S=100,s=[];
+ s.push(`<svg viewBox="-6 -6 ${c*S+12} ${r*S+12}" class="${editando?"cb-edit":""}" role="img" aria-label="Tablero de ${c} por ${r}">`);
+ s.push(`<rect x="-6" y="-6" width="${c*S+12}" height="${r*S+12}" rx="14" fill="${T.borde}"/>`);
+ for(let y=0;y<r;y++)for(let x=0;x<c;x++)s.push(`<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="${T.tile[(x+y)%2]}" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`);
+ const pon=(nom,x,y,extra)=>`<g ${extra||""} transform="translate(${x*S} ${y*S})" pointer-events="none">${D[nom]}</g>`;
+ if(TAB.meta)s.push(pon(T.meta,TAB.meta.x,TAB.meta.y));
+ for(const o of EST.objs){const [x,y]=o.split(",").map(Number);s.push(pon(T.obj,x,y,`data-o="${o}"`))}
+ for(const o of EST.obs){const [x,y]=o.split(",").map(Number);s.push(pon(T.obs,x,y,`data-b="${o}"`))}
+ s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px) rotate(${EST.rot}deg)"><g transform="translate(-50 -50)">${D[T.rob]}</g></g></svg>`);
+ $("cb-tab").innerHTML=s.join("");
+}
+function moverRobot(){const g=$("cb-rob");if(g)g.style.transform=`translate(${EST.x*100+50}px,${EST.y*100+50}px) rotate(${EST.rot}deg)`}
+// ================= sonidos =================
+let AC;function pitido(f,d,tipo){if(!sonido)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=tipo||"sine";o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const SON={paso:()=>pitido(660,.12),giro:()=>pitido(520,.1,"triangle"),choque:()=>{pitido(150,.3,"square")},coger:()=>{pitido(880,.1);setTimeout(()=>pitido(1180,.12),90)},bien:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>pitido(f,.18,"triangle"),i*120))};
+// ================= paleta =================
+function comandos(){
+ const m=cfg.fle=="mueven"?["up","right","down","left"]:["fwd","back","tl","tr"];
+ if(cfg.acc!="no")m.push(cfg.acc);if(cfg.bucle)m.push("bucle");return m}
+function paleta(){
+ $("cb-pal").innerHTML=`<span class="tit">Órdenes: toca o arrastra</span>`+comandos().map(c=>`<button class="cb-btn ${CLASE(c)}" data-c="${c}" aria-label="${NOMBRE[c]}" title="${NOMBRE[c]}">${ICO[c]}</button>`).join("");
+}
+// ================= secuencia (modelo y vista) =================
+function nodo(c){return c=="bucle"?{c,n:2,cuerpo:[]}:{c}}
+function vista(){
+ const pinta=lista=>lista.map(n=>n.c=="bucle"?`<div class="cb-loop${destino==n?" sel":""}" data-id="${ids.get(n)}"><div class="cb-loophead" data-id="${ids.get(n)}">${ICO.bucle}<button class="cb-veces" data-id="${ids.get(n)}" aria-label="Número de veces">×${n.n}</button></div><div class="cb-inner" data-id="${ids.get(n)}">${pinta(n.cuerpo)}</div></div>`:`<div class="cb-chip ${CLASE(n.c)}" data-id="${ids.get(n)}" aria-label="${NOMBRE[n.c]}">${ICO[n.c]}</div>`).join("");
+ numerar(SEQ);
+ const el=$("cb-seq");el.innerHTML=pinta(SEQ);el.classList.toggle("vacia",!SEQ.length);
+ const tot=aplanar(SEQ).length;$("cb-cuenta").textContent=`Línea de órdenes · ${tot} ${tot==1?"paso":"pasos"}`;
+}
+let ids=new Map(),porId=new Map(),cont=0;
+function numerar(l){for(const n of l){if(!ids.has(n)){ids.set(n,++cont);porId.set(cont,n)}if(n.cuerpo)numerar(n.cuerpo)}}
+function padre(n,l=SEQ){if(l.includes(n))return l;for(const m of l)if(m.cuerpo){const p=padre(n,m.cuerpo);if(p)return p}return null}
+function aplanar(l,out=[]){for(const n of l){if(n.c=="bucle"){for(let i=0;i<n.n;i++)aplanar(n.cuerpo,out)}else out.push(n)}return out}
+function anadir(c){if(corriendo)return;const n=nodo(c);const l=destino&&c!="bucle"?destino.cuerpo:SEQ;l.push(n);if(c=="bucle")destino=n;reiniciar();vista();SON.giro()}
+// ================= arrastrar y soltar (ratón, dedo y lápiz) =================
+let drag=null;
+function empezarArrastre(e,info,el){
+ drag={info,x0:e.clientX,y0:e.clientY,activo:false,el,ghost:null,hueco:null};
+ el.setPointerCapture&&el.setPointerCapture(e.pointerId);
+}
+document.addEventListener("pointermove",e=>{
+ if(!drag)return;
+ if(!drag.activo){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<8)return;drag.activo=true;
+  const g=drag.el.cloneNode(true);g.classList.add("cb-ghost");g.style.width=drag.el.offsetWidth+"px";g.style.height=drag.el.offsetHeight+"px";document.body.appendChild(g);drag.ghost=g;
+  if(drag.info.nodo)drag.el.style.opacity=".3";}
+ drag.ghost.style.left=e.clientX+"px";drag.ghost.style.top=e.clientY+"px";
+ marcarHueco(e.clientX,e.clientY);
+});
+function zonaBajo(x,y,d){
+ d=d||drag;if(d.ghost)d.ghost.style.display="none";const el=document.elementFromPoint(x,y);if(d.ghost)d.ghost.style.display="";
+ if(!el)return null;
+ const inner=el.closest(".cb-inner");if(inner&&d.info.c!="bucle"&&!(d.info.nodo&&d.info.nodo.c=="bucle"))return {cont:inner,lista:porId.get(+inner.dataset.id).cuerpo};
+ const seq=el.closest(".cb-seq");if(seq)return {cont:seq,lista:SEQ};
+ return null}
+function indice(cont,x,y){
+ const hijos=[...cont.children].filter(h=>!h.classList.contains("cb-hueco"));
+ let i=0;for(const h of hijos){const r=h.getBoundingClientRect();if(y>r.bottom)i++;else if(y>=r.top&&x>r.left+r.width/2)i++;}
+ return i}
+function marcarHueco(x,y){
+ document.querySelectorAll(".cb-hueco").forEach(h=>h.remove());
+ const z=zonaBajo(x,y);if(!z)return;
+ const i=indice(z.cont,x,y),h=document.createElement("div");h.className="cb-hueco";
+ const hijos=[...z.cont.children];z.cont.insertBefore(h,hijos[i]||null);
+}
+document.addEventListener("pointerup",e=>{
+ if(!drag)return;const d=drag;drag=null;
+ document.querySelectorAll(".cb-hueco").forEach(h=>h.remove());
+ if(d.ghost)d.ghost.remove();if(d.el)d.el.style.opacity="";
+ if(!d.activo){ // toque
+  if(d.info.c&&!d.info.nodo)anadir(d.info.c);
+  else if(d.info.nodo&&d.info.nodo.c=="bucle"){destino=destino==d.info.nodo?null:d.info.nodo;vista()}
+  return}
+ if(corriendo)return;
+ const z=zonaBajo(e.clientX,e.clientY,d);
+ let n=d.info.nodo;
+ if(n){const p=padre(n);const pos=p.indexOf(n);
+  if(!z){p.splice(pos,1);if(destino==n)destino=null;SON.choque();reiniciar();vista();return}
+  if(n.c=="bucle"&&z.lista!==SEQ){vista();return}
+  let i=indice(z.cont,e.clientX,e.clientY);
+  // el índice se calcula con el nodo aún en su sitio
+  if(z.lista===p&&i>pos)i--;
+  p.splice(pos,1);z.lista.splice(i,0,n);
+ }else{if(!z)return;n=nodo(d.info.c);z.lista.splice(indice(z.cont,e.clientX,e.clientY),0,n);if(n.c=="bucle")destino=n;}
+ SON.giro();reiniciar();vista();
+});
+document.addEventListener("pointercancel",()=>{if(drag){if(drag.ghost)drag.ghost.remove();if(drag.el)drag.el.style.opacity="";drag=null;document.querySelectorAll(".cb-hueco").forEach(h=>h.remove())}});
+$("cb-pal").addEventListener("pointerdown",e=>{const b=e.target.closest(".cb-btn");if(!b||editando)return;e.preventDefault();empezarArrastre(e,{c:b.dataset.c},b)});
+$("cb-seq").addEventListener("pointerdown",e=>{
+ if(e.target.closest(".cb-veces"))return;
+ const ch=e.target.closest(".cb-chip,.cb-loophead");if(!ch)return;e.preventDefault();
+ const n=porId.get(+ch.dataset.id);empezarArrastre(e,{nodo:n},ch.classList.contains("cb-loophead")?ch.parentNode:ch)});
+$("cb-seq").addEventListener("click",e=>{const v=e.target.closest(".cb-veces");if(!v||corriendo)return;const n=porId.get(+v.dataset.id);n.n=n.n>=9?2:n.n+1;reiniciar();vista()});
+$("cb-quitar").onclick=()=>{if(corriendo)return;const quitaUlt=l=>{const u=l[l.length-1];if(!u)return false;if(u.c=="bucle"&&u.cuerpo.length)return quitaUlt(u.cuerpo);l.pop();if(destino==u)destino=null;return true};quitaUlt(SEQ);reiniciar();vista()};
+$("cb-borrar").onclick=()=>{if(corriendo)return;SEQ=[];destino=null;reiniciar();vista()};
+// ================= ejecución =================
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+const dentro=(x,y)=>x>=0&&y>=0&&x<cfg.cols&&y<cfg.rows;
+function msg(t,cl){const m=$("cb-msg");m.innerHTML=t;m.className="cb-msg"+(cl?" "+cl:"")}
+async function choque(){SON.choque();const g=$("cb-rob");if(g&&g.animate){const b=g.style.transform;const dx=DX[EST.d]*14,dy=DY[EST.d]*14;g.animate([{transform:b},{transform:b.replace(/translate\(([-\d.]+)px,([-\d.]+)px\)/,(m,a,c)=>`translate(${+a+dx}px,${+c+dy}px)`)},{transform:b}],{duration:350})}await espera(380)}
+async function ejecutar(n){
+ const vel=+$("cb-vel").value*1000;let c=n.c;
+ // flechas que mueven: giran hacia ese lado y avanzan
+ let dir=null;
+ if(cfg.fle=="mueven"&&["up","right","down","left"].includes(c)){const nd=["up","right","down","left"].indexOf(c);let dif=((nd-EST.d)%4+4)%4;if(dif==3)dif=-1;if(dif==2)dif=2;
+  if(dif){EST.rot+=dif*90;EST.d=nd;moverRobot();SON.giro();await espera(vel*.7)}c="fwd"}
+ if(c=="tl"||c=="tr"){EST.d=(EST.d+(c=="tr"?1:3))%4;EST.rot+=c=="tr"?90:-90;moverRobot();SON.giro();await espera(vel);return true}
+ if(c=="fwd"||c=="back"||c=="saltar"||c=="empujar"){
+  const sg=c=="back"?-1:1,pasos=c=="saltar"?2:1;
+  const nx=EST.x+DX[EST.d]*sg*pasos,ny=EST.y+DY[EST.d]*sg*pasos;
+  if(!dentro(nx,ny)){await choque();return "¡Uy! El robot se saldría del tablero."}
+  if(c=="empujar"&&EST.obs.has(k(nx,ny))){const bx=nx+DX[EST.d],by=ny+DY[EST.d];
+   if(!dentro(bx,by)||EST.obs.has(k(bx,by))){await choque();return "¡No se puede empujar! Detrás no hay sitio."}
+   EST.obs.delete(k(nx,ny));EST.obs.add(k(bx,by));const g=document.querySelector(`[data-b="${nx},${ny}"]`);if(g){g.setAttribute("data-b",k(bx,by));g.style.transition=`transform ${vel/1000}s`;g.setAttribute("transform",`translate(${bx*100} ${by*100})`)}}
+  else if(EST.obs.has(k(nx,ny))){await choque();return `¡Choque! Hay ${T.txt.uno} en el camino.`}
+  EST.x=nx;EST.y=ny;moverRobot();SON.paso();
+  if(c=="saltar"){const g=$("cb-rob");if(g&&g.animate)g.animate([{filter:"none"},{filter:"drop-shadow(0 18px 6px rgba(0,0,0,.35))"},{filter:"none"}],{duration:vel})}
+  await espera(vel);
+  if(cfg.acc!="coger")recoger();
+  return true}
+ if(c=="coger"){if(EST.objs.has(k(EST.x,EST.y))){recoger();await espera(vel*.6);return true}await choque();return "Aquí no hay nada que coger."}
+ return true}
+function recoger(){const o=k(EST.x,EST.y);if(EST.objs.has(o)){EST.objs.delete(o);SON.coger();const g=document.querySelector(`[data-o="${o}"]`);if(g&&g.animate){g.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"})}}}
+function resultado(){
+ const enMeta=TAB.meta&&EST.x==TAB.meta.x&&EST.y==TAB.meta.y,falta=EST.objs.size;
+ if(enMeta&&!falta){SON.bien();msg(`🎉 ¡Muy bien! Colebot ha llegado a ${T.txt.meta}${TAB.objs.size?` con ${T.txt.todos}`:""}. <small>Lo has hecho con ${aplanar(SEQ).length} órdenes.</small>`,"bien");return}
+ if(enMeta)msg(`Has llegado a ${T.txt.meta}, pero te ${falta==1?"falta":"faltan"} ${falta} ${falta==1?T.txt.obj1:T.txt.obj} por ${cfg.acc=="coger"?"coger":"recoger"}.`,"mal");
+ else if(TAB.meta)msg(`Colebot no ha llegado a ${T.txt.meta}. Revisa las órdenes o prueba el paso a paso.`,"mal");
+ else msg("¡Hecho!")}
+function marcar(i,cl){document.querySelectorAll(".cb-chip").forEach(c=>c.classList.remove("act"));if(i<0)return;const n=PLANO[i];const el=document.querySelector(`.cb-chip[data-id="${ids.get(n)}"]`);if(el)el.classList.add(cl||"act")}
+function reiniciar(){corriendo=false;pasoIdx=-1;copiaEstado();document.querySelectorAll(".cb-chip").forEach(c=>c.classList.remove("act","err"));dibujar();
+ msg(TAB.meta?`Lleva a Colebot hasta ${T.txt.meta}${TAB.objs.size?` ${cfg.acc=="coger"?"cogiendo":"pasando por"} ${T.txt.todos}`:""}${TAB.obs.size?` sin chocar con ${T.txt.obsA}`:""}.`:"Coloca la meta con «Editar tablero».")}
+async function todo(){
+ if(corriendo)return;if(editando)alternarEdicion();
+ PLANO=aplanar(SEQ);if(!PLANO.length){msg("Primero pon alguna orden en la línea.","mal");return}
+ reiniciar();corriendo=true;msg("Colebot está en marcha…");
+ document.documentElement.style.setProperty("--vel",$("cb-vel").value+"s");
+ for(let i=0;i<PLANO.length;i++){if(!corriendo)return;marcar(i);const r=await ejecutar(PLANO[i]);if(r!==true){marcar(i,"err");msg(r+` <small>(orden ${i+1})</small>`,"mal");corriendo=false;return}}
+ marcar(-1);corriendo=false;resultado()}
+async function paso(){
+ if(corriendo)return;if(editando)alternarEdicion();
+ if(pasoIdx<0){PLANO=aplanar(SEQ);if(!PLANO.length){msg("Primero pon alguna orden en la línea.","mal");return}copiaEstado();dibujar();pasoIdx=0}
+ if(pasoIdx>=PLANO.length){reiniciar();return}
+ document.documentElement.style.setProperty("--vel",$("cb-vel").value+"s");
+ corriendo=true;marcar(pasoIdx);msg(`Orden ${pasoIdx+1} de ${PLANO.length}: <b>${NOMBRE[PLANO[pasoIdx].c]}</b>`);
+ const r=await ejecutar(PLANO[pasoIdx]);corriendo=false;
+ if(r!==true){marcar(pasoIdx,"err");msg(r+` <small>(orden ${pasoIdx+1})</small>`,"mal");pasoIdx=PLANO.length;return}
+ pasoIdx++;if(pasoIdx>=PLANO.length){marcar(-1);resultado()}}
+$("cb-go").onclick=todo;$("cb-paso").onclick=paso;$("cb-reini").onclick=()=>reiniciar();
+// ================= editor =================
+const HERR=[["robot","Robot"],["meta","Meta"],["obj","Objeto"],["obs","Obstáculo"],["goma","Borrar"]];
+function herramientas(){
+ const ic={robot:T.rob,meta:T.meta,obj:T.obj,obs:T.obs};
+ $("cb-herr").innerHTML=`<b>Toca una casilla para poner:</b>`+HERR.map(([h,n])=>`<button data-h="${h}" aria-pressed="${h==herr}">${h=="goma"?"🧽":`<svg viewBox="0 0 100 100">${D[ic[h]]}</svg>`} ${n}</button>`).join("")+`<span style="font-size:14px;color:#3d4a50">Toca el robot para girarlo.</span>`;
+}
+$("cb-herr").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;herr=b.dataset.h;herramientas()});
+function alternarEdicion(){editando=!editando;$("cb-editar").setAttribute("aria-pressed",editando);$("cb-herr").classList.toggle("on",editando);if(editando){herramientas();reiniciar();msg("Modo edición: coloca el robot, la meta, los objetos y los obstáculos.")}else reiniciar()}
+$("cb-editar").onclick=alternarEdicion;
+$("cb-tab").addEventListener("click",e=>{
+ if(!editando)return;const t=e.target.closest(".cb-tile");if(!t)return;
+ const x=+t.dataset.x,y=+t.dataset.y,K=k(x,y),R=TAB.robot;
+ const limpia=()=>{TAB.objs.delete(K);TAB.obs.delete(K);if(TAB.meta&&TAB.meta.x==x&&TAB.meta.y==y)TAB.meta=null};
+ if(herr=="robot"){if(R.x==x&&R.y==y)R.d=(R.d+1)%4;else{limpia();R.x=x;R.y=y}}
+ else if(R.x==x&&R.y==y&&herr!="goma"){msg("Ahí está el robot. Muévelo primero.","mal");return}
+ else if(herr=="meta"){limpia();TAB.meta={x,y}}
+ else if(herr=="obj"){const ya=TAB.objs.has(K);limpia();if(!ya)TAB.objs.add(K)}
+ else if(herr=="obs"){const ya=TAB.obs.has(K);limpia();if(!ya)TAB.obs.add(K)}
+ else if(herr=="goma")limpia();
+ copiaEstado();dibujar();
+});
+// tablero sorpresa con solución garantizada
+function sorpresa(){
+ const c=cfg.cols,r=cfg.rows,N=c*r;
+ for(let intento=0;intento<400;intento++){
+  const libres=[];for(let y=0;y<r;y++)for(let x=0;x<c;x++)libres.push([x,y]);
+  libres.sort(()=>Math.random()-.5);
+  const [rx,ry]=libres.pop(),[mx,my]=libres.pop();
+  if(Math.abs(rx-mx)+Math.abs(ry-my)<Math.max(2,Math.floor((c+r)/2)))continue;
+  const nObs=N<=9?1:Math.round(N*(.12+Math.random()*.1)),nObj=N<=9?1:Math.min(3,1+Math.floor(N/12));
+  const obs=new Set(libres.splice(0,nObs).map(([x,y])=>k(x,y))),objs=new Set(libres.splice(0,nObj).map(([x,y])=>k(x,y)));
+  // ¿se puede llegar a todo?
+  const vis=new Set([k(rx,ry)]),cola=[[rx,ry]];
+  while(cola.length){const [x,y]=cola.shift();for(let d=0;d<4;d++){const nx=x+DX[d],ny=y+DY[d],K=k(nx,ny);if(dentro(nx,ny)&&!obs.has(K)&&!vis.has(K)){vis.add(K);cola.push([nx,ny])}}}
+  if(!vis.has(k(mx,my))||[...objs].some(o=>!vis.has(o)))continue;
+  TAB={robot:{x:rx,y:ry,d:[0,1,2,3][Math.floor(Math.random()*4)]},meta:{x:mx,y:my},objs,obs};
+  if(cfg.fle=="mueven")TAB.robot.d=0;
+  reiniciar();return}
+ tableroInicial();reiniciar()}
+$("cb-sorpresa").onclick=()=>{if(corriendo)return;sorpresa()};
+$("cb-son").onclick=()=>{sonido=!sonido;$("cb-son").setAttribute("aria-pressed",sonido);$("cb-son").textContent=sonido?"🔊":"🔇"};
+// ================= cambiar de pantalla =================
+$("cb-jugar").onclick=()=>{
+ if($("o-tam").querySelector('[aria-pressed="true"]').dataset.v=="otro")leerOtro();
+ T=TEMAS[cfg.tema];SEQ=[];destino=null;ids=new Map();porId=new Map();
+ tableroInicial();paleta();vista();editando=false;$("cb-herr").classList.remove("on");$("cb-editar").setAttribute("aria-pressed",false);
+ $("cb-menu").classList.remove("on");$("cb-juego").classList.add("on");reiniciar();
+ $("cb-juego").scrollIntoView({behavior:"smooth",block:"start"})};
+$("cb-volver").onclick=()=>{corriendo=false;$("cb-juego").classList.remove("on");$("cb-menu").classList.add("on")};
+addEventListener("keydown",e=>{if(!$("cb-juego").classList.contains("on")||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ const m={ArrowUp:cfg.fle=="mueven"?"up":"fwd",ArrowDown:cfg.fle=="mueven"?"down":"back",ArrowLeft:cfg.fle=="mueven"?"left":"tl",ArrowRight:cfg.fle=="mueven"?"right":"tr"};
+ if(m[e.key]){e.preventDefault();anadir(m[e.key])}else if(e.key=="Enter"&&e.target==document.body){todo()}else if(e.key=="Backspace"&&e.target==document.body){e.preventDefault();$("cb-quitar").click()}});
+})();
+</script><footer><a href="../../">Cole</a> · <a href="../../lengua/">Lengua</a> · <a href="../../matematicas/">Matemáticas</a> · <a href="../../naturales/">Naturales</a> · <a href="../../sociales/">Sociales</a> · <a href="../../plastica/">Plástica</a> · <a href="../../atencion-educativa/">Atención Educativa</a> · <a href="../../aula/">Aula</a> · <a href="../../fuentes/">Fuentes</a> · Santiago Expósito Jiménez · Textos, actividades y diseño: Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1 · <a href="../../novedades/">Novedades</a> · <a href="https://github.com/emceetea/cole">Repositorio</a></footer></main><script>document.querySelectorAll(".nav,.subnav").forEach(function(n){var a=n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script></body></html>
