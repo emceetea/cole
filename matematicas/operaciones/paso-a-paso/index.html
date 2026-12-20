@@ -171,14 +171,14 @@ function esquema(t,a,b,e){
  if(t=="+"){for(let i=0;i<2;i++){const xs=X0+i*W+W*.44,ys=Ycab-sq-3.2,xt=X0+(i+1)*W+W*.24;
    s.push(`<path d="M${xs+sq} ${ys+sq/2}H${xt}V${Yl+.6}" ${tub}/>`,caja(xs,ys,sq,sq),caja(xt-sqb*.47,Yl+.6,sqb,sqb*1.15));
    if(e.lleva&&e.lleva[i+1]){s.push(num(xt,Yl+.6+sqb*1.0,"1",2.9));if(e.lleva[i+1]==2)s.push(num(xs+sq/2,ys+sq*.82,"1",3.6))}}}
- else{for(let i=0;i<2;i++){const cx=X0+i*W+W/2,cy=Ycab-4.6,r=2.5,tx=X0+(i+1)*W+W/2;
-   s.push(`<path d="M${cx+r*.7} ${cy+r*.7}C${cx+W*.55} ${cy+5} ${tx} ${cy-1.5} ${tx} ${Y1}" ${tub}/>`,`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${C.tubo}" stroke-width=".55"/>`,caja(tx-sqb*.55,Y1+.2,sqb*1.1,sqb*1.05));
-   if(e.presta&&e.presta[i]!=null){s.push(num(cx,cy+1.25,e.presta[i],3.6),num(tx,Y1+.2+sqb*.92,"1",2.9),`<line x1="${cx-2.2}" y1="${Y1+FH*.62}" x2="${cx+2.2}" y2="${Y1+FH*.54}" stroke="${C.tinta}" stroke-width=".45"/>`)}}}
+ else{for(let i=0;i<2;i++){const cx=X0+i*W+W/2,cy=Ycab-4.6,r=2.5,tx=X0+(i+1)*W+W/2,sx=X0+(i+1)*W+W*.14,ex=sx+W*.105;
+   s.push(`<path d="M${cx+r*.7} ${cy+r*.7}C${cx+W*.55} ${cy+5} ${ex} ${cy-1.5} ${ex} ${Y1+FH*.4}" ${tub}/>`,`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${C.tubo}" stroke-width=".55"/>`,caja(sx,Y1+FH*.4,W*.21,FH*.36));
+   if(e.presta&&e.presta[i]!=null){s.push(num(cx,cy+1.25,e.presta[i],3.6),num(X0+(i+1)*W+W*.245,Y1+FH*.69,"1",3.7),`<line x1="${X0+i*W+W*.64-2.2}" y1="${Y1+FH*.62}" x2="${X0+i*W+W*.64+2.2}" y2="${Y1+FH*.54}" stroke="${C.tinta}" stroke-width=".45"/>`)}}}
  if(e.ab){const A=String(a).padStart(3," "),B=String(b).padStart(3," ");
-  for(let i=0;i<3;i++){const xn=X0+i*W+(t=="+"?W*.6:W/2);
+  for(let i=0;i<3;i++){const xn=X0+i*W+(t=="+"?W*.6:W*.64);
    if(A[i]!=" ")s.push(num(xn,Y1+FH*(t=="+"?.76:.86),A[i],6.6));
    if(B[i]!=" ")s.push(num(xn,Y2+FH*.78,B[i],6.6));}}
- if(e.res)for(let i=0;i<3;i++)if(e.res[i]!=null)s.push(num(X0+i*W+(t=="+"?W*.6:W/2),Yl+FH*.86,e.res[i],6.6));
+ if(e.res)for(let i=0;i<3;i++)if(e.res[i]!=null)s.push(num(X0+i*W+(t=="+"?W*.6:W*.64),Yl+FH*.86,e.res[i],6.6));
  s.push(`</svg>`);return s.join("")}
 // ---------- pasos ----------
 function hacerPasos(t,a,b){
