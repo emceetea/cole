@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paso a paso · Operaciones · Cole</title><meta name="description" content="Cómo hacer sumas y restas paso a paso, con esquemas C-D-U, tubos para las llevadas y conteo con los dedos. Para proyectar en clase."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Paso a paso · Operaciones · Cole"><meta property="og:description" content="Cómo hacer sumas y restas paso a paso, con esquemas C-D-U, tubos para las llevadas y conteo con los dedos. Para proyectar en clase."><meta property="og:url" content="https://emceetea.github.io/cole/matematicas/operaciones/paso-a-paso/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:Titular;src:url(../../../assets/cole-titular.woff) format("woff");font-display:swap}
+@font-face{font-family:Texto;src:url(../../../assets/cole-texto.woff) format("woff");font-display:swap}
+@font-face{font-family:Texto;src:url(../../../assets/cole-texto-bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Ligada;src:url(../../../assets/cole-ligada.woff) format("woff");font-display:swap}
+@font-face{font-family:TitTangram;src:url(../../../assets/../fuentes/prueba/Cole-Tangram-Color.woff) format("woff");font-display:swap}
+@font-face{font-family:TitRotulador;src:url(../../../assets/../fuentes/prueba/Cole-Rotulador.woff) format("woff");font-display:swap}
+@font-face{font-family:TitPincel;src:url(../../../assets/../fuentes/prueba/Cole-Pincel.woff) format("woff");font-display:swap}
+@font-face{font-family:TitComic;src:url(../../../assets/../fuentes/prueba/Cole-Comic.woff) format("woff");font-display:swap}
+@font-face{font-family:TitPompas;src:url(../../../assets/../fuentes/prueba/Cole-Pompas.woff) format("woff");font-display:swap}
+.sec-lengua main h1,.sec-dict main h1{font-family:Ligada!important;text-transform:none!important;font-weight:400!important;line-height:1.15!important}
+.sec-lengua .top h1,.sec-dict .top h1{font-size:clamp(50px,9vw,88px)}
+.sec-lengua main>h1,.sec-dict main>h1{font-size:clamp(46px,7.5vw,76px);margin:6px 0 10px}
+.sec-lengua .top .curso,.sec-dict .top .curso{font-family:Texto;font-size:24px;margin-top:10px}
+.sec-mates main h1{font-family:TitTangram!important;font-weight:400!important;text-transform:uppercase;font-size:clamp(30px,6.4vw,64px)!important;line-height:1.25!important;overflow-wrap:anywhere}
+.duabox{background:#fffdf4;border:2px solid #1f2a30;border-radius:14px;padding:14px 18px;margin:12px 0 18px}.duabox p{margin:6px 0}.duabox ul{margin:4px 0 6px}
+.sec-aula main h1{font-family:TitRotulador!important;font-weight:400!important}
+.sec-plastica main h1{font-family:TitPincel!important;font-weight:400!important;text-transform:none!important;line-height:1.15!important}
+.sec-plastica .top h1,.sec-ateduc .top h1{font-size:clamp(34px,10vw,80px);overflow-wrap:break-word}
+.sec-naturales main h1{font-family:TitComic!important;font-weight:400!important;text-transform:none!important;line-height:1.2!important}
+.sec-sociales main h1{font-family:Titular!important;font-weight:400!important;text-transform:uppercase!important;line-height:1.1!important}
+.sec-naturales .top h1,.sec-sociales .top h1{font-size:clamp(46px,13vw,80px);overflow-wrap:break-word}
+.sec-ateduc main h1{font-family:TitPompas!important;font-weight:400!important;text-transform:none!important;line-height:1.15!important}
+:root{--ink:#1f2a30;--sulf:#f5ecc2;--sulf2:#fbf6e2;--turq:#b5decc;--lae:#ca92a8}
+*{box-sizing:border-box}html{scroll-padding-top:72px}
+body{margin:0;font-family:Texto,system-ui,sans-serif;color:var(--ink);background:var(--sulf2);font-size:18px;line-height:1.55;overflow-x:hidden;position:relative;min-height:100vh}
+body:before{content:"";position:fixed;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--lae);opacity:.9;z-index:-1}
+body:after{content:"";position:fixed;left:-120px;bottom:-60px;width:420px;height:300px;background:var(--turq);transform:rotate(-38deg);z-index:-1;opacity:.75}
+main{max-width:980px;margin:0 auto;padding:40px 22px 30px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+.hero h1{font-family:Ligada;font-weight:400;font-size:clamp(46px,7vw,78px);line-height:1.15;margin:0}
+.hero .sub{font-family:Ligada;font-size:clamp(26px,3.6vw,38px);margin:.1em 0 .5em}
+.autor{letter-spacing:.32em;font-size:14px;text-transform:uppercase;border-top:1.5px solid var(--ink);padding-top:10px;display:inline-block}
+.hero img{width:100%;border-radius:6px;box-shadow:0 10px 30px rgba(31,42,48,.25)}
+h2{font-family:Titular;font-weight:400;font-size:34px;letter-spacing:.02em;margin:46px 0 14px;text-transform:uppercase}
+.niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.nv{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:18px 16px 20px;text-align:center;text-decoration:none;color:var(--ink);transition:transform .15s}
+.nv:hover{transform:translateY(-3px)}
+.nv b{display:block;font-family:Titular;font-weight:400;font-size:30px;line-height:1.05;margin-top:6px}
+.nv span{display:block;font-size:16px;margin-top:4px}
+.card{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:20px 22px;margin:16px 0}
+.card h3{font-family:Titular;font-weight:400;font-size:26px;margin:0 0 6px;text-transform:uppercase}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:12px;padding:12px 20px;font-weight:700;margin:8px 8px 0 0}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.muestra{font-family:Ligada;font-size:30px;line-height:1.3;margin:6px 0 2px}
+.pend{font-style:italic;color:#7a6320}
+.peq{font-size:15px;color:#4a555b}
+footer{margin-top:44px;padding-top:14px;border-top:1.5px solid var(--ink);font-size:14px;color:#3b464c}
+.top{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.top h1{font-family:Titular;font-weight:400;font-size:clamp(54px,10vw,96px);line-height:.95;margin:0;text-transform:uppercase}
+.top .curso{font-family:Ligada;font-size:32px;margin-top:6px}
+.otros a{margin-right:14px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.tres .card{margin:0;display:flex;flex-direction:column}.tres .card .btn{margin-top:auto;align-self:flex-start}.tres .card p{font-size:16px}
+@media(max-width:760px){.tres{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--ink)}
+.saltar{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9}.saltar:focus{left:8px}
+:focus-visible{outline:3px solid #ca92a8;outline-offset:2px}
+.marco-l{font-size:15px;color:#3d4a50;margin:4px 0 14px}.sellos{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.sellos a{font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;background:#fff}.sellos a:hover{background:var(--ink);color:#fff}
+.nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:8px 12px}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:6px 12px;border-radius:999px}
+.nav a:hover,.nav a[aria-current]{background:#fff;color:var(--ink)}
+.subnav{background:var(--sulf);border-bottom:2px solid var(--ink);display:flex;justify-content:center;gap:4px 6px;padding:6px 12px;overflow-x:auto;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;white-space:nowrap;flex:none}
+.subnav a:hover,.subnav a[aria-current]{background:var(--ink);color:#fff}
+.migas{font-size:14px;margin:-18px 0 14px;color:#3d4a50}.migas a{color:var(--ink)}.migas span{margin:0 6px}
+@media(max-width:400px){.nav a{font-size:13.5px!important;padding:5px 7px!important}}
+@media(max-width:900px){.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;flex:none}}
+@media(max-width:760px){.nav{gap:2px;padding:7px 6px}.nav a{font-size:14.5px;padding:5px 8px}.subnav{justify-content:flex-start}.subnav a{font-size:14px;padding:4px 10px}.migas{margin-top:-24px}}
+@media(max-width:760px){body:before{width:150px;height:150px;right:-60px;top:-60px}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto;display:block}.niveles{grid-template-columns:1fr}body{font-size:17px}}.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:middle;font-family:Texto;text-transform:none;letter-spacing:0}
+.tag.prep{border:1.5px dashed var(--ink);background:var(--sulf)}.tag.ok{border:1.5px solid var(--ink);background:var(--turq)}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:14px 0}
+.rcard{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:16px 18px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s}
+a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--ink);background:#fffdf5;border:0}
+.rcard h3{font-family:Titular;font-weight:400;font-size:24px;margin:0 0 6px;text-transform:uppercase}.rcard p{font-size:16px;margin:0 0 8px}
+.rcard em{font-style:normal;font-weight:700;margin-top:auto}
+.rcard .tag{align-self:flex-start;margin-left:0}
+.ciclos{font-size:14px;color:#3d4a50}
+.incl li{margin:4px 0}
+@font-face{font-family:Num;src:url(../../../fuentes/prueba/Cole-Imprenta.woff) format("woff")}
+.pp-ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:12px 16px;margin:10px 0 14px}
+.pp-ctrl label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.pp-ctrl select,.pp-ctrl input{font:18px Num,Texto,sans-serif;padding:5px 8px;border-radius:10px;border:2px solid var(--ink);background:#fff}
+.pp-ctrl input{width:80px;text-align:center}
+.pp-ctrl button,.pp-nav button{border:0;cursor:pointer;font:700 16px Texto,sans-serif;margin:0}
+.pp-ctrl .sec{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.pp-aviso{font-size:14px;color:#a33;width:100%;min-height:1em;margin:0}
+.pp-escena{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:18px;align-items:start}
+.pp-esq{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:10px}
+.pp-esq svg{display:block;width:100%;height:auto}
+.pp-paso{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:16px 18px;min-height:330px;display:flex;flex-direction:column}
+.pp-num{font:700 14px Texto,sans-serif;color:#3d4a50;display:flex;justify-content:space-between;align-items:center}
+.pp-tit{font-family:Titular;font-weight:400;font-size:30px;text-transform:uppercase;margin:4px 0 6px;line-height:1.05}
+.pp-txt{font-size:21px;line-height:1.4}
+.pp-txt b{background:#fff1b8;padding:0 3px;border-radius:4px}
+.pp-txt .dice{display:inline-block;font-family:Titular;color:#c0392b;font-size:24px;margin:4px 0}
+.pp-fig{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.pp-fig svg{height:110px;width:auto}
+.pp-seq{font:34px Num,sans-serif;letter-spacing:.02em}
+.pp-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:12px 0 6px;flex-wrap:wrap}
+.pp-puntos{display:flex;gap:6px;flex-wrap:wrap}
+.pp-puntos span{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--ink);background:#fff}
+.pp-puntos span.on{background:var(--ink)}
+.pp-voz{width:44px;height:44px;border-radius:50%!important;background:var(--sulf)!important;color:var(--ink)!important;box-shadow:0 0 0 2px var(--ink);font-size:20px!important;padding:0!important}
+@media(max-width:760px){.pp-escena{grid-template-columns:1fr}.pp-esq{max-width:320px;margin:0 auto}.pp-txt{font-size:19px}.pp-seq{font-size:28px}.pp-fig svg{height:90px}}</style></head><body class="sec-mates"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../../lengua/">Lengua</a><a href="../../../matematicas/" aria-current="page">Matemáticas</a><a href="../../../naturales/">Naturales</a><a href="../../../sociales/">Sociales</a><a href="../../../plastica/">Plástica</a><a href="../../../atencion-educativa/">Atención Educativa</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Matemáticas"><a href="../../../matematicas/">Portada</a><a href="../../../matematicas/operaciones/">Operaciones</a><a href="../../../matematicas/relojes/">Relojes</a><a href="../../../matematicas/dinero/">Dinero</a><a href="../../../matematicas/recta-y-series/">Recta y series</a><a href="../../../matematicas/descomposicion/">C-D-U</a><a href="../../../matematicas/tablas/">Tablas</a><a href="../../../matematicas/problemas/">Problemas</a><a href="../../../matematicas/calendario/">Calendario</a></nav><main id="contenido"><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../../matematicas/">Matemáticas</a><span>›</span></p><section class="top"><div><h1>Paso a paso</h1><div class="curso">Cómo hacer sumas y restas</div></div></section>
+<p>Elige una suma o una resta, o escribe la tuya, y avanza paso a paso. Para proyectar en la pizarra digital y explicarlo en clase.</p>
+<div class="pp-ctrl">
+ <div><label for="pp-op">Operación</label><select id="pp-op"><option value="+">Suma</option><option value="-">Resta</option></select></div>
+ <div><label for="pp-a">Arriba</label><input id="pp-a" inputmode="numeric" value="48"></div>
+ <div><label for="pp-b">Abajo</label><input id="pp-b" inputmode="numeric" value="25"></div>
+ <button class="btn" id="pp-ir">Empezar</button>
+ <button class="btn sec" id="pp-sin">Ejemplo sin llevadas</button>
+ <button class="btn sec" id="pp-con">Ejemplo con llevadas</button>
+ <p class="pp-aviso" id="pp-aviso"></p>
+</div>
+<div class="pp-escena">
+ <div class="pp-esq" id="pp-esq"></div>
+ <div class="pp-paso" aria-live="polite">
+  <div class="pp-num"><span id="pp-cont"></span><button class="btn pp-voz" id="pp-voz" title="Escuchar" aria-label="Escuchar">🔊</button></div>
+  <h2 class="pp-tit" id="pp-tit"></h2>
+  <div class="pp-txt" id="pp-txt"></div>
+  <div class="pp-fig" id="pp-fig"></div>
+ </div>
+</div>
+<div class="pp-nav"><button class="btn" id="pp-ant">← Anterior</button><div class="pp-puntos" id="pp-puntos"></div><button class="btn" id="pp-sig">Siguiente →</button></div>
+<p class="peq">También con las flechas del teclado ← →. Para hacer fichas con este esquema, usa el <a href="../">generador de sumas y restas</a>.</p>
+<p class="otros"><a href="../">← Operaciones</a> · <a href="../../">Matemáticas</a> · <a href="../../../">Inicio</a></p>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const C={c:"#5bc489",d:"#e05a5a",u:"#3db5e8",tubo:"#ef9a55",caja:"#fbd7b5",borde:"#c67a3c",tinta:"#1f2a30",gris:"#555",luz:"#fff6cc"};
+const W=11.5,HH=6.2,FH=11.5,X0=8,Ycab=12,Y1=Ycab+HH,Y2=Y1+FH,Yl=Y2+FH;
+const NOMCOL=["CENTENAS","DECENAS","UNIDADES"],LET=["C","D","U"],COLOR=["verde","roja","azul"];
+const dig=(n,k)=>Math.floor(n/10**k)%10;
+const ndig=n=>String(n).length;
+let PASOS=[],p=0;
+// ---------- dibujos propios: cabeza con bocadillo y manos ----------
+function cabeza(n){
+ return `<svg viewBox="0 0 120 110" role="img" aria-label="Guardo el ${n} en la cabeza"><g fill="none" stroke="#1f2a30" stroke-width="3" stroke-linecap="round">
+ <circle cx="30" cy="82" r="22" fill="#fff"/><circle cx="23" cy="78" r="2.5" fill="#1f2a30"/><circle cx="37" cy="78" r="2.5" fill="#1f2a30"/><path d="M21 89q9 8 18 0"/>
+ <circle cx="50" cy="56" r="3" fill="#fff"/><circle cx="58" cy="47" r="4.5" fill="#fff"/>
+ <ellipse cx="86" cy="28" rx="30" ry="22" fill="#fff"/></g>
+ <text x="86" y="40" text-anchor="middle" font-family="Num,sans-serif" font-size="34" fill="#1f2a30">${n}</text></svg>`}
+function mano(n,x){ // n dedos levantados (0-5): índice, corazón, anular, meñique y, al llegar a 5, el pulgar
+ const D=[[10,48,9],[20,52,9],[30,48,8.5],[39,40,7.5]]; // x, largo, grosor
+ let s=`<g transform="translate(${x},0)" stroke="#1f2a30" stroke-width="2.6" stroke-linejoin="round" fill="#fff">`;
+ D.forEach(([dx,lg,gr],k)=>{const alto=k<n?lg:12;s+=`<rect x="${dx-gr/2+4}" y="${66-alto}" width="${gr}" height="${alto+8}" rx="${gr/2}"/>`});
+ s+=n>=5?`<rect x="-6" y="40" width="9" height="34" rx="4.5" transform="rotate(-32 0 74)"/>`:`<rect x="-3" y="62" width="9" height="20" rx="4.5" transform="rotate(-50 2 74)"/>`;
+ s+=`<rect x="0" y="58" width="48" height="42" rx="14"/></g>`;return s}
+function manos(n){
+ if(n<=0)return `<svg viewBox="-12 0 66 104" role="img" aria-label="Puño cerrado">${mano(0,6)}</svg>`;
+ const m1=Math.min(n,5),m2=n-5;
+ return `<svg viewBox="-12 0 ${m2>0?130:66} 104" role="img" aria-label="${n} dedos">${mano(m1,6)}${m2>0?mano(m2,72):""}</svg>`}
+function figura(f){
+ if(!f)return "";
+ let s="";
+ if(f.cabeza!=null)s+=cabeza(f.cabeza);
+ if(f.dedos!=null)s+=manos(f.dedos);
+ if(f.seq)s+=`<div class="pp-seq">${f.seq.join(" → ")}</div>`;
+ return s}
+// ---------- esquema ----------
+function esquema(t,a,b,e){
+ const s=[`<svg viewBox="0 0 ${X0+3*W+4} ${Yl+FH+3}" role="img" aria-label="Esquema de la operación">`];
+ if(e.col!=null)s.push(`<rect x="${X0+e.col*W}" y="${Y1}" width="${W}" height="${3*FH}" fill="${C.luz}"/>`);
+ [["c",0],["d",1],["u",2]].forEach(([k,i])=>{s.push(`<rect x="${X0+i*W}" y="${Ycab}" width="${W}" height="${HH}" fill="${C[k]}" stroke="${C.tinta}" stroke-width=".35"/><text x="${X0+i*W+W/2}" y="${Ycab+HH*.76}" font-family="Texto,sans-serif" font-weight="700" font-size="4.6" text-anchor="middle" fill="${C.tinta}">${LET[i]}</text>`)});
+ for(let r=0;r<3;r++)for(let i=0;i<3;i++)s.push(`<rect x="${X0+i*W}" y="${[Y1,Y2,Yl][r]}" width="${W}" height="${FH}" fill="none" stroke="${C.gris}" stroke-width=".3"/>`);
+ s.push(`<line x1="${X0-4.5}" y1="${Yl}" x2="${X0+3*W+.6}" y2="${Yl}" stroke="${C.tinta}" stroke-width=".9"/>`);
+ if(e.ab)s.push(`<text x="${X0-3.6}" y="${Y2+FH*.68}" font-family="Texto,sans-serif" font-weight="700" font-size="7" text-anchor="middle" fill="${C.tinta}">${t=="+"?"+":"−"}</text>`);
+ const tub=`stroke="${C.tubo}" stroke-width=".75" fill="none" stroke-linejoin="round"`,sq=W*.4,sqb=W*.3;
+ const caja=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.caja}" stroke="${C.borde}" stroke-width=".3"/>`;
+ const num=(x,y,v,sz)=>`<text x="${x}" y="${y}" font-family="Num,sans-serif" font-size="${sz}" text-anchor="middle" fill="${C.tinta}">${v}</text>`;
+ if(t=="+"){for(let i=0;i<2;i++){const xs=X0+i*W+W*.44,ys=Ycab-sq-3.2,xt=X0+(i+1)*W+W*.24;
+   s.push(`<path d="M${xs+sq} ${ys+sq/2}H${xt}V${Yl+.6}" ${tub}/>`,caja(xs,ys,sq,sq),caja(xt-sqb*.47,Yl+.6,sqb,sqb*1.15));
+   if(e.lleva&&e.lleva[i+1]){s.push(num(xt,Yl+.6+sqb*1.0,"1",2.9));if(e.lleva[i+1]==2)s.push(num(xs+sq/2,ys+sq*.82,"1",3.6))}}}
+ else{for(let i=0;i<2;i++){const cx=X0+i*W+W/2,cy=Ycab-4.6,r=2.5,tx=X0+(i+1)*W+W/2;
+   s.push(`<path d="M${cx+r*.7} ${cy+r*.7}C${cx+W*.55} ${cy+5} ${tx} ${cy-1.5} ${tx} ${Y1}" ${tub}/>`,`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${C.tubo}" stroke-width=".55"/>`,caja(tx-sqb*.55,Y1+.2,sqb*1.1,sqb*1.05));
+   if(e.presta&&e.presta[i]!=null){s.push(num(cx,cy+1.25,e.presta[i],3.6),num(tx,Y1+.2+sqb*.92,"1",2.9),`<line x1="${cx-2.2}" y1="${Y1+FH*.62}" x2="${cx+2.2}" y2="${Y1+FH*.54}" stroke="${C.tinta}" stroke-width=".45"/>`)}}}
+ if(e.ab){const A=String(a).padStart(3," "),B=String(b).padStart(3," ");
+  for(let i=0;i<3;i++){const xn=X0+i*W+(t=="+"?W*.6:W/2);
+   if(A[i]!=" ")s.push(num(xn,Y1+FH*(t=="+"?.76:.86),A[i],6.6));
+   if(B[i]!=" ")s.push(num(xn,Y2+FH*.78,B[i],6.6));}}
+ if(e.res)for(let i=0;i<3;i++)if(e.res[i]!=null)s.push(num(X0+i*W+(t=="+"?W*.6:W/2),Yl+FH*.86,e.res[i],6.6));
+ s.push(`</svg>`);return s.join("")}
+// ---------- pasos ----------
+function hacerPasos(t,a,b){
+ const P=[],res=t=="+"?a+b:a-b,nc=Math.max(ndig(a),ndig(b),ndig(res));
+ const e={ab:false,res:[null,null,null],lleva:[0,0,0],presta:[null,null,null],col:null};
+ const copia=()=>JSON.parse(JSON.stringify(e));
+ const op=`${a} ${t=="+"?"+":"−"} ${b}`;
+ P.push({tit:"La operación",txt:`Vamos a ${t=="+"?"sumar":"restar"} <b>${op}</b>.<br>Miramos cada número: ¿qué cifra son las <b>decenas (D)</b> y cuál las <b>unidades (U)</b>?`,e:copia()});
+ e.ab=true;
+ P.push({tit:"Colocamos los números",txt:t=="+"?`Escribimos el <b>${a}</b> arriba y el <b>${b}</b> debajo. Las unidades, debajo de las unidades (columna azul U), y las decenas, debajo de las decenas (columna roja D). El signo + va a la izquierda.`:`Escribimos el número mayor, <b>${a}</b>, arriba y el menor, <b>${b}</b>, debajo. Las unidades, debajo de las unidades (U), y las decenas, debajo de las decenas (D). El signo − va a la izquierda.`,e:copia()});
+ if(t=="+"){
+  let ll=0;
+  for(let k=0;k<nc;k++){
+   const i=2-k,da=dig(a,k),db=dig(b,k),hayA=k<ndig(a),hayB=k<ndig(b);e.col=i;
+   const pr=k==0?"¡Empezamos SIEMPRE por las UNIDADES, a la derecha! ":"";
+   if(!hayA&&!hayB){ // solo baja la llevada
+    e.res[i]=ll;P.push({tit:`Sumamos las ${NOMCOL[i]}`,txt:`En las ${NOMCOL[i].toLowerCase()} no hay números, solo el <b>1 del tubo</b>. Lo escribimos abajo.`,e:copia()});break}
+   const g=Math.max(hayA?da:0,hayB?db:0),pq=Math.min(hayA?da:0,hayB?db:0)+(hayA&&hayB?0:0),otro=(hayA?da:0)+(hayB?db:0)-g,tot=g+otro+ll;
+   const seq=[];for(let v=g;v<=tot;v++)seq.push(v);
+   let txt=pr+`Sumamos la columna ${COLOR[i]}: `;
+   if(ll)txt+=`<b>1 del tubo + ${hayA?da:""}${hayA&&hayB?" + ":""}${hayB?db:""}</b>. ¡No te olvides de la llevada! `;
+   else txt+=`<b>${da} + ${db}</b>. `;
+   txt+=`Guardamos el <b>${g}</b> en la cabeza`;
+   if(ll&&otro)txt+=`, sumamos el 1 del tubo y ponemos <b>${otro}</b> dedos`;else if(ll)txt+=` y sumamos el 1 del tubo`;else if(otro)txt+=` y ponemos <b>${otro}</b> dedos en la mano`;else txt+=`. Más 0 se queda igual`;
+   txt+=`. Contamos hacia delante: ¡<b>${tot}</b>!`;
+   P.push({tit:`Sumamos las ${NOMCOL[i]}`,txt,fig:{cabeza:g,dedos:otro+ll,seq},e:copia()});
+   ll=0;
+   if(tot>=10&&k<2){e.res[i]=tot%10;e.lleva[i]=2;ll=1;
+    P.push({tit:"¡No caben dos números!",txt:`En la casilla solo cabe un número. Escribimos el <b>${tot%10}</b> abajo y el <b>1</b> en la entrada del tubo naranja. ¡El 1 viaja por el tubo hasta la casilla naranja de arriba, encima de las ${NOMCOL[i-1].toLowerCase()}!`,e:copia()});}
+   else{e.res[i]=tot;P.push({tit:"Escribimos el resultado",txt:`Escribimos el <b>${tot}</b> abajo, debajo de la línea negra, en la columna ${COLOR[i]}.`,e:copia()})}
+  }
+ }else{
+  const top=[0,1,2].map(k=>dig(a,k));
+  for(let k=0;k<ndig(a);k++){
+   const i=2-k,hayB=k<ndig(b),db=hayB?dig(b,k):0;e.col=i;let tv=top[k];
+   const pr=k==0?"¡Empezamos SIEMPRE por las UNIDADES, a la derecha! ":"";
+   if(tv<db){
+    const izq=top[k+1];top[k+1]=izq-1;tv+=10;e.presta[i-1]=izq-1;
+    P.push({tit:"¿Me prestas una?",txt:pr+`Tendríamos que ir del ${db} de abajo al ${tv-10} de arriba… ¡pero el <b>${tv-10}</b> es más pequeño que el <b>${db}</b>! Pide ayuda a su vecino por el tubo naranja:<br><span class="dice">«¿ME PRESTAS UNA? SÍ, PERO LUEGO ME QUEDO SIN ELLA»</span><br>Tachamos el <b>${izq}</b>: ahora es un <b>${izq-1}</b> (en el circulito). El 1 que nos presta viaja por el tubo y el ${tv-10} se convierte en <b>${tv}</b>.`,e:copia()});
+   }
+   if(!hayB){e.res[i]=tv;P.push({tit:`Restamos las ${NOMCOL[i]}`,txt:`Abajo no hay número: bajamos el <b>${tv}</b> tal cual.`,e:copia()});continue}
+   const r=tv-db,seq=[];for(let v=db;v<=tv;v++)seq.push(v);
+   P.push({tit:`Restamos las ${NOMCOL[i]}`,txt:(tv>=10||k>0?"":pr)+`Restamos <b>${tv} − ${db}</b>. Guardamos el número de ABAJO, el <b>${db}</b>, en la cabeza. Cerramos el puño y sacamos dedos contando hacia delante hasta llegar al de ARRIBA, el <b>${tv}</b>. Hemos sacado <b>${r}</b> ${r==1?"dedo":"dedos"}.`,fig:{cabeza:db,dedos:r,seq},e:copia()});
+   const ultimo=k==ndig(a)-1&&r==0&&k>0;
+   if(!ultimo)e.res[i]=r;
+   P.push({tit:"Escribimos el resultado",txt:ultimo?`Da 0, y un 0 a la izquierda no hace falta escribirlo.`:`Escribimos el <b>${r}</b> abajo, debajo de la línea negra, en la columna ${COLOR[i]}.`,e:copia()});
+  }
+ }
+ e.col=null;
+ P.push({tit:"Leemos el resultado",txt:`Juntamos las cifras de debajo de la línea: <b>${op} = ${res}</b>.`+(t=="+"&&P.some(x=>x.tit=="¡No caben dos números!")?` ¡Cuidado! El 1 del tubo naranja no se lee.`:""),fig:{seq:[`${op} = ${res}`]},e:copia()});
+ return P}
+let T="+",A=48,B=25;
+function mostrar(){
+ const x=PASOS[p];
+ $("pp-esq").innerHTML=esquema(T,A,B,x.e);
+ $("pp-tit").textContent=x.tit;$("pp-txt").innerHTML=x.txt;$("pp-fig").innerHTML=figura(x.fig);
+ $("pp-cont").textContent=`Paso ${p+1} de ${PASOS.length}`;
+ $("pp-puntos").innerHTML=PASOS.map((_,i)=>`<span class="${i<=p?"on":""}"></span>`).join("");
+ $("pp-ant").disabled=p==0;$("pp-sig").disabled=p==PASOS.length-1;
+ $("pp-ant").style.opacity=p==0?.4:1;$("pp-sig").style.opacity=p==PASOS.length-1?.4:1;
+}
+function empezar(){
+ const t=$("pp-op").value,a=parseInt($("pp-a").value,10),b=parseInt($("pp-b").value,10);
+ let m="";
+ if(isNaN(a)||isNaN(b)||a<0||b<0||a>999||b>999)m="Escribe dos números entre 0 y 999.";
+ else if(t=="+"&&a+b>999)m="El resultado no puede pasar de 999.";
+ else if(t=="-"&&a<b)m="En la resta, el número de arriba tiene que ser mayor que el de abajo.";
+ else if(t=="-"){for(let k=0;k<2;k++)if(dig(a,k)<dig(b,k)&&dig(a,k+1)==0&&k+1<ndig(a))m="Esta resta pide prestado a un 0. Prueba con otros números.";}
+ $("pp-aviso").textContent=m;if(m)return;
+ T=t;A=a;B=b;PASOS=hacerPasos(t,a,b);p=0;mostrar();
+}
+function azar(con){
+ const t=$("pp-op").value,r=(x,y)=>x+Math.floor(Math.random()*(y-x+1));
+ for(let i=0;i<999;i++){
+  let a,b;if(t=="+"){a=r(11,79);b=r(11,99-a)}else{a=r(21,98);b=r(11,a-1)}
+  if(b<10)continue;
+  const ll=t=="+"?(dig(a,0)+dig(b,0)>=10||dig(a,1)+dig(b,1)>=10):(dig(a,0)<dig(b,0));
+  if(t=="+"&&a+b>99)continue;
+  if(ll==con){$("pp-a").value=a;$("pp-b").value=b;break}
+ }
+ empezar()}
+$("pp-ir").onclick=empezar;$("pp-sin").onclick=()=>azar(false);$("pp-con").onclick=()=>azar(true);
+$("pp-op").onchange=()=>azar(true);
+$("pp-ant").onclick=()=>{if(p>0){p--;mostrar()}};$("pp-sig").onclick=()=>{if(p<PASOS.length-1){p++;mostrar()}};
+addEventListener("keydown",e=>{if(e.target.tagName=="INPUT"||e.target.tagName=="SELECT")return;if(e.key=="ArrowRight")$("pp-sig").click();if(e.key=="ArrowLeft")$("pp-ant").click()});
+$("pp-voz").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(($("pp-tit").textContent+". "+$("pp-txt").textContent).replace(/−/g," menos ").replace(/\+/g," más "));u.lang="es-ES";speechSynthesis.speak(u)}catch(e){}};
+if(document.fonts&&document.fonts.load)document.fonts.load("10px Num").finally(empezar);else empezar();
+})();
+</script><footer><a href="../../../">Cole</a> · <a href="../../../lengua/">Lengua</a> · <a href="../../../matematicas/">Matemáticas</a> · <a href="../../../naturales/">Naturales</a> · <a href="../../../sociales/">Sociales</a> · <a href="../../../plastica/">Plástica</a> · <a href="../../../atencion-educativa/">Atención Educativa</a> · <a href="../../../aula/">Aula</a> · <a href="../../../fuentes/">Fuentes</a> · Santiago Expósito Jiménez · Textos, actividades y diseño: Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1 · <a href="../../../novedades/">Novedades</a> · <a href="https://github.com/emceetea/cole">Repositorio</a></footer></main><script>document.querySelectorAll(".nav,.subnav").forEach(function(n){var a=n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script></body></html>
