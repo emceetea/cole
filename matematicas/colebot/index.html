@@ -297,11 +297,15 @@ const NIVELES=[
 ];
 const PRONTO_NIV=[[4,"Un «xuegu», un amigo","Principado de Asturias"],[5,"Una Navidad mágica en Duendilandia","Cantabria"],[6,"Un euskerrefugio muy especial","País Vasco"],[7,"Excursión al Ecoparque de La Rioja","La Rioja"],[8,"Unos San Fermines sin basura","Navarra"],[9,"Querido guardián del Ebro","Aragón"],[10,"Unas casitas por Sant Jordi","Cataluña"],[11,"Aprendiendo a comer entre naranjos","Comunidad Valenciana"],[12,"Un huerto vertical en Murcia","Región de Murcia"],[13,"Un huerto en Tierra de Gigantes","Castilla-La Mancha"],[14,"Aprendiendo a cuidarme desde la Alhambra","Andalucía"],[15,"Un día en el teatro de Mérida","Extremadura"]];
 let LVL=null,ACT=null,MARCAS={};
+// dibujos originales de Santiago, vectorizados
+const DIBUJOS=new Set(["cuadro","pantalon","camiseta","libro","lago","botella","mesa","acueducto","nina","nino","hombre","mujer","jirafa","pulpo","pez"]);
 function celdaSVG(v,x,y){
  const X=x*100,Y=y*100;
- if(v=="lago")return `<g transform="translate(${X} ${Y})" pointer-events="none">${D.lago}</g>`;
  if(v=="sancho")return "";
- if(v.startsWith("d:"))return `<g transform="translate(${X+6} ${Y+6}) scale(.88)" pointer-events="none">${D[v.slice(2)]}</g>`;
+ if(v=="lago")v="d:lago";
+ if(v.startsWith("d:")){const n=v.slice(2);
+  if(DIBUJOS.has(n))return `<image href="dibujos/${n}.svg" x="${X+7}" y="${Y+7}" width="86" height="86" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`;
+  return `<g transform="translate(${X+6} ${Y+6}) scale(.88)" pointer-events="none">${D[n]}</g>`}
  const sig=v.startsWith("s:"),t=sig?v.slice(2):v;
  const fs=sig?66:t.length<=2?58:Math.min(40,150/Math.max(3,t.length));
  return `<text x="${X+50}" y="${Y+(sig?68:60)}" text-anchor="middle" font-family="${sig?"CImpB":"CLig"},sans-serif" font-size="${fs}" fill="${INK}" pointer-events="none">${t}</text>`}
