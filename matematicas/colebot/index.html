@@ -84,6 +84,21 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .cb-opc button{font:700 16px Texto,sans-serif;border:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);border-radius:14px;padding:9px 14px;cursor:pointer}
 .cb-opc button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .cb-opc button:disabled{opacity:.45;cursor:default}
+.cb-h1{margin:0 0 6px}
+.cb-prev{margin-top:12px}.cb-prev svg{width:150px;height:150px}
+.cb-mia{display:grid;gap:10px}.cb-mia .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cb-mia .fila b{min-width:120px}
+.cb-slot{width:70px;height:70px;border:2px dashed #8a979d;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;padding:0;font:700 26px Texto,sans-serif;color:#8a979d}
+.cb-slot.lleno{border-style:solid;border-color:var(--ink)}.cb-slot img,.cb-slot svg{width:60px;height:60px;object-fit:contain}
+.cb-slot .x{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;line-height:22px;text-align:center}
+.cb-dlg{border:0;border-radius:18px;padding:0;width:min(900px,94vw);max-height:88vh;box-shadow:0 10px 40px rgba(0,0,0,.35)}.cb-dlg::backdrop{background:rgba(31,42,48,.45)}
+.cb-dlghead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2px solid #e6e2d8;position:sticky;top:0;background:#fff}.cb-dlghead .esp{flex:1}
+.cb-dlghead button{font:700 18px Texto,sans-serif;border:0;background:#fff;box-shadow:0 0 0 2px var(--ink);border-radius:10px;padding:4px 11px;cursor:pointer}
+.cb-banco{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;padding:12px;overflow:auto;max-height:calc(88vh - 70px)}
+.cb-banco button{border:2px solid #e6e2d8;border-radius:12px;background:#fff;padding:4px;cursor:pointer;aspect-ratio:1}.cb-banco button:hover{border-color:var(--ink)}
+.cb-banco img,.cb-banco svg{width:100%;height:100%;object-fit:contain}
+.cb-var{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;padding-left:8px;border-left:2px solid #d8d2c4}
+.cb-var button{padding:3px!important}.cb-var svg,.cb-var img{width:34px;height:34px;object-fit:contain;display:block}
+#cb-flecha{transform-box:fill-box;transform-origin:center}
 .cb-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .cb-temas button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px}
 .cb-temas svg{width:64px;height:64px}
@@ -166,16 +181,37 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .cb-res{font-weight:700}.cb-res.ok{color:#2e9d4f}.cb-res.no{color:#c0392b}
 @media(max-width:860px){.cb-mesa{grid-template-columns:1fr}.cb-pal{grid-template-columns:repeat(6,1fr)}.cb-btn{border-radius:12px}}
 @media(max-width:480px){.cb-pal{grid-template-columns:repeat(4,1fr)}.cb-chip{width:50px;height:50px}.cb-msg{font-size:17px}}
-</style></head><body class="sec-mates"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../">Inicio</a><a href="../../lengua/">Lengua</a><a href="../../matematicas/" aria-current="page">Matemáticas</a><a href="../../naturales/">Naturales</a><a href="../../sociales/">Sociales</a><a href="../../plastica/">Plástica</a><a href="../../atencion-educativa/">Atención Educativa</a><a href="../../aula/">Aula</a><a href="../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Matemáticas"><a href="../../matematicas/">Portada</a><a href="../../matematicas/colebot/" aria-current="page">Colebot</a><a href="../../matematicas/operaciones/">Operaciones</a><a href="../../matematicas/relojes/">Relojes</a><a href="../../matematicas/dinero/">Dinero</a><a href="../../matematicas/recta-y-series/">Recta y series</a><a href="../../matematicas/descomposicion/">C-D-U</a><a href="../../matematicas/tablas/">Tablas</a><a href="../../matematicas/problemas/">Problemas</a><a href="../../matematicas/calendario/">Calendario</a></nav><main id="contenido"><p class="migas"><a href="../../">Cole</a><span>›</span><a href="../../matematicas/">Matemáticas</a><span>›</span>Colebot</p><section class="top"><div><h1>Colebot</h1><div class="curso">Programa el robot</div></div></section>
+</style></head><body class="sec-mates"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../">Inicio</a><a href="../../lengua/">Lengua</a><a href="../../matematicas/" aria-current="page">Matemáticas</a><a href="../../naturales/">Naturales</a><a href="../../sociales/">Sociales</a><a href="../../plastica/">Plástica</a><a href="../../atencion-educativa/">Atención Educativa</a><a href="../../aula/">Aula</a><a href="../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Matemáticas"><a href="../../matematicas/">Portada</a><a href="../../matematicas/colebot/" aria-current="page">Colebot</a><a href="../../matematicas/operaciones/">Operaciones</a><a href="../../matematicas/relojes/">Relojes</a><a href="../../matematicas/dinero/">Dinero</a><a href="../../matematicas/recta-y-series/">Recta y series</a><a href="../../matematicas/descomposicion/">C-D-U</a><a href="../../matematicas/tablas/">Tablas</a><a href="../../matematicas/problemas/">Problemas</a><a href="../../matematicas/calendario/">Calendario</a></nav><main id="contenido"><p class="migas"><a href="../../">Cole</a><span>›</span><a href="../../matematicas/">Matemáticas</a><span>›</span>Colebot</p><section class="top"><div><h1 class="cb-h1" aria-label="Colebot"><svg viewBox="0 0 410 70" aria-hidden="true" style="height:clamp(34px,6.4vw,62px);width:auto;display:block"><rect x="1.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="11.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="21.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="31.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="41.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="1.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="11.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="21.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="31.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="41.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="1.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="11.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="21.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="31.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="41.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="1.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="11.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="21.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="31.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="41.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="1.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="11.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="21.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="31.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="41.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="1.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="11.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="21.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="31.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="41.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="1.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="11.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="21.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="31.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="41.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="61.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="71.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="81.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="91.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="101.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="61.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="71.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="81.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="91.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="101.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="61.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="71.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="81.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="91.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="101.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="61.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="71.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="81.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="91.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="101.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="61.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="71.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="81.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="91.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="101.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="61.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="71.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="81.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="91.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="101.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="61.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="71.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="81.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="91.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="101.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="121.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="131.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="141.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="151.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="161.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="121.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="131.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="141.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="151.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="161.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="121.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="131.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="141.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="151.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="161.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="121.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="131.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="141.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="151.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="161.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="121.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="131.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="141.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="151.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="161.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="121.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="131.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="141.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="151.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="161.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="121.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="131.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="141.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="151.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="161.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#f0a81c"/><rect x="181.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="191.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="201.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="211.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="221.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="181.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="191.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="201.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="211.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="221.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="181.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="191.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="201.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="211.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="221.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="181.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="191.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="201.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="211.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="221.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="181.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="191.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="201.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="211.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="221.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="181.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="191.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="201.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="211.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="221.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="181.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="191.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="201.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="211.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="221.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#3f9e57"/><rect x="241.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="251.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="261.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="271.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="281.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="241.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="251.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="261.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="271.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="281.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="241.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="251.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="261.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="271.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="281.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="241.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="251.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="261.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="271.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="281.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="241.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="251.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="261.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="271.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="281.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="241.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="251.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="261.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="271.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="281.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="241.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="251.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="261.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="271.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#7d5bc0"/><rect x="281.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="301.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="311.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="321.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="331.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="341.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="301.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="311.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="321.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="331.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="341.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="301.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="311.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="321.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="331.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="341.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="301.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="311.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="321.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="331.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="341.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="301.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="311.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="321.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="331.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="341.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="301.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="311.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="321.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="331.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="341.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="301.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="311.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="321.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="331.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#e0533d"/><rect x="341.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="361.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="371.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="381.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="391.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="401.2" y="1.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="361.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="371.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="381.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="391.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="401.2" y="11.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="361.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="371.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="381.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="391.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="401.2" y="21.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="361.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="371.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="381.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="391.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="401.2" y="31.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="361.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="371.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="381.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="391.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="401.2" y="41.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="361.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="371.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="381.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="391.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="401.2" y="51.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="361.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="371.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="381.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#2f7fc1"/><rect x="391.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/><rect x="401.2" y="61.2" width="7.6" height="7.6" rx="2.2" fill="#1f2a30" opacity=".07"/></svg></h1><div class="curso">Programa el robot</div></div></section>
 <div class="cb-pant on" id="cb-menu">
  <p>Colebot es un robot que obedece las órdenes que le das. Coloca las flechas en orden en la línea de abajo, pulsa «¡Adelante!» y comprueba si llega a la meta. Para la pizarra digital, el ordenador o el teléfono, desde Infantil hasta 6.º.</p>
  <div class="cb-sec"><h3>Modo de juego</h3><div class="cb-opc" id="o-modo"><button aria-pressed="true" data-v="libre">Juego libre</button><button data-v="niveles">Niveles</button><button data-v="historia" disabled>Modo historia (pronto)</button></div>
   <p class="ayuda" id="o-modo-ayuda">En el juego libre montas tú el tablero o pides uno sorpresa. En «Niveles», cada temática tiene sus propios retos para un curso.</p></div>
  <div class="cb-sec"><h3>Temática</h3><div class="cb-opc cb-temas" id="o-tema"></div></div>
+ <div class="cb-sec" id="o-mia" hidden><h3>Mi temática</h3>
+  <p class="ayuda" style="margin-top:0">Elige las imágenes del banco de Cole o súbelas desde tu dispositivo (galería, fotos o carpetas). Se guarda en este navegador para la próxima vez; para llevarla a otro aparato, usa «Guardar en un archivo».</p>
+  <p style="margin:6px 0"><label style="font-weight:700">Nombre del personaje: <input id="mi-quien" maxlength="30" placeholder="Por ejemplo: Alejo" style="font:16px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:5px 8px"></label></p>
+  <div class="cb-mia" id="mi-filas"></div>
+  <p style="margin:10px 0 0"><label style="font-weight:700">El personaje… <select id="mi-gira" style="font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px"><option value="no">no gira: se da la vuelta y lleva una flecha (personas, animales)</option><option value="si">gira con el tablero (vehículos vistos desde arriba)</option></select></label></p>
+  <p style="margin:8px 0 0"><label style="font-weight:700">En la imagen, el personaje mira hacia… <select id="mi-mira" style="font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px"><option value="der">la derecha</option><option value="izq">la izquierda</option></select></label></p>
+  <div class="cb-opc" style="margin-top:12px"><button id="mi-export">💾 Guardar en un archivo</button><button id="mi-import">📂 Cargar un archivo</button><button id="mi-borrar">🗑 Empezar de cero</button><input type="file" id="mi-impfile" accept=".json,application/json" hidden></div>
+  <p class="ayuda" id="mi-aviso"></p></div>
  <div class="cb-sec cb-tamlibre"><h3>Tamaño del tablero</h3><div class="cb-opc" id="o-tam"><button data-v="3x3">3 × 3</button><button data-v="4x4" aria-pressed="true">4 × 4</button><button data-v="5x5">5 × 5</button><button data-v="6x6">6 × 6</button><button data-v="otro">Otro</button>
   <span class="cb-otro" id="o-otro" hidden><select id="o-col" aria-label="Columnas"></select> × <select id="o-fil" aria-label="Filas"></select></span></div></div>
  <div class="cb-sec"><h3>Tipo de flechas</h3><div class="cb-opc" id="o-fle"><button data-v="mueven" aria-pressed="true">Flechas que mueven</button><button data-v="giran">Flechas que giran</button></div>
   <p class="ayuda" id="o-fle-ayuda"></p></div>
+
+ <div class="cb-sec cb-tamlibre"><h3>Objetivo del juego</h3>
+  <div class="cb-opc" id="o-obj"><button data-v="auto" aria-pressed="true">Llegar a la meta (cogiendo los objetos)</button><button data-v="meta">Solo llegar a la meta</button><button data-v="coger">Coger todos los objetos</button><button data-v="evitar">Llegar a la meta sin tocar los objetos</button><button data-v="recorrer">Pasar por todas las casillas</button></div>
+  <p style="margin:12px 0 6px;font-weight:700">Condiciones (puedes marcar varias)</p>
+  <div class="cb-opc" id="o-cond"><button data-v="sinIzq" aria-pressed="false">Sin girar a la izquierda</button><button data-v="sinDer" aria-pressed="false">Sin girar a la derecha</button><button data-v="atras" aria-pressed="false">Solo marcha atrás</button><button data-v="norep" aria-pressed="false">Sin pisar dos veces la misma casilla</button><button data-v="max" aria-pressed="false">Máximo de órdenes</button><select id="o-max" aria-label="Número máximo de órdenes" hidden></select></div>
+  <p class="ayuda" id="o-obj-ayuda">Las condiciones quitan flechas de la paleta o ponen límites. «Solo marcha atrás» usa las flechas que giran.</p></div>
+ <div class="cb-sec cb-tamlibre"><h3>Estilo del tablero</h3>
+  <p style="margin:0 0 6px;font-weight:700">Colores</p>
+  <div class="cb-opc" id="o-col2"><button data-v="tema" aria-pressed="true">Los de la temática</button><button data-v="pastel">Pastel</button><button data-v="hierba">Hierba</button><button data-v="arena">Arena</button><button data-v="mar">Mar</button><button data-v="gris">Gris</button><button data-v="bn">Blanco y negro</button></div>
+  <p style="margin:12px 0 6px;font-weight:700">Casillas</p>
+  <div class="cb-opc" id="o-cas"><button data-v="ajedrez" aria-pressed="true">Alternas (ajedrez)</button><button data-v="lisas">Todas iguales</button><button data-v="rejilla">Con líneas negras</button><button data-v="sin">Sin líneas</button></div>
+  <div class="cb-prev" id="o-prev"></div></div>
+ <div class="cb-sec"><h3>Efectos de sonido</h3><div class="cb-opc" id="o-son"><button data-v="si" aria-pressed="true">🔊 Con sonido</button><button data-v="no">🔇 Sin sonido</button></div></div>
  <div class="cb-sec"><h3>Botones avanzados</h3>
   <p style="margin:0 0 6px;font-weight:700">Botón de acción</p>
   <div class="cb-opc" id="o-acc"><button data-v="no" aria-pressed="true">Sin acción</button><button data-v="coger">Coger</button><button data-v="saltar">Saltar</button><button data-v="empujar">Empujar</button></div>
@@ -184,6 +220,7 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
   <p class="ayuda" id="o-acc-ayuda">Para los mayores: el botón de acción cambia de significado según lo que elijas, y el bucle repite varias veces las flechas que tiene dentro.</p></div>
  <p><button class="btn cb-jugar" id="cb-jugar">¡A jugar! →</button></p>
 </div>
+<dialog id="cb-elegir" class="cb-dlg"><div class="cb-dlghead"><b id="el-tit">Elige una imagen</b><span class="esp"></span><label class="btn" style="cursor:pointer;margin:0">📷 Desde mi dispositivo<input type="file" id="el-file" accept="image/*" multiple hidden></label><button id="el-cerrar" aria-label="Cerrar">✕</button></div><div class="cb-banco" id="el-banco"></div></dialog>
 <div class="cb-pant" id="cb-niv">
  <div class="cb-barra"><button id="cb-nivvolver">← Menú</button></div>
  <div class="cb-sec"><h3>Las aventuras de Sancho Ruedas</h3><p style="margin:0 0 10px">Sancho Ruedas recorre las comunidades autónomas. Cada unidad tiene un tablero con palabras, signos y dibujos, cuatro actividades y un reto: programar a Sancho para llegar a su destino. El lago no se puede pisar.</p><div class="cb-nivlista" id="cb-nivlista"></div></div>
@@ -404,6 +441,50 @@ const PRONTO_NIV=[];
 let LVL=null,ACT=null,MARCAS={};
 // dibujos originales de Santiago, vectorizados
 const DIBUJOS=new Set(["cuadro","pantalon","camiseta","libro","lago","botella","mesa","acueducto","nina","nino","hombre","mujer","jirafa","pulpo","pez"]);
+
+// ================= más objetos y obstáculos =================
+Object.assign(D,{
+tuerca:`<path d="M50 18L78 34V66L50 82L22 66V34Z" fill="#b0bec5" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="13" fill="#fff" stroke="${INK}" stroke-width="3.5"/>`,
+tornillo:`<g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"><rect x="42" y="30" width="16" height="54" rx="3" fill="#cfd8dc"/><rect x="30" y="16" width="40" height="16" rx="5" fill="#b0bec5"/></g><path d="M42 42L58 48M42 54L58 60M42 66L58 72" stroke="${INK}" stroke-width="3"/>`,
+barril:`<g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"><path d="M28 18H72Q78 50 72 82H28Q22 50 28 18Z" fill="#3d7ab8"/></g><path d="M25 38H75M25 62H75" stroke="${INK}" stroke-width="3.5"/><path d="M38 24V32" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`,
+aceite:`<path d="M16 58Q14 40 34 40Q42 28 60 34Q86 34 84 54Q88 72 62 70Q44 80 28 72Q14 70 16 58Z" fill="#3a3f45" stroke="${INK}" stroke-width="3.5"/><path d="M34 50Q42 44 52 48" stroke="#9fb3c8" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+charco:`<path d="M16 58Q14 40 34 40Q42 28 60 34Q86 34 84 54Q88 72 62 70Q44 80 28 72Q14 70 16 58Z" fill="#7ec8e3" stroke="${INK}" stroke-width="3.5"/><path d="M34 50Q42 44 52 48" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+seta:`<g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"><path d="M39 52H61L59 82H41Z" fill="#f5ecd7"/><path d="M14 56Q16 18 50 18Q84 18 86 56Z" fill="#e05a5a"/></g><g fill="#fff" stroke="${INK}" stroke-width="2"><circle cx="34" cy="38" r="6"/><circle cx="56" cy="29" r="5"/><circle cx="69" cy="44" r="5"/></g>`,
+fresa:`<path d="M50 86Q20 64 24 42Q30 30 50 32Q70 30 76 42Q80 64 50 86Z" fill="#e53935" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 33L40 20L50 29L60 20L66 33" fill="#5bc489" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><g fill="#ffe082">${[[40,46],[58,46],[49,58],[38,62],[61,62],[49,72]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.2" ry="3.2"/>`).join("")}</g>`,
+tronco:`<g stroke="${INK}" stroke-width="3.5"><rect x="12" y="36" width="66" height="32" rx="8" fill="#a1693b"/><ellipse cx="78" cy="52" rx="10" ry="16" fill="#e2b77f"/></g><ellipse cx="78" cy="52" rx="4" ry="7" fill="none" stroke="${INK}" stroke-width="2"/><path d="M24 46H50M30 58H62" stroke="#6d4523" stroke-width="3" stroke-linecap="round"/>`,
+carta:`<g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"><rect x="14" y="28" width="72" height="48" rx="4" fill="#fff"/><path d="M14 31L50 58L86 31" fill="none"/></g><rect x="68" y="34" width="11" height="13" fill="#e0533d" stroke="${INK}" stroke-width="2"/>`,
+moneda:`<circle cx="50" cy="50" r="30" fill="#f2c230" stroke="${INK}" stroke-width="3.5"/><circle cx="50" cy="50" r="20" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M40 40Q44 34 50 33" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".8"/>`,
+valla:`<g stroke="${INK}" stroke-width="3.5"><rect x="20" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="71" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="10" y="30" width="80" height="26" rx="3" fill="#fff"/></g><g fill="#e0533d">${[0,1,2,3].map(i=>`<path d="M${17+i*19} 32h10l-8 22h-10z"/>`).join("")}</g><rect x="10" y="30" width="80" height="26" rx="3" fill="none" stroke="${INK}" stroke-width="3.5"/>`,
+bache:`<path d="M16 56Q18 36 42 38Q60 26 76 42Q90 56 74 68Q54 82 32 74Q14 70 16 56Z" fill="#555c61" stroke="${INK}" stroke-width="3.5"/><path d="M14 40L22 46M84 32L76 40M86 76L78 70" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`});
+const VARS={sancho:{objs:["anillo","libro","botella","camiseta"],obss:["olivo","lago","cono"]},robots:{objs:["engranaje","tuerca","tornillo"],obss:["caja","barril","aceite"]},jardin:{objs:["flor","seta","fresa"],obss:["piedra","charco","tronco"]},ciudad:{objs:["paquete","carta","moneda"],obss:["cono","valla","bache"]}};
+for(const t in VARS)Object.assign(TEMAS[t],VARS[t]);
+TEMAS.sancho.txt.objA="los anillos";TEMAS.robots.txt.objA="los engranajes";TEMAS.jardin.txt.objA="las flores";TEMAS.ciudad.txt.objA="los paquetes";
+const NOMS={anillo:"un anillo",libro:"un libro",botella:"una botella",camiseta:"una camiseta",olivo:"un olivo",lago:"el lago",cono:"un cono",engranaje:"un engranaje",tuerca:"una tuerca",tornillo:"un tornillo",caja:"una caja",barril:"un barril",aceite:"una mancha de aceite",flor:"una flor",seta:"una seta",fresa:"una fresa",piedra:"una piedra",charco:"un charco",tronco:"un tronco",paquete:"un paquete",carta:"una carta",moneda:"una moneda",valla:"una valla",bache:"un bache"};
+const FICH=["acueducto","botella","camiseta","cuadro","hombre","jirafa","lago","libro","mesa","mujer","nina","nino","pantalon","pez","pulpo","u10_00","u10_01","u10_03","u10_12","u10_20","u10_22","u10_23","u10_30","u10_33","u11_00","u11_01","u11_03","u11_12","u11_13","u11_22","u11_31","u12_00","u12_01","u12_12","u12_21","u12_22","u12_33","u13_02","u13_10","u13_11","u13_13","u13_22","u13_23","u13_30","u13_32","u14_02","u14_10","u15_02","u15_10","u15_22","u15_30","u15_32","u15_33","u4_01","u4_10","u4_12","u4_13","u4_23","u4_31","u4_32","u5_01","u5_03","u5_11","u5_13","u5_22","u5_30","u6_01","u6_03","u6_20","u6_30","u7_11","u7_12","u7_13","u7_20","u7_21","u7_32","u8_00","u8_01","u8_11","u8_13","u8_23","u8_30","u8_31","u8_32","u8_33","u9_02","u9_11","u9_13","u9_33"],PERS=["conejo","dadice","oso","zanahoria"];
+let MIA={quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der",imgs:{}};
+try{const g=JSON.parse(localStorage.getItem("colebot-mitema")||"null");if(g)MIA=Object.assign(MIA,g)}catch(e){}
+function ico(n){
+ if(!n)return "";
+ if(n.startsWith("m:"))return `<image href="${MIA.imgs[n.slice(2)]||""}" x="6" y="6" width="88" height="88" preserveAspectRatio="xMidYMid meet"/>`;
+ if(n.startsWith("p:"))return `<image href="personajes/${n.slice(2)}.svg" x="6" y="6" width="88" height="88" preserveAspectRatio="xMidYMid meet"/>`;
+ if(D[n]&&!DIBUJOS.has(n))return D[n];
+ return `<image href="dibujos/${n}.svg" x="7" y="7" width="86" height="86" preserveAspectRatio="xMidYMid meet"/>`}
+function temaMia(){
+ const ok=a=>a.filter(n=>!n.startsWith("m:")||MIA.imgs[n.slice(2)]);
+ const objs=ok(MIA.objs),obss=ok(MIA.obss);
+ return {n:"Mi temática",quien:MIA.quien.trim()||"El personaje",rob:MIA.rob||"robot",meta:MIA.meta||"meta",obj:objs[0]||"engranaje",obs:obss[0]||"caja",objs:objs.length?objs:["engranaje"],obss:obss.length?obss:["caja"],tile:["#f4efe6","#e9e1d2"],borde:"#b9a98c",noRota:MIA.gira!="si"&&!!MIA.rob,mira:MIA.mira,
+  txt:{meta:"la meta",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}}}
+function TX(){
+ const base=T.txt,tb=(EST&&EST.tipo)||(TAB&&TAB.tipo)||new Map(),os=(EST&&EST.objs)||(TAB&&TAB.objs)||[],bs=(EST&&EST.obs)||(TAB&&TAB.obs)||[];
+ const om=TAB&&TAB.objs&&[...TAB.objs].some(o=>(tb.get(o)||T.obj)!=T.obj),bm=[...bs].some(o=>(tb.get(o)||T.obs)!=T.obs);
+ return Object.assign({},base,om?{obj:"objetos",obj1:"objeto",todos:"todos los objetos",objA:"los objetos"}:{},bm?{obs:"obstáculos",uno:"un obstáculo",obsA:"los obstáculos"}:{})}
+const PALT={pastel:[["#fbe3e8","#e3f1ec"],"#c9a9b4"],hierba:[["#c4e6a6","#b2dc93"],"#7fb560"],arena:[["#f3e3bf","#e9d3a2"],"#c9a66b"],mar:[["#cfe8f5","#b9dcef"],"#6fa9c9"],gris:[["#e6e8ea","#d5d9dc"],"#9aa3a8"],bn:[["#ffffff","#ececec"],"#1f2a30"]};
+function estilo(){const p=PALT[cfg.col2];const t=p?p[0]:T.tile,b=p?p[1]:T.borde;return {t,b}}
+function casilla(x,y,S){const {t}=estilo(),c=cfg.cas;
+ const f=c=="ajedrez"?t[(x+y)%2]:t[0];
+ const st=c=="rejilla"?`stroke="${INK}" stroke-width="4"`:c=="sin"?`stroke="none"`:c=="lisas"?`stroke="#fff" stroke-opacity=".85" stroke-width="3"`:`stroke="#fff" stroke-opacity=".55" stroke-width="2"`;
+ return `<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="${f}" ${st}/>`}
+function contar(l){return l.reduce((a,n)=>a+1+(n.cuerpo?contar(n.cuerpo):0),0)}
 function celdaSVG(v,x,y){
  const X=x*100,Y=y*100;
  if(v=="sancho")return "";
@@ -432,7 +513,7 @@ function empezarNivel(n){
  const obs=new Set();let rob={x:0,y:0,d:LVL.d};
  LVL.c.forEach((fila,y)=>fila.forEach((v,x)=>{if(v=="lago"&&!LVL.lagoOk)obs.add(k(x,y));if(v=="sancho"){rob.x=x;rob.y=y}}));
  (LVL.obs||[]).forEach(([x,y])=>obs.add(k(x,y)));
- TAB={robot:rob,meta:null,objs:new Set(),obs};
+ TAB={robot:rob,meta:null,objs:new Set(),obs,tipo:new Map()};
  SEQ=[];destino=null;ids=new Map();porId=new Map();ACT=null;MARCAS={};
  paleta();vista();editando=false;$("cb-herr").classList.remove("on");
  document.body.classList.add("cb-modoniv");
@@ -480,16 +561,17 @@ function resultadoNivel(){
  else msg(`Sancho Ruedas no ha llegado ${LVL.nfin}${faltan.length?`, y le falta pasar por ${lista}`:""}. Revisa las órdenes o prueba el paso a paso.`,"mal")}
 
 // ================= menú =================
-const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false};
+const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false,obj:"auto",cond:{},max:8,col2:"tema",cas:"ajedrez"};
 function grupo(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
 function pintarTemas(){
  const niv=cfg.modo=="niveles";
  $("o-tema").innerHTML=Object.entries(TEMAS).map(([k,t])=>{const off=niv&&k!="sancho";return `<button data-v="${k}" aria-pressed="${k==cfg.tema}" ${off?"disabled":""}><svg viewBox="0 0 100 100">${D[t.rob]}</svg>${t.n}<small>${CURSO[k]||""}</small></button>`}).join("")+
+  `<button data-v="mia" aria-pressed="${cfg.tema=="mia"}" ${niv?"disabled":""}>${MIA.rob?`<svg viewBox="0 0 100 100">${ico(MIA.rob)}</svg>`:`<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="14" fill="#fff" stroke="${INK}" stroke-width="4" stroke-dasharray="9 7"/><path d="M50 32V68M32 50H68" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></svg>`}Mi temática<small>Con tus imágenes</small></button>`+
   PRONTO.map(([f,n,c])=>`<button disabled><img src="personajes/${f}.svg" alt="" style="width:64px;height:64px;object-fit:contain">${n}<small>${c} · pronto</small></button>`).join("")}
 pintarTemas();
-grupo("o-tema",v=>cfg.tema=v);
+grupo("o-tema",v=>{cfg.tema=v;$("o-mia").hidden=v!="mia";if(v=="mia")pintarMia();prevTab()});
 cfg.modo="libre";
-grupo("o-modo",v=>{cfg.modo=v;if(v=="niveles")cfg.tema="sancho";pintarTemas();document.querySelectorAll(".cb-tamlibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"){cfg.fle="giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v=="giran"));$("o-fle-ayuda").textContent=AYF.giran}
+grupo("o-modo",v=>{cfg.modo=v;if(v=="niveles"){cfg.tema="sancho";$("o-mia").hidden=true}pintarTemas();document.querySelectorAll(".cb-tamlibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"){cfg.fle="giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v=="giran"));$("o-fle-ayuda").textContent=AYF.giran}
  $("o-modo-ayuda").textContent=v=="niveles"?"Cada temática tiene sus niveles para un curso. Ya está lista «La península ibérica» con Sancho Ruedas (2.º): 15 unidades con tablero de contenidos, actividades y reto.":"En el juego libre montas tú el tablero o pides uno sorpresa."});
 for(const s of ["o-col","o-fil"])$(s).innerHTML=[2,3,4,5,6,7,8].map(n=>`<option ${n==5?"selected":""}>${n}</option>`).join("");
 grupo("o-tam",v=>{$("o-otro").hidden=v!="otro";if(v!="otro"){const [c,r]=v.split("x");cfg.cols=+c;cfg.rows=+r}else leerOtro()});
@@ -505,24 +587,28 @@ let T,TAB,EST,SEQ=[],destino=null,corriendo=false,pasoIdx=-1,PLANO=[],editando=f
 const k=(x,y)=>x+","+y,DX=[0,1,0,-1],DY=[-1,0,1,0];
 function tableroInicial(){
  const c=cfg.cols,r=cfg.rows;
- TAB={robot:{x:0,y:r-1,d:0},meta:{x:c-1,y:0},objs:new Set(),obs:new Set()};
+ TAB={robot:{x:0,y:r-1,d:0},meta:(cfg.obj=="coger"||cfg.obj=="recorrer")?null:{x:c-1,y:0},objs:new Set(),obs:new Set(),tipo:new Map()};
 }
-function copiaEstado(){EST={x:TAB.robot.x,y:TAB.robot.y,d:TAB.robot.d,rot:TAB.robot.d*90,objs:new Set(TAB.objs),obs:new Set(TAB.obs),err:false,carga:LVL&&LVL.carga?[LVL.carga]:[],vis:new Set()}}
+function copiaEstado(){EST={x:TAB.robot.x,y:TAB.robot.y,d:TAB.robot.d,rot:TAB.robot.d*90,objs:new Set(TAB.objs),obs:new Set(TAB.obs),tipo:new Map(TAB.tipo||[]),pis:new Set([k(TAB.robot.x,TAB.robot.y)]),err:false,carga:LVL&&LVL.carga?[LVL.carga]:[],vis:new Set()}}
 // ================= dibujo del tablero =================
 function dibujar(){
  const c=cfg.cols,r=cfg.rows,S=100,s=[];
  s.push(`<svg viewBox="-6 -6 ${c*S+12} ${r*S+12}" class="${editando?"cb-edit":""}" role="img" aria-label="Tablero de ${c} por ${r}">`);
- s.push(`<rect x="-6" y="-6" width="${c*S+12}" height="${r*S+12}" rx="14" fill="${T.borde}"/>`);
- for(let y=0;y<r;y++)for(let x=0;x<c;x++)s.push(LVL?`<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="#fff" stroke="${INK}" stroke-width="4"/>`:`<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="${T.tile[(x+y)%2]}" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`);
+ s.push(`<rect x="-6" y="-6" width="${c*S+12}" height="${r*S+12}" rx="14" fill="${LVL?T.borde:estilo().b}"/>`);
+ for(let y=0;y<r;y++)for(let x=0;x<c;x++)s.push(LVL?`<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="#fff" stroke="${INK}" stroke-width="4"/>`:casilla(x,y,S));
  if(LVL)LVL.c.forEach((f,y)=>f.forEach((v,x)=>s.push(celdaSVG(v,x,y))));
- const pon=(nom,x,y,extra,cl)=>`<g ${extra||""} transform="translate(${x*S} ${y*S})" pointer-events="none"><g class="${cl||""}">${D[nom]}</g></g>`;
+ const pon=(nom,x,y,extra,cl)=>`<g ${extra||""} transform="translate(${x*S} ${y*S})" pointer-events="none"><g class="${cl||""}">${ico(nom)}</g></g>`;
  if(TAB.meta)s.push(pon(T.meta,TAB.meta.x,TAB.meta.y,"","a-meta"));
- for(const o of EST.objs){const [x,y]=o.split(",").map(Number);s.push(pon(T.obj,x,y,`data-o="${o}"`,T.obj=="engranaje"?"a-gira":"a-obj"))}
- if(!LVL)for(const o of EST.obs){const [x,y]=o.split(",").map(Number);s.push(pon(T.obs,x,y,`data-b="${o}"`))}
- s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px) rotate(${EST.rot}deg)"><g class="cb-cuerpo"><g transform="translate(-50 -50)">${D[T.rob]}<g id="cb-carga">${cargaSVG()}</g></g></g></g></svg>`);
+ for(const o of EST.objs){const [x,y]=o.split(",").map(Number);const tp=EST.tipo.get(o)||T.obj;s.push(pon(tp,x,y,`data-o="${o}"`,tp=="engranaje"?"a-gira":"a-obj"))}
+ if(!LVL)for(const o of EST.obs){const [x,y]=o.split(",").map(Number);s.push(pon(EST.tipo.get(o)||T.obs,x,y,`data-b="${o}"`))}
+ if(T.noRota){const m=espejo();s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px)"><g class="cb-cuerpo"><g id="cb-flip" style="transform:scaleX(${m})"><g transform="translate(-50 -50)">${ico(T.rob)}</g></g></g><g transform="translate(30 30)"><g id="cb-flecha" style="transform:rotate(${EST.rot}deg)"><circle r="15" fill="#f2c230" stroke="${INK}" stroke-width="3"/><path d="M0 -9L8 3H3V9H-3V3H-8Z" fill="${INK}"/></g></g></g></svg>`)}
+ else s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px) rotate(${EST.rot}deg)"><g class="cb-cuerpo"><g transform="translate(-50 -50)">${ico(T.rob)}<g id="cb-carga">${cargaSVG()}</g></g></g></g></svg>`);
  $("cb-tab").innerHTML=s.join("");if(LVL)dibujarMarcas();
 }
-function moverRobot(dur,curva){const g=$("cb-rob");if(!g)return;g.getBoundingClientRect();g.style.transition=`transform ${dur||300}ms ${curva||"cubic-bezier(.45,0,.55,1)"}`;g.style.transform=`translate(${EST.x*100+50}px,${EST.y*100+50}px) rotate(${EST.rot}deg)`}
+function espejo(){const izqNat=T.mira=="izq";if(EST.d==3)EST.mir=izqNat?1:-1;else if(EST.d==1)EST.mir=izqNat?-1:1;else if(EST.mir==null)EST.mir=1;return EST.mir}
+function moverRobot(dur,curva){const g=$("cb-rob");if(!g)return;g.getBoundingClientRect();const tr=`transform ${dur||300}ms ${curva||"cubic-bezier(.45,0,.55,1)"}`;g.style.transition=tr;
+ if(T.noRota){g.style.transform=`translate(${EST.x*100+50}px,${EST.y*100+50}px)`;const f=$("cb-flecha"),fl=$("cb-flip");if(f){f.getBoundingClientRect();f.style.transition=tr;f.style.transform=`rotate(${EST.rot}deg)`}if(fl){fl.style.transition=tr;fl.style.transform=`scaleX(${espejo()})`}return}
+ g.style.transform=`translate(${EST.x*100+50}px,${EST.y*100+50}px) rotate(${EST.rot}deg)`}
 // continuidad entre pasos iguales: sin frenar entre casillas
 let FLUJO={a:false,b:false};
 const MOV=["fwd","back","up","down","left","right"];
@@ -541,7 +627,8 @@ let AC;function pitido(f,d,tipo){if(!sonido)return;try{AC=AC||new (window.AudioC
 const SON={paso:()=>pitido(660,.12),giro:()=>pitido(520,.1,"triangle"),choque:()=>{pitido(150,.3,"square")},coger:()=>{pitido(880,.1);setTimeout(()=>pitido(1180,.12),90)},bien:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>pitido(f,.18,"triangle"),i*120))};
 // ================= paleta =================
 function comandos(){
- const m=cfg.fle=="mueven"?["up","right","down","left"]:["fwd","back","tl","tr"];
+ let m=cfg.fle=="mueven"?["up","right","down","left"]:["fwd","back","tl","tr"];
+ if(!LVL){const C=cfg.cond;if(C.sinIzq)m=m.filter(c=>c!="left"&&c!="tl");if(C.sinDer)m=m.filter(c=>c!="right"&&c!="tr");if(C.atras)m=m.filter(c=>c!="fwd"&&c!="up")}
  if(cfg.acc!="no")m.push(cfg.acc);if(cfg.bucle)m.push("bucle");return m}
 function paleta(){
  $("cb-pal").innerHTML=`<span class="tit">Órdenes: toca o arrastra</span>`+comandos().map(c=>`<button class="cb-btn ${CLASE(c)}" data-c="${c}" aria-label="${NOMBRE[c]}" title="${NOMBRE[c]}">${ICO[c]}</button>`).join("");
@@ -552,7 +639,7 @@ function vista(){
  const pinta=lista=>lista.map(n=>n.c=="bucle"?`<div class="cb-loop${destino==n?" sel":""}" data-id="${ids.get(n)}"><div class="cb-loophead" data-id="${ids.get(n)}">${ICO.bucle}<button class="cb-veces" data-id="${ids.get(n)}" aria-label="Número de veces">×${n.n}</button></div><div class="cb-inner" data-id="${ids.get(n)}">${pinta(n.cuerpo)}</div></div>`:`<div class="cb-chip ${CLASE(n.c)}" data-id="${ids.get(n)}" aria-label="${NOMBRE[n.c]}">${ICO[n.c]}</div>`).join("");
  numerar(SEQ);
  const el=$("cb-seq");el.innerHTML=pinta(SEQ);el.classList.toggle("vacia",!SEQ.length);
- const tot=aplanar(SEQ).length;$("cb-cuenta").textContent=`Línea de órdenes · ${tot} ${tot==1?"paso":"pasos"}`;
+ const tot=aplanar(SEQ).length;$("cb-cuenta").textContent=`Línea de órdenes · ${tot} ${tot==1?"paso":"pasos"}`+(!LVL&&cfg.cond.max?` · ${contar(SEQ)} de ${cfg.max} órdenes`:"");
 }
 let ids=new Map(),porId=new Map(),cont=0;
 function numerar(l){for(const n of l){if(!ids.has(n)){ids.set(n,++cont);porId.set(cont,n)}if(n.cuerpo)numerar(n.cuerpo)}}
@@ -634,15 +721,19 @@ async function ejecutar(n){
  if(c=="fwd"||c=="back"||c=="saltar"||c=="empujar"){
   const sg=c=="back"?-1:1,pasos=c=="saltar"?2:1;
   const nx=EST.x+DX[EST.d]*sg*pasos,ny=EST.y+DY[EST.d]*sg*pasos;
-  if(!dentro(nx,ny)){await choque();return "¡Uy! El robot se saldría del tablero."}
+  if(!dentro(nx,ny)){await choque();return `¡Uy! ${LVL?"Sancho Ruedas":T.quien||"El robot"} se saldría del tablero.`}
   if(c=="empujar"&&EST.obs.has(k(nx,ny))){const bx=nx+DX[EST.d],by=ny+DY[EST.d];
    if(!dentro(bx,by)||EST.obs.has(k(bx,by))){await choque();return "¡No se puede empujar! Detrás no hay sitio."}
-   EST.obs.delete(k(nx,ny));EST.obs.add(k(bx,by));const g=document.querySelector(`[data-b="${nx},${ny}"]`);if(g){g.setAttribute("data-b",k(bx,by));g.style.transition=`transform ${vel/1000}s`;g.setAttribute("transform",`translate(${bx*100} ${by*100})`)}}
-  else if(EST.obs.has(k(nx,ny))){await choque();return LVL?"¡Cuidado! El lago no se puede pisar.":`¡Choque! Hay ${T.txt.uno} en el camino.`}
+   EST.obs.delete(k(nx,ny));EST.obs.add(k(bx,by));{const tp=EST.tipo.get(k(nx,ny));EST.tipo.delete(k(nx,ny));if(tp)EST.tipo.set(k(bx,by),tp)}const g=document.querySelector(`[data-b="${nx},${ny}"]`);if(g){g.setAttribute("data-b",k(bx,by));g.style.transition=`transform ${vel/1000}s`;g.setAttribute("transform",`translate(${bx*100} ${by*100})`)}}
+  else if(EST.obs.has(k(nx,ny))){await choque();return LVL?"¡Cuidado! El lago no se puede pisar.":`¡Choque! Hay ${NOMS[EST.tipo.get(k(nx,ny))]||TX().uno} en el camino.`}
   EST.x=nx;EST.y=ny;const dur=c=="saltar"?vel*1.3:vel;moverRobot(dur,c=="saltar"?"cubic-bezier(.45,0,.55,1)":curvaPaso());if(!FLUJO.a)SON.paso();
   if(c=="saltar"){const g=document.querySelector("#cb-rob .cb-cuerpo");if(g&&g.animate)g.animate([{transform:"scale(1)",filter:"none"},{transform:"scale(1.35)",filter:"drop-shadow(0 18px 6px rgba(0,0,0,.35))"},{transform:"scale(1)",filter:"none"}],{duration:dur,easing:"ease-in-out"})}
   await espera(FLUJO.b&&c!="saltar"?dur-25:dur);
-  if(cfg.acc!="coger")recoger();
+  if(!LVL){const K2=k(EST.x,EST.y);
+   if(cfg.obj=="evitar"&&EST.objs.has(K2)){SON.choque();const g=document.querySelector(`[data-o="${K2}"] g`);if(g&&g.animate)g.animate([{transform:"rotate(0)"},{transform:"rotate(-10deg)"},{transform:"rotate(10deg)"},{transform:"rotate(0)"}],{duration:350});return `¡Oh, no! ${T.quien||"Colebot"} ha tocado ${NOMS[EST.tipo.get(K2)]||"un objeto"}.`}
+   if(cfg.cond.norep&&EST.pis.has(K2)){SON.choque();return "¡Ya habías pasado por esta casilla!"}
+   EST.pis.add(K2)}
+  if(cfg.acc!="coger"&&cfg.obj!="evitar")recoger();
   llegadaNivel();
   return true}
  if(c=="coger"){if(EST.objs.has(k(EST.x,EST.y))){recoger();await espera(vel*.6);return true}await choque();return "Aquí no hay nada que coger."}
@@ -650,26 +741,46 @@ async function ejecutar(n){
 function recoger(){const o=k(EST.x,EST.y);if(EST.objs.has(o)){EST.objs.delete(o);SON.coger();const g=document.querySelector(`[data-o="${o}"] g`);if(g&&g.animate){g.style.animation="none";g.animate([{transform:"scale(1)",opacity:1},{transform:"scale(1.5) translateY(-10px)",opacity:1,offset:.4},{transform:"scale(.2) translateY(-30px)",opacity:0}],{duration:600,fill:"forwards",easing:"ease-out"})}chispas(EST.x,EST.y,["#f2c230","#fff3a8","#ef9a55"],12)}}
 function resultado(){
  if(LVL){resultadoNivel();return}
- const enMeta=TAB.meta&&EST.x==TAB.meta.x&&EST.y==TAB.meta.y,falta=EST.objs.size;
- if(enMeta&&!falta){SON.bien();fiesta();msg(`🎉 ¡Muy bien! ${T.quien||"Colebot"} ha llegado a ${T.txt.meta}${TAB.objs.size?` con ${T.txt.todos}`:""}. <small>Lo has hecho con ${aplanar(SEQ).length} órdenes.</small>`,"bien");return}
- if(enMeta)msg(`Has llegado a ${T.txt.meta}, pero te ${falta==1?"falta":"faltan"} ${falta} ${falta==1?T.txt.obj1:T.txt.obj} por ${cfg.acc=="coger"?"coger":"recoger"}.`,"mal");
- else if(TAB.meta)msg(`${T.quien||"Colebot"} no ha llegado a ${T.txt.meta}. Revisa las órdenes o prueba el paso a paso.`,"mal");
- else msg("¡Hecho!")}
+ const X=TX(),q=T.quien||"Colebot",enMeta=TAB.meta&&EST.x==TAB.meta.x&&EST.y==TAB.meta.y,falta=EST.objs.size,n=contar(SEQ);
+ const gana=t=>{SON.bien();fiesta();msg(`🎉 ¡Muy bien! ${t}. <small>Lo has hecho con ${n} ${n==1?"orden":"órdenes"}${cfg.cond.max?` (máximo ${cfg.max})`:""}.</small>`,"bien")};
+ const noMeta=()=>msg(TAB.meta?`${q} no ha llegado a ${X.meta}. Revisa las órdenes o prueba el paso a paso.`:"Coloca la meta con «Editar tablero».","mal");
+ const o=cfg.obj;
+ if(o=="meta"){enMeta?gana(`${q} ha llegado a ${X.meta}`):noMeta();return}
+ if(o=="evitar"){enMeta?gana(`${q} ha llegado a ${X.meta} sin tocar ${X.objA}`):noMeta();return}
+ if(o=="coger"){if(!TAB.objs.size){msg("Pon algún objeto con «Editar tablero».","mal");return}
+  !falta?gana(`${q} ha cogido ${X.todos}`):msg(`Te ${falta==1?"falta":"faltan"} ${falta} ${falta==1?X.obj1:X.obj} por ${cfg.acc=="coger"?"coger":"recoger"}.`,"mal");return}
+ if(o=="recorrer"){const lib=cfg.cols*cfg.rows-EST.obs.size,f=lib-EST.pis.size;
+  f<=0?gana(`${q} ha pasado por todas las casillas`):msg(`Te ${f==1?"falta":"faltan"} ${f} ${f==1?"casilla":"casillas"} por recorrer.`,"mal");return}
+ if(enMeta&&!falta){gana(`${q} ha llegado a ${X.meta}${TAB.objs.size?` con ${X.todos}`:""}`);return}
+ if(enMeta)msg(`Has llegado a ${X.meta}, pero te ${falta==1?"falta":"faltan"} ${falta} ${falta==1?X.obj1:X.obj} por ${cfg.acc=="coger"?"coger":"recoger"}.`,"mal");
+ else noMeta()}
+function retoTexto(){
+ const X=TX(),q=T.quien||"Colebot",o=cfg.obj,ob=TAB.obs.size?` sin chocar con ${X.obsA}`:"";let t;
+ if(o=="coger")t=TAB.objs.size?`${q} tiene que ${cfg.acc=="coger"?"coger":"recoger"} ${X.todos}${ob}.`:"Pon algún objeto con «Editar tablero».";
+ else if(o=="recorrer")t=`${q} tiene que pasar por todas las casillas${ob}.`;
+ else if(!TAB.meta)t="Coloca la meta con «Editar tablero».";
+ else if(o=="meta")t=`Lleva a ${q} hasta ${X.meta}${ob}.`;
+ else if(o=="evitar")t=`Lleva a ${q} hasta ${X.meta} sin tocar ${X.objA}${TAB.obs.size?` ni chocar con ${X.obsA}`:""}.`;
+ else t=`Lleva a ${q} hasta ${X.meta}${TAB.objs.size?` ${cfg.acc=="coger"?"cogiendo":"pasando por"} ${X.todos}`:""}${ob}.`;
+ const C=cfg.cond,cs=[C.sinIzq&&"sin girar a la izquierda",C.sinDer&&"sin girar a la derecha",C.atras&&"solo marcha atrás",C.norep&&"sin pisar dos veces la misma casilla",C.max&&`con ${cfg.max} órdenes como máximo`].filter(Boolean);
+ return t+(cs.length?`<br><small>Condiciones: ${cs.join(", ")}.</small>`:"")}
 function marcar(i,cl){document.querySelectorAll(".cb-chip.act,.cb-loop.act").forEach(c=>c.classList.remove("act"));if(i<0){document.querySelectorAll(".cb-chip.hecha").forEach(c=>c.classList.remove("hecha"));return}const n=PLANO[i];const el=document.querySelector(`.cb-chip[data-id="${ids.get(n)}"]`);if(el){el.classList.remove("hecha");el.classList.add(cl||"act");const lp=el.closest(".cb-loop");if(lp)lp.classList.add("act")}}
 function hecha(i){const n=PLANO[i];const el=document.querySelector(`.cb-chip[data-id="${ids.get(n)}"]`);if(el){el.classList.remove("act");el.classList.add("hecha")}}
 function reiniciar(){corriendo=false;pasoIdx=-1;copiaEstado();document.querySelectorAll(".cb-chip").forEach(c=>c.classList.remove("act","err","hecha"));document.querySelectorAll(".cb-loop.act").forEach(c=>c.classList.remove("act"));dibujar();
  if(LVL){msg(LVL.reto);return}
- msg(TAB.meta?`Lleva a ${T.quien||"Colebot"} hasta ${T.txt.meta}${TAB.objs.size?` ${cfg.acc=="coger"?"cogiendo":"pasando por"} ${T.txt.todos}`:""}${TAB.obs.size?` sin chocar con ${T.txt.obsA}`:""}.`:"Coloca la meta con «Editar tablero».")}
+ msg(retoTexto())}
+function excede(){if(LVL||!cfg.cond.max)return false;const n=contar(SEQ);if(n<=cfg.max)return false;msg(`Has usado ${n} órdenes y el máximo es ${cfg.max}. ¡Intenta ahorrar alguna! <small>Pista: el bucle «Repetir» ayuda.</small>`,"mal");return true}
 async function todo(){
  if(corriendo)return;if(editando)alternarEdicion();
  PLANO=aplanar(SEQ);if(!PLANO.length){msg("Primero pon alguna orden en la línea.","mal");return}
+ if(excede())return;
  reiniciar();corriendo=true;msg(`${T.quien||"Colebot"} está en marcha…`);
  document.documentElement.style.setProperty("--vel",$("cb-vel").value+"s");
  for(let i=0;i<PLANO.length;i++){if(!corriendo)return;marcar(i);FLUJO={a:false,b:false};const r=await ejecutar(PLANO[i]);if(r!==true){marcar(i,"err");msg(r+` <small>(orden ${i+1})</small>`,"mal");corriendo=false;return}hecha(i);await espera(Math.min(220,+$("cb-vel").value*450))}
  marcar(-1);corriendo=false;resultado()}
 async function paso(){
  if(corriendo)return;if(editando)alternarEdicion();
- if(pasoIdx<0){PLANO=aplanar(SEQ);if(!PLANO.length){msg("Primero pon alguna orden en la línea.","mal");return}copiaEstado();dibujar();pasoIdx=0}
+ if(pasoIdx<0){PLANO=aplanar(SEQ);if(!PLANO.length){msg("Primero pon alguna orden en la línea.","mal");return}if(excede())return;copiaEstado();dibujar();pasoIdx=0}
  if(pasoIdx>=PLANO.length){reiniciar();return}
  document.documentElement.style.setProperty("--vel",$("cb-vel").value+"s");
  corriendo=true;marcar(pasoIdx);msg(`Orden ${pasoIdx+1} de ${PLANO.length}: <b>${NOMBRE[PLANO[pasoIdx].c]}</b>`);
@@ -680,22 +791,27 @@ $("cb-go").onclick=todo;$("cb-paso").onclick=paso;$("cb-reini").onclick=()=>rein
 // ================= editor =================
 const HERR=[["robot","Robot"],["meta","Meta"],["obj","Objeto"],["obs","Obstáculo"],["goma","Borrar"]];
 function herramientas(){
- const ic={robot:T.rob,meta:T.meta,obj:T.obj,obs:T.obs};
- $("cb-herr").innerHTML=`<b>Toca una casilla para poner:</b>`+HERR.map(([h,n])=>`<button data-h="${h}" aria-pressed="${h==herr}">${h=="goma"?"🧽":`<svg viewBox="0 0 100 100">${D[ic[h]]}</svg>`} ${n}</button>`).join("")+`<span style="font-size:14px;color:#3d4a50">Toca el robot para girarlo.</span>`;
+ if(!T.objs.includes(varObj))varObj=T.objs[0];if(!T.obss.includes(varObs))varObs=T.obss[0];
+ const ic={robot:T.rob,meta:T.meta,obj:varObj,obs:varObs};
+ const vs=herr=="obj"?T.objs:herr=="obs"?T.obss:null,act=herr=="obj"?varObj:varObs;
+ $("cb-herr").innerHTML=`<b>Toca una casilla para poner:</b>`+HERR.map(([h,n])=>`<button data-h="${h}" aria-pressed="${h==herr}">${h=="goma"?"🧽":`<svg viewBox="0 0 100 100">${ico(ic[h])}</svg>`} ${n}</button>`).join("")+
+  (vs&&vs.length>1?`<span class="cb-var"><small>Elige:</small>${vs.map(v=>`<button data-var="${v}" aria-pressed="${v==act}" title="${(NOMS[v]||v).replace(/^(un|una|el|la) /,"")}"><svg viewBox="0 0 100 100">${ico(v)}</svg></button>`).join("")}</span>`:"")+`<span style="font-size:14px;color:#3d4a50">Toca el robot para girarlo.</span>`;
 }
-$("cb-herr").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;herr=b.dataset.h;herramientas()});
+let varObj="",varObs="";
+$("cb-herr").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.var){if(herr=="obj")varObj=b.dataset.var;else varObs=b.dataset.var}else herr=b.dataset.h;herramientas()});
 function alternarEdicion(){editando=!editando;$("cb-editar").setAttribute("aria-pressed",editando);$("cb-herr").classList.toggle("on",editando);if(editando){herramientas();reiniciar();msg("Modo edición: coloca el robot, la meta, los objetos y los obstáculos.")}else reiniciar()}
 $("cb-editar").onclick=alternarEdicion;
 $("cb-tab").addEventListener("click",e=>{
  if(LVL&&ACT!==null){const t=e.target.closest(".cb-tile");if(!t)return;const K=k(+t.dataset.x,+t.dataset.y);const m=MARCAS[ACT]=MARCAS[ACT]||new Set();m.has(K)?m.delete(K):m.add(K);dibujarMarcas();return}
  if(!editando)return;const t=e.target.closest(".cb-tile");if(!t)return;
  const x=+t.dataset.x,y=+t.dataset.y,K=k(x,y),R=TAB.robot;
- const limpia=()=>{TAB.objs.delete(K);TAB.obs.delete(K);if(TAB.meta&&TAB.meta.x==x&&TAB.meta.y==y)TAB.meta=null};
+ if(!TAB.tipo)TAB.tipo=new Map();
+ const limpia=()=>{TAB.objs.delete(K);TAB.obs.delete(K);TAB.tipo.delete(K);if(TAB.meta&&TAB.meta.x==x&&TAB.meta.y==y)TAB.meta=null};
  if(herr=="robot"){if(R.x==x&&R.y==y)R.d=(R.d+1)%4;else{limpia();R.x=x;R.y=y}}
  else if(R.x==x&&R.y==y&&herr!="goma"){msg("Ahí está el robot. Muévelo primero.","mal");return}
  else if(herr=="meta"){limpia();TAB.meta={x,y}}
- else if(herr=="obj"){const ya=TAB.objs.has(K);limpia();if(!ya)TAB.objs.add(K)}
- else if(herr=="obs"){const ya=TAB.obs.has(K);limpia();if(!ya)TAB.obs.add(K)}
+ else if(herr=="obj"){const ya=TAB.objs.has(K)&&TAB.tipo.get(K)==varObj;limpia();if(!ya){TAB.objs.add(K);TAB.tipo.set(K,varObj)}}
+ else if(herr=="obs"){const ya=TAB.obs.has(K)&&TAB.tipo.get(K)==varObs;limpia();if(!ya){TAB.obs.add(K);TAB.tipo.set(K,varObs)}}
  else if(herr=="goma")limpia();
  copiaEstado();dibujar();
 });
@@ -707,25 +823,87 @@ function sorpresa(){
   libres.sort(()=>Math.random()-.5);
   const [rx,ry]=libres.pop(),[mx,my]=libres.pop();
   if(Math.abs(rx-mx)+Math.abs(ry-my)<Math.max(2,Math.floor((c+r)/2)))continue;
-  const nObs=N<=9?1:Math.round(N*(.12+Math.random()*.1)),nObj=N<=9?1:Math.min(3,1+Math.floor(N/12));
+  const o=cfg.obj,sinMeta=o=="coger"||o=="recorrer";
+  const nObs=o=="recorrer"?(N<=9?0:Math.round(N*.08)):N<=9?1:Math.round(N*(.12+Math.random()*.1)),nObj=o=="recorrer"||o=="meta"&&Math.random()<.5?0:o=="evitar"?(N<=9?1:Math.min(5,2+Math.floor(N/10))):N<=9?1:Math.min(3,1+Math.floor(N/12));
   const obs=new Set(libres.splice(0,nObs).map(([x,y])=>k(x,y))),objs=new Set(libres.splice(0,nObj).map(([x,y])=>k(x,y)));
   // ¿se puede llegar a todo?
   const vis=new Set([k(rx,ry)]),cola=[[rx,ry]];
-  while(cola.length){const [x,y]=cola.shift();for(let d=0;d<4;d++){const nx=x+DX[d],ny=y+DY[d],K=k(nx,ny);if(dentro(nx,ny)&&!obs.has(K)&&!vis.has(K)){vis.add(K);cola.push([nx,ny])}}}
-  if(!vis.has(k(mx,my))||[...objs].some(o=>!vis.has(o)))continue;
-  TAB={robot:{x:rx,y:ry,d:[0,1,2,3][Math.floor(Math.random()*4)]},meta:{x:mx,y:my},objs,obs};
+  const bloq=K=>obs.has(K)||(o=="evitar"&&objs.has(K));
+  while(cola.length){const [x,y]=cola.shift();for(let d=0;d<4;d++){const nx=x+DX[d],ny=y+DY[d],K=k(nx,ny);if(dentro(nx,ny)&&!bloq(K)&&!vis.has(K)){vis.add(K);cola.push([nx,ny])}}}
+  if(!sinMeta&&!vis.has(k(mx,my)))continue;
+  if(o!="evitar"&&[...objs].some(q=>!vis.has(q)))continue;
+  if(o=="recorrer"&&vis.size<N-nObs)continue;
+  if(o=="coger"&&!objs.size)continue;
+  const tipo=new Map(),az=a=>a[Math.floor(Math.random()*a.length)];
+  for(const q of objs)tipo.set(q,az(T.objs||[T.obj]));for(const q of obs)tipo.set(q,az(T.obss||[T.obs]));
+  TAB={robot:{x:rx,y:ry,d:[0,1,2,3][Math.floor(Math.random()*4)]},meta:sinMeta?null:{x:mx,y:my},objs,obs,tipo};
   if(cfg.fle=="mueven")TAB.robot.d=0;
   reiniciar();return}
  tableroInicial();reiniciar()}
 $("cb-sorpresa").onclick=()=>{if(corriendo)return;sorpresa()};
-$("cb-son").onclick=()=>{sonido=!sonido;$("cb-son").setAttribute("aria-pressed",sonido);$("cb-son").textContent=sonido?"🔊":"🔇"};
+function ponSonido(v){sonido=v;$("cb-son").setAttribute("aria-pressed",sonido);$("cb-son").textContent=sonido?"🔊":"🔇";$("o-son").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v=="si")==sonido));guardaPref()}
+$("cb-son").onclick=()=>ponSonido(!sonido);
+// ================= preferencias del menú =================
+function guardaPref(){try{localStorage.setItem("colebot-pref",JSON.stringify({son:sonido,col2:cfg.col2,cas:cfg.cas}))}catch(e){}}
+function marca(id,v){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v))}
+grupo("o-son",v=>ponSonido(v=="si"));
+grupo("o-col2",v=>{cfg.col2=v;guardaPref();prevTab()});
+grupo("o-cas",v=>{cfg.cas=v;guardaPref();prevTab()});
+grupo("o-obj",v=>{cfg.obj=v});
+$("o-max").innerHTML=[3,4,5,6,7,8,9,10,12,14,16,20].map(n=>`<option ${n==8?"selected":""}>${n}</option>`).join("");
+$("o-max").onchange=()=>cfg.max=+$("o-max").value;
+$("o-cond").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v,on=!cfg.cond[v];cfg.cond[v]=on;b.setAttribute("aria-pressed",on);
+ if(v=="max")$("o-max").hidden=!on;
+ if(v=="atras"&&on&&cfg.fle=="mueven"){cfg.fle="giran";marca("o-fle","giran");$("o-fle-ayuda").textContent=AYF.giran}
+});
+$("o-fle").addEventListener("click",()=>{if(cfg.fle=="mueven"&&cfg.cond.atras){cfg.cond.atras=false;$("o-cond").querySelector('[data-v="atras"]').setAttribute("aria-pressed",false)}});
+function prevTab(){const t=cfg.tema=="mia"?temaMia():TEMAS[cfg.tema]||TEMAS.robots;const T0=T;T=t;let h=`<svg viewBox="-6 -6 312 312" role="img" aria-label="Vista previa del tablero"><rect x="-6" y="-6" width="312" height="312" rx="14" fill="${estilo().b}"/>`;for(let y=0;y<3;y++)for(let x=0;x<3;x++)h+=casilla(x,y,100).replace('class="cb-tile" ',"");T=T0;$("o-prev").innerHTML=h+"</svg>"}
+try{const p=JSON.parse(localStorage.getItem("colebot-pref")||"null");if(p){if(p.col2&&(p.col2=="tema"||PALT[p.col2])){cfg.col2=p.col2;marca("o-col2",p.col2)}if(p.cas){cfg.cas=p.cas;marca("o-cas",p.cas)}if(p.son===false)ponSonido(false)}}catch(e){}
+prevTab();
+// ================= mi temática =================
+const MIAF=[["rob","Personaje",false],["meta","Meta",false],["objs","Objetos",true],["obss","Obstáculos",true]];
+function guardaMia(){try{localStorage.setItem("colebot-mitema",JSON.stringify(MIA));$("mi-aviso").textContent="Guardado en este navegador."}catch(e){$("mi-aviso").textContent="No se ha podido guardar: el navegador no tiene sitio. Usa imágenes más pequeñas o guarda en un archivo."}}
+function limpiaImgs(){const usa=new Set([MIA.rob,MIA.meta,...MIA.objs,...MIA.obss].filter(n=>n&&n.startsWith("m:")).map(n=>n.slice(2)));for(const id in MIA.imgs)if(!usa.has(id))delete MIA.imgs[id]}
+function slot(n,campo,i){return `<button class="cb-slot lleno" data-campo="${campo}" data-i="${i}" title="Cambiar"><svg viewBox="0 0 100 100">${ico(n)}</svg><span class="x" data-quitar="1" title="Quitar">✕</span></button>`}
+function pintarMia(){
+ $("mi-quien").value=MIA.quien||"";$("mi-gira").value=MIA.gira||"no";$("mi-mira").value=MIA.mira||"der";
+ $("mi-filas").innerHTML=MIAF.map(([c,n,multi])=>{const v=MIA[c];let h=`<div class="fila"><b>${n}</b>`;
+  if(multi){h+=v.map((x,i)=>slot(x,c,i)).join("");if(v.length<6)h+=`<button class="cb-slot" data-campo="${c}" data-i="${v.length}" title="Añadir">+</button>`;h+=`<small>hasta 6</small>`}
+  else h+=v?slot(v,c,0):`<button class="cb-slot" data-campo="${c}" data-i="0" title="Elegir">+</button>`;
+  return h+"</div>"}).join("");
+ pintarTemas();$("o-mia").hidden=cfg.tema!="mia"}
+let ELIGE=null;
+$("mi-filas").addEventListener("click",e=>{const b=e.target.closest(".cb-slot");if(!b)return;const c=b.dataset.campo,i=+b.dataset.i,multi=Array.isArray(MIA[c]);
+ if(e.target.dataset.quitar){if(multi)MIA[c].splice(i,1);else MIA[c]="";limpiaImgs();guardaMia();pintarMia();return}
+ ELIGE={c,i,multi};$("el-tit").textContent="Elige: "+MIAF.find(f=>f[0]==c)[1].toLowerCase();$("cb-elegir").showModal()});
+function asignar(n){if(!ELIGE)return;const {c,i,multi}=ELIGE;if(multi){MIA[c][i]=n;ELIGE.i++}else MIA[c]=n;limpiaImgs();guardaMia();pintarMia()}
+function bancoHTML(){const ds=Object.keys(D).filter(n=>!DIBUJOS.has(n)&&!/^(sanchoB|sanchoJ|sanchoJJ)$/.test(n));
+ return [...PERS.map(n=>"p:"+n),...ds,...FICH].map(n=>`<button data-n="${n}"><svg viewBox="0 0 100 100">${ico(n)}</svg></button>`).join("")}
+let bancoListo=false;
+$("cb-elegir").addEventListener("close",()=>{ELIGE=null});
+document.addEventListener("click",e=>{if(e.target.closest("#mi-filas"))if(!bancoListo){$("el-banco").innerHTML=bancoHTML();bancoListo=true}},true);
+$("el-banco").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;asignar(b.dataset.n);if(!ELIGE||!ELIGE.multi||MIA[ELIGE.c].length>=6)$("cb-elegir").close()});
+$("el-cerrar").onclick=()=>$("cb-elegir").close();
+function sinFondo(cx,w,h){try{const d=cx.getImageData(0,0,w,h),p=d.data,vis=new Uint8Array(w*h),pila=[];const claro=i=>p[i*4+3]<20||(p[i*4]>232&&p[i*4+1]>232&&p[i*4+2]>232);
+ for(let x=0;x<w;x++){pila.push(x,(h-1)*w+x)}for(let y=0;y<h;y++){pila.push(y*w,y*w+w-1)}
+ let n=0;while(pila.length){const i=pila.pop();if(vis[i]||!claro(i))continue;vis[i]=1;n++;const x=i%w,y=(i/w)|0;if(x>0)pila.push(i-1);if(x<w-1)pila.push(i+1);if(y>0)pila.push(i-w);if(y<h-1)pila.push(i+w)}
+ if(n<w*h*.9){for(let i=0;i<w*h;i++)if(vis[i])p[i*4+3]=0;cx.putImageData(d,0,0)}}catch(e){}}
+function reducir(f){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=240,e=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*e);cv.height=Math.round(im.height*e);const cx=cv.getContext("2d");cx.drawImage(im,0,0,cv.width,cv.height);sinFondo(cx,cv.width,cv.height);let u=cv.toDataURL("image/webp",.85);if(!u.startsWith("data:image/webp"))u=cv.toDataURL("image/png");ok(u)};im.onerror=ko;im.src=r.result};r.onerror=ko;r.readAsDataURL(f)})}
+$("el-file").onchange=async e=>{const fs=[...e.target.files];for(const f of fs){if(!ELIGE)break;try{const u=await reducir(f),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);MIA.imgs[id]=u;asignar("m:"+id);if(!ELIGE.multi||MIA[ELIGE.c].length>=6)break}catch(err){$("mi-aviso").textContent="No se ha podido abrir esa imagen."}}e.target.value="";$("cb-elegir").close()};
+$("mi-quien").oninput=()=>{MIA.quien=$("mi-quien").value;guardaMia()};
+$("mi-gira").onchange=()=>{MIA.gira=$("mi-gira").value;guardaMia()};
+$("mi-mira").onchange=()=>{MIA.mira=$("mi-mira").value;guardaMia()};
+$("mi-export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(MIA)],{type:"application/json"}));a.download="colebot-mi-tematica.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$("mi-import").onclick=()=>$("mi-impfile").click();
+$("mi-impfile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const g=JSON.parse(r.result);if(typeof g!="object"||!Array.isArray(g.objs))throw 0;MIA=Object.assign({quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der",imgs:{}},g);guardaMia();pintarMia();$("mi-aviso").textContent="Temática cargada."}catch(err){$("mi-aviso").textContent="Ese archivo no es una temática de Colebot."}};r.readAsText(f);e.target.value=""};
+$("mi-borrar").onclick=()=>{if(!confirm("¿Borrar tu temática de este navegador?"))return;MIA={quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der",imgs:{}};try{localStorage.removeItem("colebot-mitema")}catch(e){}pintarMia()};
 // ================= cambiar de pantalla =================
 $("cb-jugar").onclick=()=>{
  if(cfg.modo=="niveles"){abrirNiveles();return}
  LVL=null;document.body.classList.remove("cb-modoniv");
  if($("o-tam").querySelector('[aria-pressed="true"]').dataset.v=="otro")leerOtro();
- T=TEMAS[cfg.tema];SEQ=[];destino=null;ids=new Map();porId=new Map();
- tableroInicial();paleta();vista();editando=false;$("cb-herr").classList.remove("on");$("cb-editar").setAttribute("aria-pressed",false);
+ T=cfg.tema=="mia"?temaMia():TEMAS[cfg.tema];if(!T.objs)T.objs=[T.obj];if(!T.obss)T.obss=[T.obs];SEQ=[];destino=null;ids=new Map();porId=new Map();
+ tableroInicial();if(["coger","evitar","recorrer"].includes(cfg.obj)){copiaEstado();sorpresa()}paleta();vista();editando=false;$("cb-herr").classList.remove("on");$("cb-editar").setAttribute("aria-pressed",false);
  $("cb-menu").classList.remove("on");$("cb-juego").classList.add("on");reiniciar();
  $("cb-juego").scrollIntoView({behavior:"smooth",block:"start"})};
 $("cb-volver").onclick=()=>{corriendo=false;$("cb-juego").classList.remove("on");if(LVL){LVL=null;ACT=null;document.body.classList.remove("cb-modoniv");abrirNiveles()}else $("cb-menu").classList.add("on")};
