@@ -147,15 +147,30 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 @keyframes cbLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){.cb-cuerpo,.ala,.a-obj,.a-meta,.a-gira{animation:none}}
 .cb-tile{cursor:default}.cb-edit .cb-tile{cursor:pointer}
+@font-face{font-family:CLig;src:url(../../fuentes/prueba/Cole-Ligada.woff) format("woff")}
+@font-face{font-family:CImpB;src:url(../../fuentes/prueba/Cole-Imprenta-Bold.woff) format("woff")}
+.cb-nivlista{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cb-nivcard{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;font:16px Texto,sans-serif;border:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer}
+.cb-nivcard b{font-family:Titular;font-weight:400;font-size:30px;line-height:1;color:#c8642f}
+.cb-nivcard small{color:#3d4a50}.cb-nivcard:disabled{opacity:.5;cursor:default}
+.cb-lvltit{display:none;font-size:20px;margin:0 0 10px}.cb-modoniv .cb-lvltit{display:block}
+.cb-modoniv #cb-editar,.cb-modoniv #cb-sorpresa{display:none}
+#cb-acts{display:none}.cb-modoniv #cb-acts{display:block;margin-top:14px}
+.cb-act{border-top:1.5px dashed #c9c9c9;padding:8px 0}.cb-act p{margin:0 0 6px;font-size:18px}
+.cb-act.activa{background:#fff6cc;border-radius:10px;padding:8px}
+.cb-actb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cb-actb button{font:700 15px Texto,sans-serif;border:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);border-radius:12px;padding:6px 12px;cursor:pointer}
+.cb-actb input{font:18px CLig,Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px 8px;min-width:240px;flex:1}
+.cb-res{font-weight:700}.cb-res.ok{color:#2e9d4f}.cb-res.no{color:#c0392b}
 @media(max-width:860px){.cb-mesa{grid-template-columns:1fr}.cb-pal{grid-template-columns:repeat(6,1fr)}.cb-btn{border-radius:12px}}
 @media(max-width:480px){.cb-pal{grid-template-columns:repeat(4,1fr)}.cb-chip{width:50px;height:50px}.cb-msg{font-size:17px}}
 </style></head><body class="sec-mates"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../">Inicio</a><a href="../../lengua/">Lengua</a><a href="../../matematicas/" aria-current="page">Matemáticas</a><a href="../../naturales/">Naturales</a><a href="../../sociales/">Sociales</a><a href="../../plastica/">Plástica</a><a href="../../atencion-educativa/">Atención Educativa</a><a href="../../aula/">Aula</a><a href="../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Matemáticas"><a href="../../matematicas/">Portada</a><a href="../../matematicas/colebot/" aria-current="page">Colebot</a><a href="../../matematicas/operaciones/">Operaciones</a><a href="../../matematicas/relojes/">Relojes</a><a href="../../matematicas/dinero/">Dinero</a><a href="../../matematicas/recta-y-series/">Recta y series</a><a href="../../matematicas/descomposicion/">C-D-U</a><a href="../../matematicas/tablas/">Tablas</a><a href="../../matematicas/problemas/">Problemas</a><a href="../../matematicas/calendario/">Calendario</a></nav><main id="contenido"><p class="migas"><a href="../../">Cole</a><span>›</span><a href="../../matematicas/">Matemáticas</a><span>›</span>Colebot</p><section class="top"><div><h1>Colebot</h1><div class="curso">Programa el robot</div></div></section>
 <div class="cb-pant on" id="cb-menu">
  <p>Colebot es un robot que obedece las órdenes que le das. Coloca las flechas en orden en la línea de abajo, pulsa «¡Adelante!» y comprueba si llega a la meta. Para la pizarra digital, el ordenador o el teléfono, desde Infantil hasta 6.º.</p>
- <div class="cb-sec"><h3>1. Modo de juego</h3><div class="cb-opc" id="o-modo"><button aria-pressed="true" data-v="libre">Juego libre</button><button data-v="niveles" disabled>Niveles (pronto)</button><button data-v="historia" disabled>Modo historia (pronto)</button></div>
-  <p class="ayuda">En el juego libre montas tú el tablero o pides uno sorpresa.</p></div>
- <div class="cb-sec"><h3>2. Temática</h3><div class="cb-opc cb-temas" id="o-tema"></div></div>
- <div class="cb-sec"><h3>3. Tamaño del tablero</h3><div class="cb-opc" id="o-tam"><button data-v="3x3">3 × 3</button><button data-v="4x4" aria-pressed="true">4 × 4</button><button data-v="5x5">5 × 5</button><button data-v="6x6">6 × 6</button><button data-v="otro">Otro</button>
+ <div class="cb-sec"><h3>1. Modo de juego</h3><div class="cb-opc" id="o-modo"><button aria-pressed="true" data-v="libre">Juego libre</button><button data-v="niveles">Niveles: Sancho Ruedas</button><button data-v="historia" disabled>Modo historia (pronto)</button></div>
+  <p class="ayuda" id="o-modo-ayuda">En el juego libre montas tú el tablero o pides uno sorpresa.</p></div>
+ <div class="cb-sec cb-sololibre"><h3>2. Temática</h3><div class="cb-opc cb-temas" id="o-tema"></div></div>
+ <div class="cb-sec cb-sololibre"><h3>3. Tamaño del tablero</h3><div class="cb-opc" id="o-tam"><button data-v="3x3">3 × 3</button><button data-v="4x4" aria-pressed="true">4 × 4</button><button data-v="5x5">5 × 5</button><button data-v="6x6">6 × 6</button><button data-v="otro">Otro</button>
   <span class="cb-otro" id="o-otro" hidden><select id="o-col" aria-label="Columnas"></select> × <select id="o-fil" aria-label="Filas"></select></span></div></div>
  <div class="cb-sec"><h3>4. Tipo de flechas</h3><div class="cb-opc" id="o-fle"><button data-v="mueven" aria-pressed="true">Flechas que mueven</button><button data-v="giran">Flechas que giran</button></div>
   <p class="ayuda" id="o-fle-ayuda"></p></div>
@@ -167,7 +182,12 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
   <p class="ayuda" id="o-acc-ayuda">Para los mayores: el botón de acción cambia de significado según lo que elijas, y el bucle repite varias veces las flechas que tiene dentro.</p></div>
  <p><button class="btn cb-jugar" id="cb-jugar">¡A jugar! →</button></p>
 </div>
+<div class="cb-pant" id="cb-niv">
+ <div class="cb-barra"><button id="cb-nivvolver">← Menú</button></div>
+ <div class="cb-sec"><h3>Las aventuras de Sancho Ruedas</h3><p style="margin:0 0 10px">Sancho Ruedas recorre las comunidades autónomas. Cada unidad tiene un tablero con palabras, signos y dibujos, cuatro actividades y un reto: programar a Sancho para llegar a su destino. El lago no se puede pisar.</p><div class="cb-nivlista" id="cb-nivlista"></div></div>
+</div>
 <div class="cb-pant" id="cb-juego">
+ <p class="cb-lvltit" id="cb-lvltit"></p>
  <div class="cb-barra"><button id="cb-volver">← Menú</button><button id="cb-editar" aria-pressed="false">✏️ Editar tablero</button><button id="cb-sorpresa">🎲 Tablero sorpresa</button><span class="esp"></span>
   <label style="font-weight:700;font-size:15px">Velocidad <select id="cb-vel" style="font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:3px"><option value=".8">Lenta</option><option value=".45" selected>Normal</option><option value=".22">Rápida</option></select></label>
   <button id="cb-son" aria-pressed="true" title="Sonido">🔊</button></div>
@@ -183,6 +203,7 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
  <div class="cb-seqbox"><div class="cb-seqhead"><span class="tit" id="cb-cuenta">Línea de órdenes</span><button class="btn" style="border:0;cursor:pointer;font:700 15px Texto;padding:7px 12px;margin:0" id="cb-quitar">⌫ Quitar la última</button><button class="btn" style="border:0;cursor:pointer;font:700 15px Texto;padding:7px 12px;margin:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink)" id="cb-borrar">🗑 Borrar todo</button></div>
   <div class="cb-seq vacia" id="cb-seq"></div>
   <p class="ayuda" style="font-size:14px;color:#3d4a50;margin:8px 0 0">Para quitar una orden, arrástrala fuera de la línea. Para cambiar el orden, arrástrala a su nuevo sitio.</p></div>
+ <div class="cb-sec" id="cb-acts"></div>
 </div>
 <h2>Ideas para usarlo</h2>
 <ul>
@@ -231,11 +252,115 @@ const ICO={
  bucle:`<svg viewBox="0 0 100 100"><path d="M78 40A30 30 0 1 0 80 62" fill="none" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M78 40A30 30 0 1 0 80 62" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M62 30L88 22L86 50Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></svg>`};
 const NOMBRE={up:"arriba",right:"derecha",down:"abajo",left:"izquierda",fwd:"adelante",back:"atrás",tl:"girar a la izquierda",tr:"girar a la derecha",coger:"coger",saltar:"saltar",empujar:"empujar",bucle:"repetir"};
 const CLASE=c=>c=="bucle"?"k-bucle":["coger","saltar","empujar"].includes(c)?"k-acc":["tl","tr"].includes(c)?"k-gir":"k-mov";
+// ================= Niveles: Las aventuras de Sancho Ruedas =================
+Object.assign(D,{
+lago:`<path d="M16 54Q12 26 40 20Q68 12 82 32Q94 50 82 70Q70 90 44 84Q18 80 16 54Z" fill="#45c6cf" stroke="${INK}" stroke-width="3.5"/><path d="M28 44Q36 36 46 38M58 66Q66 64 70 56" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/><g fill="#5cb85c" stroke="${INK}" stroke-width="2"><ellipse cx="20" cy="34" rx="6" ry="4"/><ellipse cx="82" cy="28" rx="6" ry="4"/><ellipse cx="88" cy="62" rx="5" ry="4"/><ellipse cx="30" cy="80" rx="6" ry="4"/></g>`,
+cuadro:`<rect x="12" y="16" width="76" height="66" rx="3" fill="#d9a441" stroke="${INK}" stroke-width="3.5"/><rect x="20" y="24" width="60" height="50" fill="#f6efe0" stroke="${INK}" stroke-width="2.5"/><rect x="24" y="30" width="10" height="40" fill="#8a6a4a" stroke="${INK}" stroke-width="1.5"/><circle cx="52" cy="42" r="5" fill="#f2d2b0" stroke="${INK}" stroke-width="1.5"/><path d="M52 47L40 70H64Z" fill="#f2f2f2" stroke="${INK}" stroke-width="1.5"/><circle cx="68" cy="46" r="4" fill="#f2d2b0" stroke="${INK}" stroke-width="1.5"/><path d="M68 50L62 70H74Z" fill="#c9b08a" stroke="${INK}" stroke-width="1.5"/><path d="M60 70Q66 64 74 70" fill="#9b7b5a"/>`,
+pantalon:`<path d="M30 12H70L76 90H56L50 42L44 90H24Z" fill="#3f78b8" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 20H70M50 20V40" stroke="${INK}" stroke-width="2.5"/>`,
+camiseta:`<path d="M32 16L42 12Q50 22 58 12L68 16L88 32L77 44L70 39V88H30V39L23 44L12 32Z" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`,
+libro:`<rect x="24" y="12" width="52" height="76" rx="4" fill="#b0714a" stroke="${INK}" stroke-width="3.5"/><rect x="24" y="12" width="9" height="76" fill="#8a5434" stroke="${INK}" stroke-width="2.5"/><path d="M42 30H66M42 40H62M42 50H66" stroke="#f1dcc0" stroke-width="3" stroke-linecap="round"/>`,
+botella:`<g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"><rect x="44" y="8" width="12" height="20" rx="2" fill="#3d8b48"/><path d="M44 28Q32 36 32 50V86Q32 92 38 92H62Q68 92 68 86V50Q68 36 56 28Z" fill="#4fa35a"/></g><path d="M40 50V82" stroke="#bfe5c3" stroke-width="4" stroke-linecap="round"/>`,
+mesa:`<g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"><path d="M10 42L28 28H90L72 42Z" fill="#b7793f"/><rect x="10" y="42" width="62" height="8" fill="#8f5a2c"/><path d="M14 50V86M66 50V86M84 36V74" fill="none"/></g>`,
+acueducto:`<g stroke="${INK}" stroke-width="3" fill="#cfc4b2"><rect x="6" y="18" width="88" height="12"/><path d="M6 30H94V54H86V46Q86 38 79 38Q72 38 72 46V54H64V46Q64 38 57 38Q50 38 50 46V54H42V46Q42 38 35 38Q28 38 28 46V54H20V46Q20 38 13 38Q6 38 6 46Z"/><path d="M6 54H94V90H82V72Q82 62 74 62Q66 62 66 72V90H56V72Q56 62 48 62Q40 62 40 72V90H30V72Q30 62 22 62Q14 62 14 72V90H6Z"/></g>`,
+hombre:`<g stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"><circle cx="50" cy="20" r="9" fill="#f2d2b0"/><path d="M41 16Q50 6 59 16" fill="#5a3b28"/><path d="M38 32H62L64 62H36Z" fill="#2f5fa8"/><path d="M38 34L22 50M62 34L78 50" stroke="#2f5fa8" stroke-width="7" stroke-linecap="round"/><path d="M42 62V92M58 62V92" stroke="#2f5fa8" stroke-width="9"/></g><path d="M50 32V48" stroke="#e05a5a" stroke-width="4"/>`,
+nino:`<g stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"><circle cx="50" cy="40" r="8" fill="#f2d2b0"/><path d="M42 37Q50 28 58 37" fill="#7a4a2a"/><rect x="42" y="49" width="16" height="20" rx="3" fill="#5cb85c"/><path d="M45 69V88M55 69V88" stroke-width="5"/></g>`,
+nina:`<g stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"><circle cx="50" cy="40" r="8" fill="#f2d2b0"/><path d="M41 40Q40 28 50 29Q60 28 59 40" fill="#f2c230"/><circle cx="39" cy="42" r="3.5" fill="#f2c230"/><circle cx="61" cy="42" r="3.5" fill="#f2c230"/><path d="M44 49H56L60 72H40Z" fill="#3db5e8"/><path d="M46 72V88M54 72V88" stroke-width="4"/></g>`,
+mujer:`<g stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"><path d="M38 22Q38 6 50 6Q62 6 62 22V36H38Z" fill="#2b1d14"/><circle cx="50" cy="20" r="9" fill="#f2d2b0"/><circle cx="46" cy="20" r="3" fill="none" stroke-width="1.8"/><circle cx="54" cy="20" r="3" fill="none" stroke-width="1.8"/><path d="M40 31H60L58 52H42Z" fill="#fff"/><path d="M40 33L26 18M60 33L74 18" stroke="#f2d2b0" stroke-width="5" stroke-linecap="round"/><path d="M42 52H58L66 74H34Z" fill="#3d7bd1"/><path d="M45 74V94M55 74V94" stroke-width="4"/></g>`,
+pulpo:`<g stroke="${INK}" stroke-width="3" fill="#d9c6e6" stroke-linejoin="round"><path d="M22 60Q10 70 16 84M34 64Q28 80 36 90M50 66V92M66 64Q72 80 64 90M78 60Q90 70 84 84" fill="none" stroke-width="7" stroke="${INK}" stroke-linecap="round"/><path d="M22 60Q10 70 16 84M34 64Q28 80 36 90M50 66V92M66 64Q72 80 64 90M78 60Q90 70 84 84" fill="none" stroke-width="3.5" stroke="#d9c6e6" stroke-linecap="round"/><ellipse cx="50" cy="40" rx="30" ry="28"/></g><circle cx="41" cy="40" r="3.5" fill="${INK}"/><circle cx="59" cy="40" r="3.5" fill="${INK}"/><path d="M42 50Q50 57 58 50" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+jirafa:`<g stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" fill="#f2c043"><path d="M30 60H72V72H30Z"/><path d="M60 62L62 20H70L72 64Z"/><ellipse cx="70" cy="16" rx="10" ry="7"/><path d="M33 72V94M41 72V94M62 72V94M70 72V94" stroke-width="4"/></g><g fill="#8a5a2a"><circle cx="40" cy="65" r="3"/><circle cx="52" cy="66" r="3"/><circle cx="66" cy="40" r="2.5"/><circle cx="66" cy="54" r="2.5"/></g><circle cx="73" cy="14" r="2" fill="${INK}"/><path d="M66 10L64 4M72 9L72 3" stroke="${INK}" stroke-width="2.5"/>`,
+pez:`<path d="M22 50Q40 24 66 38L86 26V74L66 62Q40 76 22 50Z" fill="#cfd8dc" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 42Q48 50 44 58M54 42Q58 50 54 58" stroke="${INK}" stroke-width="2" fill="none"/><circle cx="32" cy="46" r="3.5" fill="${INK}"/><path d="M26 56Q30 60 34 57" stroke="${INK}" stroke-width="2.5" fill="none"/><circle cx="14" cy="34" r="3" fill="#3db5e8"/><circle cx="10" cy="24" r="2" fill="#3db5e8"/>`,
+comida:`<path d="M20 50H80Q78 80 50 82Q22 80 20 50Z" fill="#e07a3a" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="50" cy="50" rx="30" ry="7" fill="#f6d36b" stroke="${INK}" stroke-width="3"/><circle cx="42" cy="46" r="5" fill="#c0392b" stroke="${INK}" stroke-width="2"/><circle cx="56" cy="45" r="4" fill="#7cc576" stroke="${INK}" stroke-width="2"/>`});
+const SIGNO=new Set(["–","!","¡","¿","?",".",",","¿ ?","¡ !"]);
+// c: celdas por filas. Cada celda: "lago", "sancho", "d:dibujo", "s:signo" o una palabra (ligada)
+const NIVELES=[
+{n:1,tit:"Un museo bajo las siete estrellas",ca:"Comunidad de Madrid",
+ c:[["s:–","d:cuadro","d:pantalon","s:!"],["n","d:camiseta","s:,","o"],["s:.","lago","sancho","d:libro"],["d:botella","s:¿","r","d:mesa"]],
+ d:3,reto:"Ayuda a Sancho Ruedas a visitar el cuadro del Museo del Prado.",fin:[1,0],nfin:"al cuadro",
+ act:[{p:"Escribe dos palabras del tablero que tengan tres sílabas.",t:"e",n:2},
+  {p:"Rodea en el tablero la letra que está detrás de la Ñ en el abecedario.",t:"c",ok:[[3,1]]},
+  {p:"Rodea la casilla que tiene el signo que utilizas cuando acabas una oración.",t:"c",ok:[[0,2]]},
+  {p:"Colorea la casilla: es un objeto rectangular con hojas que sirve para leer.",t:"c",ok:[[3,2]]}]},
+{n:2,tit:"El talento de los romanos",ca:"Castilla y León",
+ c:[["Segovia","d:acueducto","Matilde","s:?"],["d:hombre","s:¡","d:nino","Mario"],["Manuel","lago","sancho","s:!"],["s:¿","niño","d:nina","d:mujer"]],
+ d:3,reto:"Ayuda a Sancho Ruedas a visitar el Acueducto de Segovia.",fin:[1,0],nfin:"al acueducto",
+ act:[{p:"Ordena alfabéticamente los nombres de las personas del tablero.",t:"e",sol:["manuel, mario, matilde","manuel mario matilde","manuel, mario y matilde"],n:1},
+  {p:"Escribe el nombre de un lugar que salga en el tablero.",t:"e",sol:["segovia"]},
+  {p:"Rodea la casilla del primer signo que utilizas para hacer una pregunta.",t:"c",ok:[[0,3]]},
+  {p:"Colorea la casilla: es una mujer alta, morena y con gafas. Lleva una camisa y una falda.",t:"c",ok:[[3,3]]}]},
+{n:3,tit:"Un camino de emociones",ca:"Galicia",
+ c:[["s:.","Balón","d:jirafa","d:cuadro"],["d:pulpo","Zapatilla","s:,","Vigo"],["Madrid","d:hombre","lago","d:pez"],["Toby","s:?","sancho","Marina"]],
+ d:3,carga:"comida",reto:"Ayuda a Sancho Ruedas a llevarle comida al pulpo.",fin:[0,1],nfin:"hasta el pulpo",deja:true,
+ act:[{p:"Escribe la palabra del tablero que se parece a pelota.",t:"e",sol:["balón","balon"]},
+  {p:"Escribe cómo se sienten los animales que ves en el tablero.",t:"e",sol:["contentos","felices","alegres","contento","feliz","alegre"]},
+  {p:"Toca la casilla con el signo que utilizas para separar palabras y hacer pausas en una oración.",t:"c",ok:[[2,1]]},
+  {p:"Escribe, de las palabras de las casillas, una para nombre de persona, otra para nombre de lugar y otra para nombre de animal.",t:"e",n:3}]}
+];
+const PRONTO_NIV=[[4,"Un «xuegu», un amigo","Principado de Asturias"],[5,"Una Navidad mágica en Duendilandia","Cantabria"],[6,"Un euskerrefugio muy especial","País Vasco"],[7,"Excursión al Ecoparque de La Rioja","La Rioja"],[8,"Unos San Fermines sin basura","Navarra"],[9,"Querido guardián del Ebro","Aragón"],[10,"Unas casitas por Sant Jordi","Cataluña"],[11,"Aprendiendo a comer entre naranjos","Comunidad Valenciana"],[12,"Un huerto vertical en Murcia","Región de Murcia"],[13,"Un huerto en Tierra de Gigantes","Castilla-La Mancha"],[14,"Aprendiendo a cuidarme desde la Alhambra","Andalucía"],[15,"Un día en el teatro de Mérida","Extremadura"]];
+let LVL=null,ACT=null,MARCAS={};
+function celdaSVG(v,x,y){
+ const X=x*100,Y=y*100;
+ if(v=="lago")return `<g transform="translate(${X} ${Y})" pointer-events="none">${D.lago}</g>`;
+ if(v=="sancho")return "";
+ if(v.startsWith("d:"))return `<g transform="translate(${X+6} ${Y+6}) scale(.88)" pointer-events="none">${D[v.slice(2)]}</g>`;
+ const sig=v.startsWith("s:"),t=sig?v.slice(2):v;
+ const fs=sig?66:t.length<=2?58:Math.min(40,150/Math.max(3,t.length));
+ return `<text x="${X+50}" y="${Y+(sig?68:60)}" text-anchor="middle" font-family="${sig?"CImpB":"CLig"},sans-serif" font-size="${fs}" fill="${INK}" pointer-events="none">${t}</text>`}
+function abrirNiveles(){
+ $("cb-menu").classList.remove("on");$("cb-juego").classList.remove("on");$("cb-niv").classList.add("on");
+ $("cb-nivlista").innerHTML=NIVELES.map(l=>`<button class="cb-nivcard" data-n="${l.n}"><b>${l.n}</b><span>${l.tit}</span><small>${l.ca}</small></button>`).join("")+PRONTO_NIV.map(([n,t,c])=>`<button class="cb-nivcard" disabled><b>${n}</b><span>${t}</span><small>${c} · pronto</small></button>`).join("");
+ $("cb-niv").scrollIntoView({behavior:"smooth",block:"start"})}
+function empezarNivel(n){
+ LVL=NIVELES.find(l=>l.n==n);cfg.cols=cfg.rows=4;T=TEMAS.sancho;
+ const obs=new Set();let rob={x:0,y:0,d:LVL.d};
+ LVL.c.forEach((fila,y)=>fila.forEach((v,x)=>{if(v=="lago"&&!LVL.lagoOk)obs.add(k(x,y));if(v=="sancho"){rob.x=x;rob.y=y}}));
+ TAB={robot:rob,meta:null,objs:new Set(),obs};
+ SEQ=[];destino=null;ids=new Map();porId=new Map();ACT=null;MARCAS={};
+ paleta();vista();editando=false;$("cb-herr").classList.remove("on");
+ document.body.classList.add("cb-modoniv");
+ $("cb-lvltit").innerHTML=`<b>Unidad ${LVL.n}:</b> ${LVL.tit} <small>· ${LVL.ca}</small>`;
+ actividades();
+ $("cb-niv").classList.remove("on");$("cb-juego").classList.add("on");reiniciar();
+ $("cb-juego").scrollIntoView({behavior:"smooth",block:"start"})}
+function actividades(){
+ const box=$("cb-acts");
+ box.innerHTML=`<h3>Actividades del tablero</h3>`+LVL.act.map((a,i)=>`<div class="cb-act" data-i="${i}"><p><b>${i+1}.</b> ${a.p}</p>`+
+  (a.t=="c"?`<div class="cb-actb"><button data-a="marcar">👆 Marcar en el tablero</button><button data-a="comprobar">Comprobar</button><span class="cb-res"></span></div>`
+  :`<div class="cb-actb"><input type="text" aria-label="Respuesta ${i+1}" placeholder="Escribe aquí tu respuesta">${a.sol?`<button data-a="comprobar">Comprobar</button>`:""}<span class="cb-res"></span></div>`)+`</div>`).join("");
+}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.]/g,"").replace(/\s+/g," ").trim();
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".cb-act button");if(!b)return;
+ const caja=b.closest(".cb-act"),i=+caja.dataset.i,a=LVL.act[i],res=caja.querySelector(".cb-res");
+ if(b.dataset.a=="marcar"){ACT=ACT===i?null:i;document.querySelectorAll(".cb-act").forEach(c=>c.classList.toggle("activa",+c.dataset.i===ACT));
+  msg(ACT===null?LVL.reto:`Toca en el tablero la casilla o casillas de la actividad ${i+1}.`);dibujarMarcas();return}
+ if(b.dataset.a=="comprobar"){
+  if(a.t=="c"){const m=MARCAS[i]||new Set(),ok=new Set(a.ok.map(([x,y])=>k(x,y)));
+   const bien=m.size==ok.size&&[...ok].every(o=>m.has(o));res.textContent=bien?"✔ ¡Correcto!":(m.size?"✘ Revísalo":"Marca primero en el tablero");res.className="cb-res "+(bien?"ok":"no");if(bien){SON.coger()}else if(m.size)SON.choque()}
+  else{const v=norm(caja.querySelector("input").value);const bien=v&&a.sol.some(s=>norm(s)==v);res.textContent=bien?"✔ ¡Correcto!":"✘ Revísalo";res.className="cb-res "+(bien?"ok":"no");bien?SON.coger():SON.choque()}}
+});
+function dibujarMarcas(){
+ const svg=document.querySelector("#cb-tab svg");if(!svg)return;svg.querySelectorAll(".cb-marca").forEach(m=>m.remove());
+ if(ACT===null)return;for(const o of (MARCAS[ACT]||[])){const [x,y]=o.split(",").map(Number);const c=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  c.setAttribute("class","cb-marca");c.setAttribute("x",x*100+5);c.setAttribute("y",y*100+5);c.setAttribute("width",90);c.setAttribute("height",90);c.setAttribute("rx",40);c.setAttribute("fill","none");c.setAttribute("stroke","#e05a5a");c.setAttribute("stroke-width",6);c.setAttribute("pointer-events","none");svg.appendChild(c)}}
+function cargaSVG(){return (EST.carga||[]).map((c,i)=>`<g transform="translate(${30+i*14} ${44}) scale(.4)">${D[c]}</g>`).join("")}
+function ponerCarga(){const g=$("cb-carga");if(g)g.innerHTML=cargaSVG()}
+function llegadaNivel(){
+ if(!LVL)return;const [fx,fy]=LVL.fin;
+ if(EST.x==fx&&EST.y==fy){SON.coger();chispas(fx,fy,["#f2c230","#fff3a8","#ef9a55"],10)}}
+function resultadoNivel(){
+ const [fx,fy]=LVL.fin;
+ if(EST.x==fx&&EST.y==fy){if(LVL.deja){EST.carga=[];ponerCarga()}SON.bien();fiesta();
+  msg(`🎉 ¡Muy bien! Sancho Ruedas ha llegado ${LVL.nfin}. <small>Lo has hecho con ${aplanar(SEQ).length} órdenes. Ahora escribe en tu cuaderno las indicaciones que le has dado.</small>`,"bien")}
+ else msg(`Sancho Ruedas no ha llegado ${LVL.nfin}. Revisa las órdenes o prueba el paso a paso.`,"mal")}
+
 // ================= menú =================
 const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false};
 function grupo(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
 $("o-tema").innerHTML=Object.entries(TEMAS).map(([k,t])=>`<button data-v="${k}" aria-pressed="${k==cfg.tema}"><svg viewBox="0 0 100 100">${D[t.rob]}</svg>${t.n}</button>`).join("")+PRONTO.map(n=>`<button disabled><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#eee" stroke="#bbb" stroke-width="4"/><text x="50" y="62" font-size="34" text-anchor="middle" fill="#999">?</text></svg>${n}<small>pronto</small></button>`).join("");
 grupo("o-tema",v=>cfg.tema=v);
+cfg.modo="libre";
+grupo("o-modo",v=>{cfg.modo=v;document.querySelectorAll(".cb-sololibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"){cfg.fle="giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v=="giran"));$("o-fle-ayuda").textContent=AYF.giran}
+ $("o-modo-ayuda").textContent=v=="niveles"?"Las 15 unidades de Sancho Ruedas: tableros de 4 × 4 con contenidos de Lengua y otras áreas, actividades y un reto en cada una. Elige abajo el tipo de flechas.":"En el juego libre montas tú el tablero o pides uno sorpresa."});
 for(const s of ["o-col","o-fil"])$(s).innerHTML=[2,3,4,5,6,7,8].map(n=>`<option ${n==5?"selected":""}>${n}</option>`).join("");
 grupo("o-tam",v=>{$("o-otro").hidden=v!="otro";if(v!="otro"){const [c,r]=v.split("x");cfg.cols=+c;cfg.rows=+r}else leerOtro()});
 function leerOtro(){cfg.cols=+$("o-col").value;cfg.rows=+$("o-fil").value}
@@ -252,19 +377,20 @@ function tableroInicial(){
  const c=cfg.cols,r=cfg.rows;
  TAB={robot:{x:0,y:r-1,d:0},meta:{x:c-1,y:0},objs:new Set(),obs:new Set()};
 }
-function copiaEstado(){EST={x:TAB.robot.x,y:TAB.robot.y,d:TAB.robot.d,rot:TAB.robot.d*90,objs:new Set(TAB.objs),obs:new Set(TAB.obs),err:false}}
+function copiaEstado(){EST={x:TAB.robot.x,y:TAB.robot.y,d:TAB.robot.d,rot:TAB.robot.d*90,objs:new Set(TAB.objs),obs:new Set(TAB.obs),err:false,carga:LVL&&LVL.carga?[LVL.carga]:[]}}
 // ================= dibujo del tablero =================
 function dibujar(){
  const c=cfg.cols,r=cfg.rows,S=100,s=[];
  s.push(`<svg viewBox="-6 -6 ${c*S+12} ${r*S+12}" class="${editando?"cb-edit":""}" role="img" aria-label="Tablero de ${c} por ${r}">`);
  s.push(`<rect x="-6" y="-6" width="${c*S+12}" height="${r*S+12}" rx="14" fill="${T.borde}"/>`);
- for(let y=0;y<r;y++)for(let x=0;x<c;x++)s.push(`<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="${T.tile[(x+y)%2]}" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`);
+ for(let y=0;y<r;y++)for(let x=0;x<c;x++)s.push(LVL?`<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="#fff" stroke="${INK}" stroke-width="4"/>`:`<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="${T.tile[(x+y)%2]}" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`);
+ if(LVL)LVL.c.forEach((f,y)=>f.forEach((v,x)=>s.push(celdaSVG(v,x,y))));
  const pon=(nom,x,y,extra,cl)=>`<g ${extra||""} transform="translate(${x*S} ${y*S})" pointer-events="none"><g class="${cl||""}">${D[nom]}</g></g>`;
  if(TAB.meta)s.push(pon(T.meta,TAB.meta.x,TAB.meta.y,"","a-meta"));
  for(const o of EST.objs){const [x,y]=o.split(",").map(Number);s.push(pon(T.obj,x,y,`data-o="${o}"`,T.obj=="engranaje"?"a-gira":"a-obj"))}
- for(const o of EST.obs){const [x,y]=o.split(",").map(Number);s.push(pon(T.obs,x,y,`data-b="${o}"`))}
- s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px) rotate(${EST.rot}deg)"><g class="cb-cuerpo"><g transform="translate(-50 -50)">${D[T.rob]}</g></g></g></svg>`);
- $("cb-tab").innerHTML=s.join("");
+ if(!LVL)for(const o of EST.obs){const [x,y]=o.split(",").map(Number);s.push(pon(T.obs,x,y,`data-b="${o}"`))}
+ s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px) rotate(${EST.rot}deg)"><g class="cb-cuerpo"><g transform="translate(-50 -50)">${D[T.rob]}<g id="cb-carga">${cargaSVG()}</g></g></g></g></svg>`);
+ $("cb-tab").innerHTML=s.join("");if(LVL)dibujarMarcas();
 }
 function moverRobot(){const g=$("cb-rob");if(!g)return;g.style.transform=`translate(${EST.x*100+50}px,${EST.y*100+50}px) rotate(${EST.rot}deg)`;g.classList.add("mueve");clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove("mueve"),parseFloat($("cb-vel").value)*1000)}
 function chispas(x,y,colores,n){const svg=document.querySelector("#cb-tab svg");if(!svg||!svg.animate)return;
@@ -377,16 +503,18 @@ async function ejecutar(n){
   if(c=="empujar"&&EST.obs.has(k(nx,ny))){const bx=nx+DX[EST.d],by=ny+DY[EST.d];
    if(!dentro(bx,by)||EST.obs.has(k(bx,by))){await choque();return "¡No se puede empujar! Detrás no hay sitio."}
    EST.obs.delete(k(nx,ny));EST.obs.add(k(bx,by));const g=document.querySelector(`[data-b="${nx},${ny}"]`);if(g){g.setAttribute("data-b",k(bx,by));g.style.transition=`transform ${vel/1000}s`;g.setAttribute("transform",`translate(${bx*100} ${by*100})`)}}
-  else if(EST.obs.has(k(nx,ny))){await choque();return `¡Choque! Hay ${T.txt.uno} en el camino.`}
+  else if(EST.obs.has(k(nx,ny))){await choque();return LVL?"¡Cuidado! El lago no se puede pisar.":`¡Choque! Hay ${T.txt.uno} en el camino.`}
   EST.x=nx;EST.y=ny;moverRobot();SON.paso();
   if(c=="saltar"){const g=$("cb-rob");if(g&&g.animate)g.animate([{filter:"none"},{filter:"drop-shadow(0 18px 6px rgba(0,0,0,.35))"},{filter:"none"}],{duration:vel})}
   await espera(vel);
   if(cfg.acc!="coger")recoger();
+  llegadaNivel();
   return true}
  if(c=="coger"){if(EST.objs.has(k(EST.x,EST.y))){recoger();await espera(vel*.6);return true}await choque();return "Aquí no hay nada que coger."}
  return true}
 function recoger(){const o=k(EST.x,EST.y);if(EST.objs.has(o)){EST.objs.delete(o);SON.coger();const g=document.querySelector(`[data-o="${o}"] g`);if(g&&g.animate){g.style.animation="none";g.animate([{transform:"scale(1)",opacity:1},{transform:"scale(1.5) translateY(-10px)",opacity:1,offset:.4},{transform:"scale(.2) translateY(-30px)",opacity:0}],{duration:600,fill:"forwards",easing:"ease-out"})}chispas(EST.x,EST.y,["#f2c230","#fff3a8","#ef9a55"],12)}}
 function resultado(){
+ if(LVL){resultadoNivel();return}
  const enMeta=TAB.meta&&EST.x==TAB.meta.x&&EST.y==TAB.meta.y,falta=EST.objs.size;
  if(enMeta&&!falta){SON.bien();fiesta();msg(`🎉 ¡Muy bien! ${T.quien||"Colebot"} ha llegado a ${T.txt.meta}${TAB.objs.size?` con ${T.txt.todos}`:""}. <small>Lo has hecho con ${aplanar(SEQ).length} órdenes.</small>`,"bien");return}
  if(enMeta)msg(`Has llegado a ${T.txt.meta}, pero te ${falta==1?"falta":"faltan"} ${falta} ${falta==1?T.txt.obj1:T.txt.obj} por ${cfg.acc=="coger"?"coger":"recoger"}.`,"mal");
@@ -394,6 +522,7 @@ function resultado(){
  else msg("¡Hecho!")}
 function marcar(i,cl){document.querySelectorAll(".cb-chip").forEach(c=>c.classList.remove("act"));if(i<0)return;const n=PLANO[i];const el=document.querySelector(`.cb-chip[data-id="${ids.get(n)}"]`);if(el)el.classList.add(cl||"act")}
 function reiniciar(){corriendo=false;pasoIdx=-1;copiaEstado();document.querySelectorAll(".cb-chip").forEach(c=>c.classList.remove("act","err"));dibujar();
+ if(LVL){msg(LVL.reto);return}
  msg(TAB.meta?`Lleva a ${T.quien||"Colebot"} hasta ${T.txt.meta}${TAB.objs.size?` ${cfg.acc=="coger"?"cogiendo":"pasando por"} ${T.txt.todos}`:""}${TAB.obs.size?` sin chocar con ${T.txt.obsA}`:""}.`:"Coloca la meta con «Editar tablero».")}
 async function todo(){
  if(corriendo)return;if(editando)alternarEdicion();
@@ -422,6 +551,7 @@ $("cb-herr").addEventListener("click",e=>{const b=e.target.closest("button");if(
 function alternarEdicion(){editando=!editando;$("cb-editar").setAttribute("aria-pressed",editando);$("cb-herr").classList.toggle("on",editando);if(editando){herramientas();reiniciar();msg("Modo edición: coloca el robot, la meta, los objetos y los obstáculos.")}else reiniciar()}
 $("cb-editar").onclick=alternarEdicion;
 $("cb-tab").addEventListener("click",e=>{
+ if(LVL&&ACT!==null){const t=e.target.closest(".cb-tile");if(!t)return;const K=k(+t.dataset.x,+t.dataset.y);const m=MARCAS[ACT]=MARCAS[ACT]||new Set();m.has(K)?m.delete(K):m.add(K);dibujarMarcas();return}
  if(!editando)return;const t=e.target.closest(".cb-tile");if(!t)return;
  const x=+t.dataset.x,y=+t.dataset.y,K=k(x,y),R=TAB.robot;
  const limpia=()=>{TAB.objs.delete(K);TAB.obs.delete(K);if(TAB.meta&&TAB.meta.x==x&&TAB.meta.y==y)TAB.meta=null};
@@ -455,12 +585,16 @@ $("cb-sorpresa").onclick=()=>{if(corriendo)return;sorpresa()};
 $("cb-son").onclick=()=>{sonido=!sonido;$("cb-son").setAttribute("aria-pressed",sonido);$("cb-son").textContent=sonido?"🔊":"🔇"};
 // ================= cambiar de pantalla =================
 $("cb-jugar").onclick=()=>{
+ if(cfg.modo=="niveles"){abrirNiveles();return}
+ LVL=null;document.body.classList.remove("cb-modoniv");
  if($("o-tam").querySelector('[aria-pressed="true"]').dataset.v=="otro")leerOtro();
  T=TEMAS[cfg.tema];SEQ=[];destino=null;ids=new Map();porId=new Map();
  tableroInicial();paleta();vista();editando=false;$("cb-herr").classList.remove("on");$("cb-editar").setAttribute("aria-pressed",false);
  $("cb-menu").classList.remove("on");$("cb-juego").classList.add("on");reiniciar();
  $("cb-juego").scrollIntoView({behavior:"smooth",block:"start"})};
-$("cb-volver").onclick=()=>{corriendo=false;$("cb-juego").classList.remove("on");$("cb-menu").classList.add("on")};
+$("cb-volver").onclick=()=>{corriendo=false;$("cb-juego").classList.remove("on");if(LVL){LVL=null;ACT=null;document.body.classList.remove("cb-modoniv");abrirNiveles()}else $("cb-menu").classList.add("on")};
+$("cb-nivvolver").onclick=()=>{$("cb-niv").classList.remove("on");$("cb-menu").classList.add("on")};
+$("cb-nivlista").addEventListener("click",e=>{const b=e.target.closest(".cb-nivcard");if(b&&!b.disabled)empezarNivel(+b.dataset.n)});
 addEventListener("keydown",e=>{if(!$("cb-juego").classList.contains("on")||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  const m={ArrowUp:cfg.fle=="mueven"?"up":"fwd",ArrowDown:cfg.fle=="mueven"?"down":"back",ArrowLeft:cfg.fle=="mueven"?"left":"tl",ArrowRight:cfg.fle=="mueven"?"right":"tr"};
  if(m[e.key]){e.preventDefault();anadir(m[e.key])}else if(e.key=="Enter"&&e.target==document.body){todo()}else if(e.key=="Backspace"&&e.target==document.body){e.preventDefault();$("cb-quitar").click()}});
