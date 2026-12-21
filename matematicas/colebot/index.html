@@ -119,6 +119,7 @@ body.cb-grande #cb-juego{position:fixed;inset:0;z-index:200}
 #cb-juego:fullscreen .cb-mesa,body.cb-grande .cb-mesa{grid-template-columns:minmax(0,1fr) 360px}
 #cb-juego:fullscreen .cb-msg,body.cb-grande .cb-msg{font-size:22px}
 .cb-estrella{font-style:normal;margin-left:4px}.cb-accdib{display:block;margin-top:8px}.cb-accdib svg{width:240px;height:80px}
+.cb-docb{font-size:18px;border:0;background:#fff;box-shadow:0 0 0 2px var(--ink);border-radius:50%;width:34px;height:34px;cursor:pointer;vertical-align:middle;margin-left:6px;padding:0}
 .cb-doc{background:#f4efe6;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:15px}.cb-doc summary{cursor:pointer;font-weight:700}.cb-doc ul{margin:6px 0 0;padding-left:20px}
 .cb-mas{margin:0 0 14px}.cb-mas>summary{cursor:pointer;font:700 18px Texto,sans-serif;background:#fff;border-radius:14px;box-shadow:0 0 0 2px var(--ink);padding:12px 16px;list-style:none}.cb-mas>summary::-webkit-details-marker{display:none}
 .cb-mas>summary small{font-weight:400;font-size:14px;color:#3d4a50;margin-left:6px}.cb-mas>summary::before{content:"▸ ";}.cb-mas[open]>summary::before{content:"▾ "}.cb-mas[open]>summary{margin-bottom:12px}
@@ -279,6 +280,7 @@ body.cb-grande #cb-juego{position:fixed;inset:0;z-index:200}
  <p><button class="btn cb-jugar" id="cb-jugar">¡A jugar! →</button></p>
 </div>
 <dialog id="cb-elegir" class="cb-dlg"><div class="cb-dlghead"><b id="el-tit">Elige una imagen</b><span class="esp"></span><label class="btn" style="cursor:pointer;margin:0">📷 Desde mi dispositivo<input type="file" id="el-file" accept="image/*" multiple hidden></label><button id="el-cerrar" aria-label="Cerrar">✕</button></div><div class="cb-banco" id="el-banco"></div></dialog>
+<dialog id="cb-docd" class="cb-dlg" style="width:min(560px,94vw)"><div class="cb-dlghead"><b>👩‍🏫 Para el docente</b><span class="esp"></span><button id="cb-docx" aria-label="Cerrar">✕</button></div><div id="cb-doct" style="padding:12px 18px 16px"></div></dialog>
 <dialog id="cb-compd" class="cb-dlg"><div class="cb-dlghead"><b>Compartir este reto</b><span class="esp"></span><button id="cb-compx" aria-label="Cerrar">✕</button></div>
  <div style="padding:14px 16px;display:grid;gap:10px"><p style="margin:0">Quien abra este enlace verá el mismo tablero, la misma temática y el mismo reto. Puedes proyectar el código QR para que lo abran desde sus pantallas.</p>
  <div style="display:flex;gap:8px"><input id="cb-compu" readonly style="flex:1;font:14px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:6px 8px"><button class="btn" id="cb-compc" style="margin:0;border:0;cursor:pointer">Copiar</button></div>
@@ -703,7 +705,7 @@ function empezarNivel(n){
  SEQ=[];destino=null;ids=new Map();porId=new Map();ACT=null;MARCAS={};
  paleta();vista();editando=false;$("cb-herr").classList.remove("on");
  document.body.classList.add("cb-modoniv");
- $("cb-lvltit").innerHTML=`<b>${SS.ud} ${LVL.n}:</b> ${LVL.tit} <small>· ${LVL.ca}</small>`;
+ $("cb-lvltit").innerHTML=`<b>${SS.ud} ${LVL.n}:</b> ${LVL.tit} <small>· ${LVL.ca}</small>`+(LVL.cu?` <button id="cb-docb" class="cb-docb" title="Para el docente: qué se trabaja en este nivel" aria-label="Para el docente">👩‍🏫</button>`:"");
  actividades();
  $("cb-niv").classList.remove("on");$("cb-juego").classList.add("on");reiniciar();
  $("cb-juego").scrollIntoView({behavior:"smooth",block:"start"})}
@@ -711,7 +713,7 @@ function actividades(){
  const box=$("cb-acts");
  const hayE=LVL.act.some(a=>a.t=="e");
  box.className="cb-sec "+(MODOR=="arr"?"cb-arr":"cb-esc");
- box.innerHTML=(LVL.cu?`<details class="cb-doc"><summary>👩‍🏫 Para el docente: qué se trabaja en este nivel</summary><ul>${LVL.cu.map(x=>`<li>${x}</li>`).join("")}</ul><p class="ayuda" style="margin:4px 0 0">Ver la justificación curricular completa al final de la página.</p></details>`:"")+`<h3>Actividades del tablero</h3>`+(hayE?`<div class="cb-modo"><b>Para responder:</b><button data-m="esc" aria-pressed="${MODOR=="esc"}">✍️ Escribir</button><button data-m="arr" aria-pressed="${MODOR=="arr"}">🧩 Arrastrar o tocar palabras</button></div>`:"")+LVL.act.map((a,i)=>`<div class="cb-act" data-i="${i}"><p><b>${i+1}.</b> ${a.p}</p>`+
+ box.innerHTML=`<h3>Actividades del tablero</h3>`+(hayE?`<div class="cb-modo"><b>Para responder:</b><button data-m="esc" aria-pressed="${MODOR=="esc"}">✍️ Escribir</button><button data-m="arr" aria-pressed="${MODOR=="arr"}">🧩 Arrastrar o tocar palabras</button></div>`:"")+LVL.act.map((a,i)=>`<div class="cb-act" data-i="${i}"><p><b>${i+1}.</b> ${a.p}</p>`+
   (a.t=="c"?`<div class="cb-actb"><button data-a="marcar">👆 Marcar en el tablero</button><button data-a="comprobar">Comprobar</button><span class="cb-res"></span></div>`
   :`<div class="cb-actb"><input type="text" aria-label="Respuesta ${i+1}" placeholder="Escribe aquí tu respuesta"><span class="cb-huecos">${Array.from({length:huecos(a)},(_,j)=>`<span class="cb-h2" data-h="${j}" role="button" aria-label="Hueco ${j+1}"></span>`).join("")}</span>${a.sol?`<button data-a="comprobar">Comprobar</button>`:""}<span class="cb-res"></span></div><div class="cb-banco2">${bancoAct(a).map(w=>`<button class="cb-pal2" data-w="${w.replace(/"/g,"&quot;")}">${w}</button>`).join("")}</div>`)+`</div>`).join("");
 }
@@ -1194,6 +1196,7 @@ $("cb-fullb").onclick=()=>{const j=$("cb-juego");
  if(document.body.classList.contains("cb-grande")){document.body.classList.remove("cb-grande");$("cb-fullb").textContent="⛶ Pantalla completa";return}
  if(j.requestFullscreen)j.requestFullscreen().catch(()=>{document.body.classList.add("cb-grande");$("cb-fullb").textContent="✕ Salir de pantalla completa"});else{document.body.classList.add("cb-grande");$("cb-fullb").textContent="✕ Salir de pantalla completa"}};
 document.addEventListener("fullscreenchange",()=>{$("cb-fullb").textContent=document.fullscreenElement?"✕ Salir de pantalla completa":"⛶ Pantalla completa"});
+document.addEventListener("click",e=>{if(e.target.id=="cb-docb"&&LVL){$("cb-doct").innerHTML=`<p style="margin:0 0 6px"><b>${SERIES[LVL.tm].tit} · ${SERIES[LVL.tm].ud} ${LVL.n}:</b> ${LVL.tit}</p><p style="margin:0 0 4px">Qué se trabaja en este nivel:</p><ul style="margin:0 0 8px;padding-left:20px">${LVL.cu.map(x=>`<li>${x}</li>`).join("")}</ul><p class="ayuda" style="margin:0">La justificación curricular completa (Decreto 61/2022) está al final de la página.</p>`;$("cb-docd").showModal()}if(e.target.id=="cb-docx")$("cb-docd").close()});
 // ================= empezar rápido por edad =================
 const EDADES={inf:{tam:"3x3",fle:"mueven",acc:"no",bucle:"no",t:"Infantil: tablero de 3 × 3, flechas que mueven y nada más. Primero se dice el camino en voz alta."},
  "12":{tam:"4x4",fle:"mueven",acc:"no",bucle:"no",t:"1.º y 2.º: tablero de 4 × 4 y flechas que mueven. Para empezar a programar recorridos cortos con obstáculos."},
