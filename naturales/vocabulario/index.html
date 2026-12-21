@@ -270,7 +270,7 @@ function decir(t){if(!VOZ)return;speechSynthesis.cancel();const u=new SpeechSynt
 if(VOZ)speechSynthesis.getVoices();
 // ---------- tarjetas ----------
 Object.entries(D.P).forEach(([k,p])=>p.id=k);
-const NV=[["v","Básico · verde","#a8d96a",1],["a","Avanzado · amarillo","#fdcf7f",2],["r","Experto · rojo","#f79a86",3]];
+const NV=[["v","Aprendiz · verde","#a8d96a",1],["a","Investigador · amarillo","#fdcf7f",2],["r","Experto · rojo","#f79a86",3]];
 const NDEF={c1:"v",c2:"a",c3:"r"};
 let NIVT=(()=>{try{return JSON.parse(localStorage.getItem("voc-nivel"))||{}}catch(e){return {}}})();const NIVC={};
 const nivDe=p=>p.n?(NIVC[p.id]||NIVT[p.t]||NDEF[TEMA[p.t].c]):null;
@@ -298,7 +298,7 @@ function tarjeta(id){const p=D.P[id];return `<div class="vo-tj" ${p.n?`data-lv="
 function vInicio(){
  const porC=c=>D.bloques.map((b,bi)=>{const ts=D.temas.filter(t=>t.c==c&&t.b==bi);if(!ts.length)return"";return `<h3>${esc(b)}</h3><ul>${ts.map(t=>t.n?`<li><a class="listo" href="#t=${t.id}">${ico(t.i)}${esc(t.t)}<span class="n">${t.n}</span></a></li>`:`<li><a class="pronto" href="#t=${t.id}">${ico(t.i)}${esc(t.t)}<span class="n">pronto</span></a></li>`).join("")}</ul>`}).join("");
  main.innerHTML=`<section class="top"><div>${tit("Vocabulario de Naturales")}<div class="curso">Ciencias de la Naturaleza · de 1.º a 6.º</div></div></section>
- <p class="vo-intro">Tarjetas con dibujo y palabra, ordenadas por ciclos y por los contenidos de Ciencias de la Naturaleza del Decreto 61/2022 (LOMLOE, Comunidad de Madrid). Toca una tarjeta o sus flechas ‹ › para pasar de una cara a otra: la palabra, su definición (que se puede escuchar), qué es, sus tipos, datos y curiosidades, y una científica (en cada tema puedes elegir cuáles salen); las bolitas de abajo indican en qué cara estás. Si tocas el dibujo, se abre la ficha completa. Las tres bolitas de arriba cambian el nivel de la tarjeta: verde (básico), amarillo (avanzado) y rojo (experto, el más completo). Cada ciclo empieza en uno, pero se puede cambiar. Las palabras relacionadas te llevan de una a otra.</p>
+ <p class="vo-intro">Tarjetas con dibujo y palabra, ordenadas por ciclos y por los contenidos de Ciencias de la Naturaleza del Decreto 61/2022 (LOMLOE, Comunidad de Madrid). Toca una tarjeta o sus flechas ‹ › para pasar de una cara a otra: la palabra, su definición (que se puede escuchar), qué es, sus tipos, datos y curiosidades, y una científica (en cada tema puedes elegir cuáles salen); las bolitas de abajo indican en qué cara estás. Si tocas el dibujo, se abre la ficha completa. Las tres bolitas de arriba cambian el nivel de la tarjeta: verde (aprendiz), amarillo (investigador) y rojo (experto, el más completo). Cada ciclo empieza en uno, pero se puede cambiar. Las palabras relacionadas te llevan de una a otra.</p>
  <input class="vo-busca" id="vo-q" type="search" placeholder="🔎 Busca una palabra: raíz, mamífero, semilla…" aria-label="Buscar una palabra"><div class="vo-res" id="vo-res"></div>
  <div class="vo-barra"><a class="vo-btn" href="#l=planta">🌱 Lámina de la planta</a><a class="vo-btn pri" href="#j=estudiar&t=c1-plantas">🎓 Estudiar</a><a class="vo-btn" href="#j=parejas&t=c1-plantas">🃏 Parejas</a><a class="vo-btn" href="#j=quees&t=c1-animales">❓ ¿Qué es?</a><a class="vo-btn" href="#imprimir">🖨️ Imprimir tarjetas</a></div>
  <nav class="vo-indice" aria-label="Índice por ciclos">${D.ciclos.map(([c,n,cur])=>`<section class="vo-ciclo"><h2>${n}</h2><p class="cur">${cur}</p>${porC(c)}</section>`).join("")}</nav>`;
