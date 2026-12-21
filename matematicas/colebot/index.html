@@ -172,7 +172,17 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .cb-nivcard small{color:#3d4a50}.cb-nivcard:disabled{opacity:.5;cursor:default}
 .cb-lvltit{display:none;font-size:20px;margin:0 0 10px}.cb-modoniv .cb-lvltit{display:block}
 .cb-modoniv #cb-editar,.cb-modoniv #cb-sorpresa,.cb-modoniv .cb-retol{display:none}
-.cb-retol{font:700 15px Texto,sans-serif;display:inline-flex;align-items:center;gap:6px}.cb-retol select{font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px 6px;max-width:min(330px,70vw)}
+.cb-retol[aria-expanded="true"]{background:var(--ink)!important;color:#fff!important}
+.cb-reto [hidden],.cb-reto[hidden]{display:none!important}
+.cb-reto{background:#fff;border-radius:14px;box-shadow:0 0 0 2px var(--ink);padding:10px 14px;margin:0 0 12px;display:grid;gap:8px;font-size:15px}
+.cb-reto .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.cb-reto .fila>b{min-width:130px}
+.cb-reto select{font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:3px 6px}.cb-reto label{display:inline-flex;align-items:center;gap:5px}
+.cb-reto input[type=checkbox]{width:20px;height:20px;accent-color:#1f2a30}
+.cb-reto button{font:700 14px Texto,sans-serif;border:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);border-radius:10px;padding:4px 10px;cursor:pointer}
+.cb-reto button[aria-pressed="true"]{background:var(--ink);color:#fff}
+#r-sel,#r-proh{display:inline-flex;flex-wrap:wrap;gap:6px}#r-sel button,#r-proh button{padding:2px 5px;display:inline-flex;align-items:center;gap:4px}
+#r-sel svg{width:32px;height:32px}#r-proh svg{width:30px;height:30px}
+#r-proh button[aria-pressed="true"]{background:#fde7e7;color:var(--ink);box-shadow:0 0 0 3px #d32f2f}#r-proh button[aria-pressed="true"] svg{opacity:.45}
 #cb-acts{display:none}.cb-modoniv #cb-acts{display:block;margin-top:14px}
 .cb-act{border-top:1.5px dashed #c9c9c9;padding:8px 0}.cb-act p{margin:0 0 6px;font-size:18px}
 .cb-act.activa{background:#fff6cc;border-radius:10px;padding:8px}
@@ -214,6 +224,8 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
   <div class="cb-opc" id="o-col2"><button data-v="tema" aria-pressed="true">Los de la temática</button><button data-v="pastel">Pastel</button><button data-v="hierba">Hierba</button><button data-v="arena">Arena</button><button data-v="mar">Mar</button><button data-v="gris">Gris</button><button data-v="bn">Blanco y negro</button></div>
   <p style="margin:12px 0 6px;font-weight:700">Casillas</p>
   <div class="cb-opc" id="o-cas"><button data-v="ajedrez" aria-pressed="true">Alternas (ajedrez)</button><button data-v="lisas">Todas iguales</button><button data-v="rejilla">Con líneas negras</button><button data-v="sin">Sin líneas</button></div>
+  <p style="margin:12px 0 6px;font-weight:700">Marcar las casillas con colores</p>
+  <div class="cb-opc" id="o-marc"><button data-v="si" aria-pressed="true">Sí (meta azul, coger verde, no tocar rojo)</button><button data-v="no">No</button></div>
   <div class="cb-prev" id="o-prev"></div></div>
  <div class="cb-sec"><h3>Efectos de sonido</h3><div class="cb-opc" id="o-son"><button data-v="si" aria-pressed="true">🔊 Con sonido</button><button data-v="no">🔇 Sin sonido</button></div></div>
  <div class="cb-sec"><h3>Botones avanzados</h3>
@@ -231,9 +243,19 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 </div>
 <div class="cb-pant" id="cb-juego">
  <p class="cb-lvltit" id="cb-lvltit"></p>
- <div class="cb-barra"><button id="cb-volver">← Menú</button><button id="cb-editar" aria-pressed="false">✏️ Editar tablero</button><button id="cb-sorpresa">🎲 Tablero sorpresa</button><label class="cb-retol">🎯 Reto <select id="cb-reto" aria-label="Reto"></select><select id="cb-max" aria-label="Número máximo de órdenes" hidden></select></label><span class="esp"></span>
+ <div class="cb-barra"><button id="cb-volver">← Menú</button><button id="cb-editar" aria-pressed="false">✏️ Editar tablero</button><button id="cb-sorpresa">🎲 Tablero sorpresa</button><button id="cb-retob" class="cb-retol" aria-expanded="false">🎯 Reto</button><span class="esp"></span>
   <label style="font-weight:700;font-size:15px">Velocidad <select id="cb-vel" style="font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:3px"><option value=".8">Lenta</option><option value=".45" selected>Normal</option><option value=".22">Rápida</option></select></label>
   <button id="cb-son" aria-pressed="true" title="Sonido">🔊</button></div>
+ <div class="cb-reto" id="cb-retop" hidden>
+  <div class="fila"><b>Objetivo</b><select id="r-obj"><option value="libre">Sin reto: mover libremente</option><option value="meta">Llegar a la meta</option><option value="coger">Coger objetos</option><option value="evitar">Llegar a la meta sin tocar objetos</option><option value="recorrer">Pasar por todas las casillas</option><option value="ida">Ir a la meta y volver a la salida</option></select>
+   <label id="r-conl"><input type="checkbox" id="r-con" checked> cogiendo objetos</label><button id="r-azar">🎲 Reto al azar</button></div>
+  <div class="fila" id="r-self"><b id="r-selt">¿Cuáles?</b><span id="r-sel"></span><small id="r-selay"></small></div>
+  <div class="fila"><b>No se puede usar</b><span id="r-proh"></span></div>
+  <div class="fila"><b>Además</b><label>Máximo de órdenes <select id="r-max"><option value="0">sin límite</option></select></label>
+   <label>Terminar mirando <select id="r-mira"><option value="-1">hacia donde sea</option><option value="0">hacia arriba ⬆</option><option value="1">a la derecha ➡</option><option value="2">hacia abajo ⬇</option><option value="3">a la izquierda ⬅</option></select></label>
+   <label><input type="checkbox" id="r-norep"> sin pisar dos veces la misma casilla</label><label><input type="checkbox" id="r-bucle"> usando el bucle</label></div>
+  <p class="ayuda" style="margin:4px 0 0">Las casillas se marcan con colores: <span style="color:#1e6fd9;font-weight:700">azul, la meta</span>; <span style="color:#2e9e44;font-weight:700">verde (línea discontinua), lo que hay que coger</span>; <span style="color:#d32f2f;font-weight:700">rojo, lo que no se puede tocar</span>.</p>
+ </div>
  <div class="cb-herr" id="cb-herr"><b>Toca una casilla para poner:</b></div>
  <div class="cb-mesa">
   <div class="cb-tab" id="cb-tab"></div>
@@ -535,8 +557,13 @@ function actividades(){
 let MODOR="esc";try{MODOR=localStorage.getItem("colebot-resp")||"esc"}catch(e){}
 function huecos(a){const b=(a.p.match(/___/g)||[]).length;if(b)return b;if(a.sol)return Math.max(1,norm(a.sol[0]).split(" ").length);return a.n||3}
 function palabrasTablero(){const out=[];for(const f of LVL.c)for(const v of f){if(!v||typeof v!="string"||v.startsWith("d:")||v=="lago"||v=="sancho"||v=="."||v=="")continue;out.push(v.replace(/^[si]:/,""))}return out}
+function despistes(w){const R=[["c","k"],["ca","ka"],["c","s"],["s","c"],["s","z"],["z","s"],["b","v"],["v","b"],["ll","y"],["y","ll"],["ge","je"],["gi","ji"],["j","g"],["h",""],["qu","k"],["rr","r"],["r","rr"],["mp","np"],["mb","nb"],["ñ","n"],["x","s"]];
+ const out=new Set(),l=w.toLowerCase();for(const [a,b] of R){const i=l.indexOf(a);if(i<0)continue;const v=l.slice(0,i)+b+l.slice(i+a.length);if(norm(v)!=norm(l)&&v.length>1)out.add(v)}
+ for(let i=1;i<l.length-1;i++){if("lnstrcp".includes(l[i])&&l[i]!=l[i+1]&&l[i]!=l[i-1]){out.add(l.slice(0,i+1)+l[i]+l.slice(i+1));break}}
+ const a=[...out];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,2)}
 function bancoAct(a){const vis=new Map();const add=w=>{w=w.trim();if(!w)return;const n=norm(w)||w;if(!vis.has(n))vis.set(n,w)};
- palabrasTablero().forEach(add);const may=palabrasTablero().filter(w=>/^[A-ZÁÉÍÓÚÑ¿¡]/.test(w)).length>palabrasTablero().length/2;if(a.sol)a.sol[0].split(/[\s,]+/).filter(w=>norm(w)!="").forEach(w=>add(may?w[0].toUpperCase()+w.slice(1):w));
+ palabrasTablero().forEach(add);const may=palabrasTablero().filter(w=>/^[A-ZÁÉÍÓÚÑ¿¡]/.test(w)).length>palabrasTablero().length/2,enTab=new Set(palabrasTablero().map(norm)),cap=w=>may?w[0].toUpperCase()+w.slice(1):w;
+ if(a.sol)a.sol[0].split(/[\s,]+/).filter(w=>norm(w)!="").forEach(w=>{add(cap(w));if(w.length>=4&&!enTab.has(norm(w)))despistes(w).forEach(x=>add(cap(x)))});
  const l=[...vis.values()];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 function syncAct(caja){const hs=[...caja.querySelectorAll(".cb-h2")];caja.querySelector("input").value=hs.map(h=>h.dataset.w||"").filter(Boolean).join(" ");
  const us=new Set(hs.map(h=>h.dataset.w).filter(Boolean));caja.querySelectorAll(".cb-pal2").forEach(b=>b.classList.toggle("usada",us.has(b.dataset.w)));const r=caja.querySelector(".cb-res");if(r){r.textContent="";r.className="cb-res"}}
@@ -586,13 +613,13 @@ function resultadoNivel(){
  else msg(`Sancho Ruedas no ha llegado ${LVL.nfin}${faltan.length?`, y le falta pasar por ${lista}`:""}. Revisa las órdenes o prueba el paso a paso.`,"mal")}
 
 // ================= menú =================
-const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false,obj:"auto",cond:{},max:8,col2:"tema",cas:"ajedrez"};
+const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false,obj:"auto",cond:{},max:8,col2:"tema",cas:"ajedrez",marc:true};
 function grupo(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
 function pintarTemas(){
  const niv=cfg.modo=="niveles";
- $("o-tema").innerHTML=Object.entries(TEMAS).map(([k,t])=>{const off=niv&&k!="sancho";return `<button data-v="${k}" aria-pressed="${k==cfg.tema}" ${off?"disabled":""}><svg viewBox="0 0 100 100">${D[t.rob]}</svg>${t.n}<small>${CURSO[k]||""}</small></button>`}).join("")+
+ $("o-tema").innerHTML=Object.entries(TEMAS).map(([k,t])=>{const off=niv&&k!="sancho";return `<button data-v="${k}" aria-pressed="${k==cfg.tema}" ${off?"disabled":""}><svg viewBox="0 0 100 100">${D[t.rob]}</svg>${t.n}${niv&&CURSO[k]?`<small>${CURSO[k]}</small>`:""}</button>`}).join("")+
   `<button data-v="mia" aria-pressed="${cfg.tema=="mia"}" ${niv?"disabled":""}>${MIA.rob?`<svg viewBox="0 0 100 100">${ico(MIA.rob)}</svg>`:`<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="14" fill="#fff" stroke="${INK}" stroke-width="4" stroke-dasharray="9 7"/><path d="M50 32V68M32 50H68" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></svg>`}Mi temática<small>Con tus imágenes</small></button>`+
-  PRONTO.map(([f,n,c])=>`<button disabled><img src="personajes/${f}.svg" alt="" style="width:64px;height:64px;object-fit:contain">${n}<small>${c} · pronto</small></button>`).join("")}
+  PRONTO.map(([f,n,c])=>`<button disabled><img src="personajes/${f}.svg" alt="" style="width:64px;height:64px;object-fit:contain">${n}<small>${niv?c:c.replace(/ · \d\.º/,"")} · pronto</small></button>`).join("")}
 pintarTemas();
 grupo("o-tema",v=>{cfg.tema=v;$("o-mia").hidden=v!="mia";if(v=="mia")pintarMia();prevTab()});
 cfg.modo="libre";
@@ -622,10 +649,11 @@ function dibujar(){
  s.push(`<rect x="-6" y="-6" width="${c*S+12}" height="${r*S+12}" rx="14" fill="${LVL?T.borde:estilo().b}"/>`);
  for(let y=0;y<r;y++)for(let x=0;x<c;x++)s.push(LVL?`<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="#fff" stroke="${INK}" stroke-width="4"/>`:casilla(x,y,S));
  if(LVL)LVL.c.forEach((f,y)=>f.forEach((v,x)=>s.push(celdaSVG(v,x,y))));
- const pon=(nom,x,y,extra,cl)=>`<g ${extra||""} transform="translate(${x*S} ${y*S})" pointer-events="none"><g class="${cl||""}">${ico(nom)}</g></g>`;
- if(TAB.meta)s.push(pon(T.meta,TAB.meta.x,TAB.meta.y,"","a-meta"));
- for(const o of EST.objs){const [x,y]=o.split(",").map(Number);const tp=EST.tipo.get(o)||T.obj;s.push(pon(tp,x,y,`data-o="${o}"`,tp=="engranaje"?"a-gira":"a-obj"))}
- if(!LVL)for(const o of EST.obs){const [x,y]=o.split(",").map(Number);s.push(pon(EST.tipo.get(o)||T.obs,x,y,`data-b="${o}"`))}
+ const pon=(nom,x,y,extra,cl,mk)=>`<g ${extra||""} transform="translate(${x*S} ${y*S})" pointer-events="none">${mk||""}<g class="${cl||""}">${ico(nom)}</g></g>`;
+ const MK=!LVL&&cfg.marc,mkR=MK?`<rect class="cb-mk" x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#d32f2f" stroke-width="2.5"/>`:"",mkV=MK?`<rect class="cb-mk" x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#2e9e44" stroke-width="2.5" stroke-dasharray="9 6"/>`:"",mkRd=MK?`<rect class="cb-mk" x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#d32f2f" stroke-width="2.5" stroke-dasharray="9 6"/>`:"",mkA=MK?`<rect class="cb-mk" x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#1e6fd9" stroke-width="2.5"/>`:"";
+ if(TAB.meta)s.push(pon(T.meta,TAB.meta.x,TAB.meta.y,"","a-meta",["meta","evitar","ida"].includes(RR.obj)||LVL?mkA:""));
+ for(const o of EST.objs){const [x,y]=o.split(",").map(Number);const tp=EST.tipo.get(o)||T.obj;const mko=LVL?"":RR.obj=="evitar"?(pedido(o)?mkRd:""):(RR.obj=="coger"||RR.obj=="meta"&&RR.con)&&pedido(o)?mkV:"";s.push(pon(tp,x,y,`data-o="${o}"`,tp=="engranaje"?"a-gira":"a-obj",mko))}
+ if(!LVL)for(const o of EST.obs){const [x,y]=o.split(",").map(Number);s.push(pon(EST.tipo.get(o)||T.obs,x,y,`data-b="${o}"`,"",mkR))}
  if(T.noRota){const m=espejo();s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px)"><g class="cb-cuerpo"><g id="cb-flip" style="transform:scaleX(${m})"><g transform="translate(-50 -50)">${ico(T.rob)}</g></g></g><g transform="translate(30 30)"><g id="cb-flecha" style="transform:rotate(${EST.rot}deg)"><circle r="15" fill="#f2c230" stroke="${INK}" stroke-width="3"/><path d="M0 -9L8 3H3V9H-3V3H-8Z" fill="${INK}"/></g></g></g></svg>`)}
  else s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px) rotate(${EST.rot}deg)"><g class="cb-cuerpo"><g transform="translate(-50 -50)">${ico(T.rob)}<g id="cb-carga">${cargaSVG()}</g></g></g></g></svg>`);
  $("cb-tab").innerHTML=s.join("");if(LVL)dibujarMarcas();
@@ -653,8 +681,8 @@ const SON={paso:()=>pitido(660,.12),giro:()=>pitido(520,.1,"triangle"),choque:()
 // ================= paleta =================
 function comandos(){
  let m=cfg.fle=="mueven"?["up","right","down","left"]:["fwd","back","tl","tr"];
- if(!LVL){const C=cfg.cond;if(C.sinIzq)m=m.filter(c=>c!="left"&&c!="tl");if(C.sinDer)m=m.filter(c=>c!="right"&&c!="tr");if(C.atras)m=m.filter(c=>c!="fwd"&&c!="up")}
- if(cfg.acc!="no")m.push(cfg.acc);if(cfg.bucle)m.push("bucle");return m}
+ if(!LVL)m=m.filter(c=>!RR.proh.includes(c));
+ if(cfg.acc!="no")m.push(cfg.acc);if(cfg.bucle||(!LVL&&RR.bucle))m.push("bucle");return m}
 function paleta(){
  $("cb-pal").innerHTML=`<span class="tit">Órdenes: toca o arrastra</span>`+comandos().map(c=>`<button class="cb-btn ${CLASE(c)}" data-c="${c}" aria-label="${NOMBRE[c]}" title="${NOMBRE[c]}">${ICO[c]}</button>`).join("");
 }
@@ -664,7 +692,7 @@ function vista(){
  const pinta=lista=>lista.map(n=>n.c=="bucle"?`<div class="cb-loop${destino==n?" sel":""}" data-id="${ids.get(n)}"><div class="cb-loophead" data-id="${ids.get(n)}">${ICO.bucle}<button class="cb-veces" data-id="${ids.get(n)}" aria-label="Número de veces">×${n.n}</button></div><div class="cb-inner" data-id="${ids.get(n)}">${pinta(n.cuerpo)}</div></div>`:`<div class="cb-chip ${CLASE(n.c)}" data-id="${ids.get(n)}" aria-label="${NOMBRE[n.c]}">${ICO[n.c]}</div>`).join("");
  numerar(SEQ);
  const el=$("cb-seq");el.innerHTML=pinta(SEQ);el.classList.toggle("vacia",!SEQ.length);
- const tot=aplanar(SEQ).length;$("cb-cuenta").textContent=`Línea de órdenes · ${tot} ${tot==1?"paso":"pasos"}`+(!LVL&&cfg.cond.max?` · ${contar(SEQ)} de ${cfg.max} órdenes`:"");
+ const tot=aplanar(SEQ).length;$("cb-cuenta").textContent=`Línea de órdenes · ${tot} ${tot==1?"paso":"pasos"}`+(!LVL&&RR.max?` · ${contar(SEQ)} de ${RR.max} órdenes`:"");
 }
 let ids=new Map(),porId=new Map(),cont=0;
 function numerar(l){for(const n of l){if(!ids.has(n)){ids.set(n,++cont);porId.set(cont,n)}if(n.cuerpo)numerar(n.cuerpo)}}
@@ -755,41 +783,48 @@ async function ejecutar(n){
   if(c=="saltar"){const g=document.querySelector("#cb-rob .cb-cuerpo");if(g&&g.animate)g.animate([{transform:"scale(1)",filter:"none"},{transform:"scale(1.35)",filter:"drop-shadow(0 18px 6px rgba(0,0,0,.35))"},{transform:"scale(1)",filter:"none"}],{duration:dur,easing:"ease-in-out"})}
   await espera(FLUJO.b&&c!="saltar"?dur-25:dur);
   if(!LVL){const K2=k(EST.x,EST.y);
-   if(cfg.obj=="evitar"&&EST.objs.has(K2)){SON.choque();const g=document.querySelector(`[data-o="${K2}"] g`);if(g&&g.animate)g.animate([{transform:"rotate(0)"},{transform:"rotate(-10deg)"},{transform:"rotate(10deg)"},{transform:"rotate(0)"}],{duration:350});return `¡Oh, no! ${T.quien||"Colebot"} ha tocado ${NOMS[EST.tipo.get(K2)]||"un objeto"}.`}
-   if(cfg.cond.norep&&EST.pis.has(K2)){SON.choque();return "¡Ya habías pasado por esta casilla!"}
+   if(K2==(TAB.meta&&k(TAB.meta.x,TAB.meta.y)))EST.fueMeta=true;
+   if(RR.obj=="evitar"&&EST.objs.has(K2)&&pedido(K2)){SON.choque();const g=document.querySelector(`[data-o="${K2}"] g`);if(g&&g.animate)g.animate([{transform:"rotate(0)"},{transform:"rotate(-10deg)"},{transform:"rotate(10deg)"},{transform:"rotate(0)"}],{duration:350});return `¡Oh, no! ${T.quien||"Colebot"} ha tocado ${NOMS[EST.tipo.get(K2)]||"un objeto"}.`}
+   if(RR.norep&&EST.pis.has(K2)){SON.choque();return "¡Ya habías pasado por esta casilla!"}
    EST.pis.add(K2)}
-  if(cfg.acc!="coger"&&cfg.obj!="evitar")recoger();
+  if(cfg.acc!="coger"&&(LVL||RR.obj!="evitar"))recoger();
   llegadaNivel();
   return true}
  if(c=="coger"){if(EST.objs.has(k(EST.x,EST.y))){recoger();await espera(vel*.6);return true}await choque();return "Aquí no hay nada que coger."}
  return true}
-function recoger(){const o=k(EST.x,EST.y);if(EST.objs.has(o)){EST.objs.delete(o);SON.coger();const g=document.querySelector(`[data-o="${o}"] g`);if(g&&g.animate){g.style.animation="none";g.animate([{transform:"scale(1)",opacity:1},{transform:"scale(1.5) translateY(-10px)",opacity:1,offset:.4},{transform:"scale(.2) translateY(-30px)",opacity:0}],{duration:600,fill:"forwards",easing:"ease-out"})}chispas(EST.x,EST.y,["#f2c230","#fff3a8","#ef9a55"],12)}}
+function recoger(){const o=k(EST.x,EST.y);if(EST.objs.has(o)){EST.objs.delete(o);SON.coger();const mk=document.querySelector(`[data-o="${o}"] .cb-mk`);if(mk)mk.remove();const g=document.querySelector(`[data-o="${o}"] g`);if(g&&g.animate){g.style.animation="none";g.animate([{transform:"scale(1)",opacity:1},{transform:"scale(1.5) translateY(-10px)",opacity:1,offset:.4},{transform:"scale(.2) translateY(-30px)",opacity:0}],{duration:600,fill:"forwards",easing:"ease-out"})}chispas(EST.x,EST.y,["#f2c230","#fff3a8","#ef9a55"],12)}}
+function pedido(o){const t=(EST&&EST.tipo&&EST.tipo.get(o))||(TAB.tipo&&TAB.tipo.get(o))||T.obj;return !RR.sel.length||RR.sel.includes(t)}
+function nomTipos(){const ts=RR.sel.length?RR.sel:null;if(!ts)return null;return ts.map(t=>(NOMS[t]||t).replace(/^(un|una|el|la) /,"")).map(n=>n.endsWith("z")?n.slice(0,-1)+"ces":/[aeiou]$/.test(n)?n+"s":n+"es")}
+function lista(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1]}
 function resultado(){
  if(LVL){resultadoNivel();return}
- const X=TX(),q=T.quien||"Colebot",enMeta=TAB.meta&&EST.x==TAB.meta.x&&EST.y==TAB.meta.y,falta=EST.objs.size,n=contar(SEQ);
- const gana=t=>{SON.bien();fiesta();msg(`🎉 ¡Muy bien! ${t}. <small>Lo has hecho con ${n} ${n==1?"orden":"órdenes"}${cfg.cond.max?` (máximo ${cfg.max})`:""}.</small>`,"bien")};
- const noMeta=()=>msg(TAB.meta?`${q} no ha llegado a ${X.meta}. Revisa las órdenes o prueba el paso a paso.`:"Coloca la meta con «Editar tablero».","mal");
- const o=cfg.obj;
- if(o=="libre"){msg(`¡Hecho! ${q} ha hecho ${n} ${n==1?"orden":"órdenes"}. <small>Elige un reto si quieres comprobar algo.</small>`);return}
- if(o=="meta"){enMeta?gana(`${q} ha llegado a ${X.meta}`):noMeta();return}
- if(o=="evitar"){enMeta?gana(`${q} ha llegado a ${X.meta} sin tocar ${X.objA}`):noMeta();return}
- if(o=="coger"){if(!TAB.objs.size){msg("Pon algún objeto con «Editar tablero».","mal");return}
-  !falta?gana(`${q} ha cogido ${X.todos}`):msg(`Te ${falta==1?"falta":"faltan"} ${falta} ${falta==1?X.obj1:X.obj} por ${cfg.acc=="coger"?"coger":"recoger"}.`,"mal");return}
- if(o=="recorrer"){const lib=cfg.cols*cfg.rows-EST.obs.size,f=lib-EST.pis.size;
-  f<=0?gana(`${q} ha pasado por todas las casillas`):msg(`Te ${f==1?"falta":"faltan"} ${f} ${f==1?"casilla":"casillas"} por recorrer.`,"mal");return}
- if(enMeta&&!falta){gana(`${q} ha llegado a ${X.meta}${TAB.objs.size?` con ${X.todos}`:""}`);return}
- if(enMeta)msg(`Has llegado a ${X.meta}, pero te ${falta==1?"falta":"faltan"} ${falta} ${falta==1?X.obj1:X.obj} por ${cfg.acc=="coger"?"coger":"recoger"}.`,"mal");
- else noMeta()}
+ const X=TX(),q=T.quien||"Colebot",enMeta=TAB.meta&&EST.x==TAB.meta.x&&EST.y==TAB.meta.y,n=contar(SEQ),o=RR.obj;
+ const faltan=[...EST.objs].filter(pedido).length,mal=t=>msg(t,"mal");
+ const gana=t=>{SON.bien();fiesta();msg(`🎉 ¡Muy bien! ${t}. <small>Lo has hecho con ${n} ${n==1?"orden":"órdenes"}${RR.max?` (máximo ${RR.max})`:""}.</small>`,"bien")};
+ if(o=="libre"){msg(`¡Hecho! ${q} ha hecho ${n} ${n==1?"orden":"órdenes"}. <small>Si quieres comprobar algo, elige un reto en «🎯 Reto».</small>`);return}
+ if(RR.bucle&&!SEQ.some(x=>x.c=="bucle")){mal("Tienes que usar al menos un bucle «Repetir».");return}
+ const sinMeta=()=>mal(TAB.meta?`${q} no ha llegado a ${X.meta}. Revisa las órdenes o prueba el paso a paso.`:"Coloca la meta con «Editar tablero».");
+ const faltaTxt=()=>`te ${faltan==1?"falta":"faltan"} ${faltan} ${faltan==1?"objeto":"objetos"} por ${cfg.acc=="coger"?"coger":"recoger"} (los de línea verde).`;
+ let ok=false,t="";
+ if(o=="meta"){if(!enMeta){sinMeta();return}if(RR.con&&faltan){mal("Has llegado, pero "+faltaTxt());return}ok=true;t=`${q} ha llegado a ${X.meta}${RR.con&&TAB.objs.size?" con todo lo que tenía que coger":""}`}
+ else if(o=="evitar"){if(!enMeta){sinMeta();return}ok=true;t=`${q} ha llegado a ${X.meta} sin tocar lo prohibido`}
+ else if(o=="coger"){if(!TAB.objs.size){mal("Pon algún objeto con «Editar tablero».");return}if(faltan){mal(faltaTxt()[0].toUpperCase()+faltaTxt().slice(1));return}ok=true;t=`${q} lo ha cogido todo`}
+ else if(o=="recorrer"){const lib=cfg.cols*cfg.rows-EST.obs.size,f=lib-EST.pis.size;if(f>0){mal(`Te ${f==1?"falta":"faltan"} ${f} ${f==1?"casilla":"casillas"} por recorrer.`);return}ok=true;t=`${q} ha pasado por todas las casillas`}
+ else if(o=="ida"){if(!EST.fueMeta){sinMeta();return}if(EST.x!=TAB.robot.x||EST.y!=TAB.robot.y){mal(`${q} ha llegado a ${X.meta}, pero no ha vuelto a la salida.`);return}ok=true;t=`${q} ha ido a ${X.meta} y ha vuelto`}
+ if(ok&&RR.mira>=0&&EST.d!=RR.mira){mal(`¡Casi! Pero ${q} tiene que terminar mirando ${["hacia arriba","a la derecha","hacia abajo","a la izquierda"][RR.mira]}.`);return}
+ gana(t)}
 function retoTexto(){
- const X=TX(),q=T.quien||"Colebot",o=cfg.obj,ob=TAB.obs.size?` sin chocar con ${X.obsA}`:"";let t;
+ const X=TX(),q=T.quien||"Colebot",o=RR.obj,nt=nomTipos(),ob=TAB.obs.size?` sin chocar con ${X.obsA}`:"";let t;
+ const objsT=nt?("las cosas de "+lista(nt)).replace("las cosas de ","")||"":"todos los objetos";
  if(o=="libre")return `Juego libre: mueve a ${q} por el tablero como quieras.`;
- if(o=="coger")t=TAB.objs.size?`${q} tiene que ${cfg.acc=="coger"?"coger":"recoger"} ${X.todos}${ob}.`:"Pon algún objeto con «Editar tablero».";
+ if(o=="coger")t=TAB.objs.size?`${q} tiene que ${cfg.acc=="coger"?"coger":"recoger"} ${nt?"los objetos marcados en verde ("+lista(nt)+")":"todos los objetos"}${ob}.`:"Pon algún objeto con «Editar tablero».";
  else if(o=="recorrer")t=`${q} tiene que pasar por todas las casillas${ob}.`;
  else if(!TAB.meta)t="Coloca la meta con «Editar tablero».";
- else if(o=="meta")t=`Lleva a ${q} hasta ${X.meta}${ob}.`;
- else if(o=="evitar")t=`Lleva a ${q} hasta ${X.meta} sin tocar ${X.objA}${TAB.obs.size?` ni chocar con ${X.obsA}`:""}.`;
- else t=`Lleva a ${q} hasta ${X.meta}${TAB.objs.size?` ${cfg.acc=="coger"?"cogiendo":"pasando por"} ${X.todos}`:""}${ob}.`;
- const C=cfg.cond,cs=[C.sinIzq&&"sin girar a la izquierda",C.sinDer&&"sin girar a la derecha",C.atras&&"solo marcha atrás",C.norep&&"sin pisar dos veces la misma casilla",C.max&&`con ${cfg.max} órdenes como máximo`].filter(Boolean);
+ else if(o=="meta")t=`Lleva a ${q} hasta ${X.meta}${RR.con&&TAB.objs.size?` ${cfg.acc=="coger"?"cogiendo":"pasando por"} ${nt?"los objetos marcados en verde ("+lista(nt)+")":"todos los objetos"}`:""}${ob}.`;
+ else if(o=="evitar")t=`Lleva a ${q} hasta ${X.meta} sin tocar ${nt?lista(nt):"ningún objeto"}${TAB.obs.size?` ni chocar con ${X.obsA}`:""}.`;
+ else if(o=="ida")t=`${q} tiene que ir hasta ${X.meta} y volver a la salida${ob}.`;
+ const FL={up:"⬆",right:"➡",down:"⬇",left:"⬅",fwd:"adelante",back:"atrás",tl:"girar a la izquierda",tr:"girar a la derecha"};
+ const cs=[RR.proh.length&&`sin usar ${lista(RR.proh.map(c=>FL[c]||c))}`,RR.norep&&"sin pisar dos veces la misma casilla",RR.max&&`con ${RR.max} órdenes como máximo`,RR.mira>=0&&`terminando ${["hacia arriba","hacia la derecha","hacia abajo","hacia la izquierda"][RR.mira]}`,RR.bucle&&"usando el bucle"].filter(Boolean);
  if(RETO=="azar")t="🎲 Reto al azar: "+t;
  return t+(cs.length?`<br><small>Condiciones: ${cs.join(", ")}.</small>`:"")}
 function marcar(i,cl){document.querySelectorAll(".cb-chip.act,.cb-loop.act").forEach(c=>c.classList.remove("act"));if(i<0){document.querySelectorAll(".cb-chip.hecha").forEach(c=>c.classList.remove("hecha"));return}const n=PLANO[i];const el=document.querySelector(`.cb-chip[data-id="${ids.get(n)}"]`);if(el){el.classList.remove("hecha");el.classList.add(cl||"act");const lp=el.closest(".cb-loop");if(lp)lp.classList.add("act")}}
@@ -797,7 +832,7 @@ function hecha(i){const n=PLANO[i];const el=document.querySelector(`.cb-chip[dat
 function reiniciar(){corriendo=false;pasoIdx=-1;copiaEstado();document.querySelectorAll(".cb-chip").forEach(c=>c.classList.remove("act","err","hecha"));document.querySelectorAll(".cb-loop.act").forEach(c=>c.classList.remove("act"));dibujar();
  if(LVL){msg(LVL.reto);return}
  msg(retoTexto())}
-function excede(){if(LVL||!cfg.cond.max)return false;const n=contar(SEQ);if(n<=cfg.max)return false;msg(`Has usado ${n} órdenes y el máximo es ${cfg.max}. ¡Intenta ahorrar alguna! <small>Pista: el bucle «Repetir» ayuda.</small>`,"mal");return true}
+function excede(){if(LVL||!RR.max)return false;const n=contar(SEQ);if(n<=RR.max)return false;msg(`Has usado ${n} órdenes y el máximo es ${RR.max}. ¡Intenta ahorrar alguna! <small>Pista: el bucle «Repetir» ayuda.</small>`,"mal");return true}
 async function todo(){
  if(corriendo)return;if(editando)alternarEdicion();
  PLANO=aplanar(SEQ);if(!PLANO.length){msg("Primero pon alguna orden en la línea.","mal");return}
@@ -841,7 +876,7 @@ $("cb-tab").addEventListener("click",e=>{
  else if(herr=="obj"){const ya=TAB.objs.has(K)&&TAB.tipo.get(K)==varObj;limpia();if(!ya){TAB.objs.add(K);TAB.tipo.set(K,varObj)}}
  else if(herr=="obs"){const ya=TAB.obs.has(K)&&TAB.tipo.get(K)==varObs;limpia();if(!ya){TAB.obs.add(K);TAB.tipo.set(K,varObs)}}
  else if(herr=="goma")limpia();
- copiaEstado();dibujar();
+ copiaEstado();dibujar();if(!$("cb-retop").hidden)pintarReto();
 });
 // tablero sorpresa con solución garantizada
 function sorpresa(){
@@ -855,47 +890,89 @@ function sorpresa(){
   const nObs=o=="recorrer"?(N<=9?0:Math.round(N*.08)):N<=9?1:Math.round(N*(.12+Math.random()*.1)),nObj=o=="recorrer"||o=="meta"&&Math.random()<.5?0:o=="evitar"?(N<=9?1:Math.min(5,2+Math.floor(N/10))):N<=9?1:Math.min(3,1+Math.floor(N/12));
   const obs=new Set(libres.splice(0,nObs).map(([x,y])=>k(x,y))),objs=new Set(libres.splice(0,nObj).map(([x,y])=>k(x,y)));
   // ¿se puede llegar a todo?
-  const vis=new Set([k(rx,ry)]),cola=[[rx,ry]];
+  const d0=cfg.fle=="mueven"?0:[0,1,2,3][Math.floor(Math.random()*4)];
   const bloq=K=>obs.has(K)||(o=="evitar"&&objs.has(K));
-  while(cola.length){const [x,y]=cola.shift();for(let d=0;d<4;d++){const nx=x+DX[d],ny=y+DY[d],K=k(nx,ny);if(dentro(nx,ny)&&!bloq(K)&&!vis.has(K)){vis.add(K);cola.push([nx,ny])}}}
+  const vis=celdas(alcance(rx,ry,d0,bloq));
+  if(RR.obj=="ida"){const v2=alcance(mx,my,0,bloq),v3=alcance(mx,my,1,bloq),v4=alcance(mx,my,2,bloq),v5=alcance(mx,my,3,bloq);const vuelta=[v2,v3,v4,v5].some(v=>celdas(v).has(k(rx,ry)));if(!vuelta)continue}
   if(!sinMeta&&!vis.has(k(mx,my)))continue;
   if(o!="evitar"&&[...objs].some(q=>!vis.has(q)))continue;
   if(o=="recorrer"&&vis.size<N-nObs)continue;
   if(o=="coger"&&!objs.size)continue;
   const tipo=new Map(),az=a=>a[Math.floor(Math.random()*a.length)];
-  for(const q of objs)tipo.set(q,az(T.objs||[T.obj]));for(const q of obs)tipo.set(q,az(T.obss||[T.obs]));
-  TAB={robot:{x:rx,y:ry,d:[0,1,2,3][Math.floor(Math.random()*4)]},meta:sinMeta?null:{x:mx,y:my},objs,obs,tipo};
-  if(cfg.fle=="mueven")TAB.robot.d=0;
+  {let i=0;const sel=RR.sel.filter(t=>(T.objs||[]).includes(t));for(const q of objs){tipo.set(q,i<sel.length?sel[i]:az(T.objs||[T.obj]));i++}}for(const q of obs)tipo.set(q,az(T.obss||[T.obs]));
+  TAB={robot:{x:rx,y:ry,d:d0},meta:sinMeta?null:{x:mx,y:my},objs,obs,tipo};
   reiniciar();return}
  tableroInicial();reiniciar()}
-$("cb-sorpresa").onclick=()=>{if(corriendo)return;if(RETO=="azar")aplicaReto("azar",true);else sorpresa()};
+$("cb-sorpresa").onclick=()=>{if(corriendo)return;if(RETO=="azar")retoAzar();else{sorpresa();pintarReto()}};
 function ponSonido(v){sonido=v;$("cb-son").setAttribute("aria-pressed",sonido);$("cb-son").textContent=sonido?"🔊":"🔇";$("o-son").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v=="si")==sonido));guardaPref()}
 $("cb-son").onclick=()=>ponSonido(!sonido);
 
 // ================= retos =================
-const RETOS=[["libre","Sin reto (mover libremente)"],["azar","🎲 Al azar"],["auto","Llegar a la meta (cogiendo los objetos)"],["meta","Solo llegar a la meta"],["coger","Coger todos los objetos"],["evitar","Llegar a la meta sin tocar los objetos"],["recorrer","Pasar por todas las casillas"],
- ["auto+sinIzq","Llegar a la meta sin girar a la izquierda"],["auto+sinDer","Llegar a la meta sin girar a la derecha"],["auto+atras","Llegar a la meta solo marcha atrás"],["auto+norep","Llegar a la meta sin pisar dos veces la misma casilla"],["auto+max","Llegar a la meta con pocas órdenes"],["coger+max","Coger todos los objetos con pocas órdenes"]];
-$("cb-reto").innerHTML=RETOS.map(([v,n])=>`<option value="${v}" ${v=="auto"?"selected":""}>${n}</option>`).join("");
-$("cb-max").innerHTML=[3,4,5,6,7,8,9,10,12,14,16,20].map(n=>`<option value="${n}" ${n==8?"selected":""}>máx. ${n}</option>`).join("");
-let RETO="auto",RETOAZAR="",FLE0=null;
-function aplicaReto(v,nuevo){
- if(FLE0){cfg.fle=FLE0;FLE0=null;marca("o-fle",cfg.fle);$("o-fle-ayuda").textContent=AYF[cfg.fle]}
- RETO=v;let r=v;if(v=="azar"){const op=RETOS.map(x=>x[0]).filter(x=>x!="libre"&&x!="azar"&&!(x.endsWith("atras")&&cfg.fle=="mueven"));r=op[Math.floor(Math.random()*op.length)];RETOAZAR=r}
- const [o,c]=r.split("+");cfg.obj=o;cfg.cond={};if(c)cfg.cond[c]=true;$("cb-max").hidden=c!="max";
- if(c=="atras"&&cfg.fle=="mueven"){FLE0="mueven";cfg.fle="giran";marca("o-fle","giran");$("o-fle-ayuda").textContent=AYF.giran}
+let RR={obj:"meta",con:true,sel:[],proh:[],max:0,mira:-1,norep:false,bucle:false},RETO="",FLE0=null;
+$("r-max").innerHTML+=[3,4,5,6,7,8,9,10,12,14,16,20].map(n=>`<option value="${n}">${n}</option>`).join("");
+function tiposEnTablero(){const s=new Set();for(const o of TAB.objs)s.add((TAB.tipo&&TAB.tipo.get(o))||T.obj);return [...s]}
+function pintarReto(){
+ $("r-obj").value=RR.obj;$("r-con").checked=RR.con;$("r-conl").hidden=RR.obj!="meta";
+ const usaSel=RR.obj=="coger"||RR.obj=="evitar"||RR.obj=="meta"&&RR.con;$("r-self").hidden=!usaSel;
+ $("r-selt").textContent=RR.obj=="evitar"?"¿Cuáles no?":"¿Cuáles?";
+ const ts=tiposEnTablero();RR.sel=RR.sel.filter(t=>ts.includes(t));
+ $("r-sel").innerHTML=`<button data-t="" aria-pressed="${!RR.sel.length}">Todos</button>`+ts.map(t=>`<button data-t="${t}" aria-pressed="${RR.sel.includes(t)}" title="${(NOMS[t]||t).replace(/^(un|una|el|la) /,"")}"><svg viewBox="0 0 100 100">${ico(t)}</svg></button>`).join("");
+ $("r-selay").textContent=ts.length?"":"(pon objetos con «Editar tablero»)";
+ const base=cfg.fle=="mueven"?["up","right","down","left"]:["fwd","back","tl","tr"];RR.proh=RR.proh.filter(c=>base.includes(c));
+ $("r-proh").innerHTML=base.map(c=>`<button data-c="${c}" aria-pressed="${RR.proh.includes(c)}" title="${NOMBRE[c]}">${ICO[c]}</button>`).join("");
+ $("r-max").value=RR.max;$("r-mira").value=RR.mira;$("r-norep").checked=RR.norep;$("r-bucle").checked=RR.bucle}
+function aplicaReto(nuevo){
+ cfg.obj=RR.obj=="coger"?"coger":RR.obj=="evitar"?"evitar":RR.obj=="recorrer"?"recorrer":RR.obj=="meta"&&RR.con?"auto":"meta";
  paleta();vista();
- const necesita=(o=="coger"||o=="evitar")&&!TAB.objs.size||(["auto","meta","evitar"].includes(o)&&!TAB.meta);
- if(nuevo||necesita)sorpresa();else reiniciar()}
-$("cb-reto").onchange=()=>{if(corriendo){$("cb-reto").value=RETO;return}aplicaReto($("cb-reto").value)};
-$("cb-max").onchange=()=>{cfg.max=+$("cb-max").value;vista();reiniciar()};
+ const o=RR.obj,necesita=(o=="coger"||o=="evitar")&&!TAB.objs.size||(["meta","evitar","ida"].includes(o)&&!TAB.meta);
+ if(nuevo||necesita)sorpresa();else reiniciar();pintarReto()}
+function retoAzar(){
+ const az=a=>a[Math.floor(Math.random()*a.length)];
+ const o=az(["meta","meta","coger","evitar","recorrer","ida"]);
+ RR={obj:o,con:Math.random()<.6,sel:[],proh:[],max:0,mira:-1,norep:false,bucle:false};
+ const base=cfg.fle=="mueven"?["up","right","down","left"]:["fwd","back","tl","tr"];
+ const extra=az(["nada","proh","proh","mira","norep","max"]);
+ if(extra=="proh")RR.proh=[az(cfg.fle=="mueven"?base:["tl","tr","back"])];
+ if(extra=="mira"&&cfg.fle=="giran")RR.mira=Math.floor(Math.random()*4);
+ if(extra=="norep"&&o!="ida")RR.norep=true;
+ RETO="azar";FALTASEL=Math.random()<.5;aplicaReto(true);
+ if(FALTASEL&&(o=="coger"||o=="evitar"||o=="meta"&&RR.con)){const ts=tiposEnTablero();if(ts.length>1){RR.sel=[az(ts)];reiniciar();pintarReto()}}
+ if(extra=="max"){RR.max=Math.max(4,Math.min(20,minimoOrdenes()+1));vista();reiniciar();pintarReto()}}
+let FALTASEL=false;
+function cambia(){RETO="";aplicaReto(false)}
+$("cb-retob").onclick=()=>{const p=$("cb-retop");p.hidden=!p.hidden;$("cb-retob").setAttribute("aria-expanded",!p.hidden);if(!p.hidden)pintarReto()};
+$("r-obj").onchange=()=>{if(corriendo)return;RR.obj=$("r-obj").value;RR.sel=[];if(RR.obj=="ida"&&RR.norep)RR.norep=false;cambia()};
+$("r-con").onchange=()=>{RR.con=$("r-con").checked;cambia()};
+$("r-sel").onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t;if(!t)RR.sel=[];else RR.sel=RR.sel.includes(t)?RR.sel.filter(x=>x!=t):[...RR.sel,t];RETO="";reiniciar();pintarReto()};
+$("r-proh").onclick=e=>{const b=e.target.closest("button");if(!b||corriendo)return;const c=b.dataset.c;
+ if(RR.proh.includes(c))RR.proh=RR.proh.filter(x=>x!=c);else{const base=cfg.fle=="mueven"?["up","right","down","left"]:["fwd","back","tl","tr"];if(RR.proh.length>=base.length-1){msg("Tiene que quedar al menos una flecha.","mal");return}RR.proh=[...RR.proh,c]}
+ RETO="";paleta();vista();reiniciar();pintarReto()};
+$("r-max").onchange=()=>{RR.max=+$("r-max").value;RETO="";vista();reiniciar()};
+$("r-mira").onchange=()=>{RR.mira=+$("r-mira").value;RETO="";reiniciar()};
+$("r-norep").onchange=()=>{RR.norep=$("r-norep").checked;RETO="";reiniciar()};
+$("r-bucle").onchange=()=>{RR.bucle=$("r-bucle").checked;RETO="";paleta();vista();reiniciar()};
+$("r-azar").onclick=()=>{if(corriendo)return;retoAzar()};
+// recorrido con las flechas permitidas (para tableros con solución)
+function pasosPermitidos(){const m=comandos().filter(c=>["up","right","down","left","fwd","back","tl","tr"].includes(c));return m}
+function alcance(x0,y0,d0,bloq){
+ const M=pasosPermitidos(),vis=new Map(),cola=[[x0,y0,d0,0]];vis.set(x0+","+y0+","+d0,0);
+ while(cola.length){const [x,y,d,n]=cola.shift();
+  for(const c of M){let nx=x,ny=y,nd=d;
+   if(["up","right","down","left"].includes(c)){nd=["up","right","down","left"].indexOf(c);nx=x+DX[nd];ny=y+DY[nd]}
+   else if(c=="fwd"){nx=x+DX[d];ny=y+DY[d]}else if(c=="back"){nx=x-DX[d];ny=y-DY[d]}else if(c=="tl")nd=(d+3)%4;else if(c=="tr")nd=(d+1)%4;
+   if(!dentro(nx,ny)||bloq(k(nx,ny)))continue;const K=nx+","+ny+","+nd;if(vis.has(K))continue;vis.set(K,n+1);cola.push([nx,ny,nd,n+1])}}
+ return vis}
+function celdas(vis){const s=new Set();for(const K of vis.keys())s.add(K.split(",").slice(0,2).join(","));return s}
+function minimoOrdenes(){if(!TAB.meta)return 8;const bloq=K=>TAB.obs.has(K);const v=alcance(TAB.robot.x,TAB.robot.y,TAB.robot.d,bloq);let m=99;for(const [K,n] of v){const [x,y]=K.split(",");if(+x==TAB.meta.x&&+y==TAB.meta.y)m=Math.min(m,n)}return m==99?8:m*(RR.obj=="ida"?2:1)+(TAB.objs.size&&RR.con&&RR.obj=="meta"?TAB.objs.size*2:0)}
 // ================= preferencias del menú =================
-function guardaPref(){try{localStorage.setItem("colebot-pref",JSON.stringify({son:sonido,col2:cfg.col2,cas:cfg.cas}))}catch(e){}}
+function guardaPref(){try{localStorage.setItem("colebot-pref",JSON.stringify({son:sonido,col2:cfg.col2,cas:cfg.cas,marc:cfg.marc}))}catch(e){}}
 function marca(id,v){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v))}
 grupo("o-son",v=>ponSonido(v=="si"));
 grupo("o-col2",v=>{cfg.col2=v;guardaPref();prevTab()});
 grupo("o-cas",v=>{cfg.cas=v;guardaPref();prevTab()});
+grupo("o-marc",v=>{cfg.marc=v=="si";guardaPref()});
 function prevTab(){const t=cfg.tema=="mia"?temaMia():TEMAS[cfg.tema]||TEMAS.robots;const T0=T;T=t;let h=`<svg viewBox="-6 -6 312 312" role="img" aria-label="Vista previa del tablero"><rect x="-6" y="-6" width="312" height="312" rx="14" fill="${estilo().b}"/>`;for(let y=0;y<3;y++)for(let x=0;x<3;x++)h+=casilla(x,y,100).replace('class="cb-tile" ',"");T=T0;$("o-prev").innerHTML=h+"</svg>"}
-try{const p=JSON.parse(localStorage.getItem("colebot-pref")||"null");if(p){if(p.col2&&(p.col2=="tema"||PALT[p.col2])){cfg.col2=p.col2;marca("o-col2",p.col2)}if(p.cas){cfg.cas=p.cas;marca("o-cas",p.cas)}if(p.son===false)ponSonido(false)}}catch(e){}
+try{const p=JSON.parse(localStorage.getItem("colebot-pref")||"null");if(p){if(p.col2&&(p.col2=="tema"||PALT[p.col2])){cfg.col2=p.col2;marca("o-col2",p.col2)}if(p.cas){cfg.cas=p.cas;marca("o-cas",p.cas)}if(p.son===false)ponSonido(false);if(p.marc===false){cfg.marc=false;marca("o-marc","no")}}}catch(e){}
 prevTab();
 // ================= mi temática =================
 const MIAF=[["rob","Personaje",false],["meta","Meta",false],["objs","Objetos",true],["obss","Obstáculos",true]];
@@ -940,7 +1017,7 @@ $("cb-jugar").onclick=()=>{
  LVL=null;FLE0=null;document.body.classList.remove("cb-modoniv");
  if($("o-tam").querySelector('[aria-pressed="true"]').dataset.v=="otro")leerOtro();
  T=cfg.tema=="mia"?temaMia():TEMAS[cfg.tema];if(!T.objs)T.objs=[T.obj];if(!T.obss)T.obss=[T.obs];SEQ=[];destino=null;ids=new Map();porId=new Map();
- tableroInicial();copiaEstado();aplicaReto($("cb-reto").value);
+ FLE0=null;tableroInicial();copiaEstado();aplicaReto(false);$("cb-retop").hidden=true;$("cb-retob").setAttribute("aria-expanded",false);
  paleta();vista();editando=false;$("cb-herr").classList.remove("on");$("cb-editar").setAttribute("aria-pressed",false);
  $("cb-menu").classList.remove("on");$("cb-juego").classList.add("on");reiniciar();
  $("cb-juego").scrollIntoView({behavior:"smooth",block:"start"})};
