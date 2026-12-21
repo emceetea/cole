@@ -213,7 +213,9 @@ mark.vo-k{background:linear-gradient(transparent 55%,#ffe27a 55%);color:inherit;
 @keyframes vo-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}@keyframes vo-pum{to{transform:scale(1.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.vo-globos .globo{animation:none}}
 .vo-metro{display:flex;gap:0;overflow-x:auto;padding:30px 6px 6px;position:relative;margin:6px 0}.vo-metro .est{flex:1 0 74px;display:flex;flex-direction:column;align-items:center;position:relative;font-size:12px;text-align:center}
-.vo-metro .est::before{content:"";position:absolute;top:8px;left:0;right:0;height:6px;background:#3aa6dd}.vo-metro .est i{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #1f2a30;position:relative;z-index:1}.vo-metro .est.pasada i{background:#3aa6dd}.vo-metro .est span{margin-top:4px}.vo-metro .tren{position:absolute;top:-30px;font-size:26px}
+.vo-metro .est::before{content:"";position:absolute;top:8px;left:0;right:0;height:6px;background:var(--c,#3aa6dd)}.vo-metro .est i{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #1f2a30;position:relative;z-index:1}.vo-metro .est.pasada i{background:var(--c,#3aa6dd)}
+.vo-lineas{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}.vo-lineas .ln{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);background:var(--c);color:#fff;font:700 18px Texto,sans-serif;cursor:pointer;opacity:.55;text-shadow:0 1px 1px #000}.vo-lineas .ln.on{opacity:1;transform:scale(1.12)}
+.vo-jopt{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 12px;margin:6px 0 10px;max-width:900px}.vo-jopt summary{font:700 16px Texto,sans-serif;cursor:pointer}.vo-jopt .fila{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;font-size:15px}.vo-jopt .pals{display:flex;flex-wrap:wrap;gap:4px 12px}.vo-jopt small{display:block;width:100%;color:#6b7a80}.vo-metro .est span{margin-top:4px}.vo-metro .tren{position:absolute;top:-30px;font-size:26px}
 .vo-pista{font-size:17px}
 .vo-alejo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0}.vo-alejo img{height:130px}.vo-alejo .zan{font-size:30px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.vo-alejo .zan i{width:22px;height:22px;border-radius:50%;border:2px dashed #bbb;display:inline-block}.vo-alejo.fin img{height:180px}
 .vo-flor{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}.vo-flor .flor{width:150px}.vo-flor .lado{flex:1;min-width:280px}.vo-flor .pal{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.vo-flor .hue{width:34px;height:44px;border-bottom:4px solid var(--ink);font:700 30px Texto,sans-serif;text-align:center}.vo-flor .esp{width:18px}
@@ -537,7 +539,7 @@ function mUnir(t,ps){const sel=shuffle(unicos(ps)).slice(0,6);const izq=shuffle(
 // ---------- juegos (estilo Wordwall) ----------
 const JUEGOS=[
  ["clase","Para toda la clase (pizarra)",[["ruleta","🎡","Ruleta","Gira la ruleta y explica la palabra que salga"],["cajas","🎁","Caja sorpresa","Abre una caja y di qué es"],["rosco","🔤","El rosco","Una palabra por cada letra, como en la tele"],["quien","🕵️","¿Quién soy?","Pistas que van de difícil a fácil"]]],
- ["buena","Encuentra la buena",[["topos","🔨","Topos","Toca el topo que tiene la palabra correcta"],["globos","🎈","Globos","Explota el globo correcto"],["metro","🚇","Viaje en metro","Cada acierto, una estación de la línea 1 hasta Sol"],["alejo","🥕","Las zanahorias de Alejo","Acierta y dale zanahorias a Alejo"]]],
+ ["buena","Encuentra la buena",[["topos","🔨","Topos","Toca el topo que tiene la palabra correcta"],["globos","🎈","Globos","Explota el globo correcto"],["metro","🚇","Viaje en metro","Cada acierto, una estación más: elige tu línea"],["alejo","🥕","Las zanahorias de Alejo","Acierta y dale zanahorias a Alejo"]]],
  ["letras","Juegos de letras",[["flor","🌼","La flor","Adivina la palabra antes de que la flor pierda sus pétalos"],["anagrama","🔀","Anagrama","Ordena las letras"],["sopa","🔎","Sopa de letras","Busca las palabras escondidas (también para imprimir)"],["cruci","✏️","Crucigrama","Con las definiciones de las tarjetas (también para imprimir)"]]],
  ["pensar","Pensar y clasificar",[["clasifica","🗂️","Clasifica","Pon cada palabra en su grupo"]]]];
 const JL=Object.fromEntries(JUEGOS.flatMap(g=>g[2]).map(j=>[j[0],j]));
@@ -557,16 +559,28 @@ function vJuegos(t,g){t=TEMA[t]&&TEMA[t].n?t:"c1-plantas";const ps=palabras(t);
  if(!g||!JL[g]){main.innerHTML=cabJ(t,"")+`<div class="vo-barra">${selTema("juegos",t)}${letraSel()}${nivSel(t)}</div>`+
   JUEGOS.map(([k,n,js])=>`<h3 class="vo-jgr">${n}</h3><div class="vo-mgr">${js.filter(j=>j[0]!="clasifica"||CLAS[t]).map(([id,e,nm,d])=>`<a class="vo-mtar" href="#j=juegos&t=${t}&g=${id}"><span class="e">${e}</span><b>${nm}</b><small>${d}</small></a>`).join("")}</div>`).join("");
   $("#vo-selt").onchange=e=>location.hash="j=juegos&t="+e.target.value;return}
- main.innerHTML=cabJ(t,g)+`<div class="vo-barra">${selTema("juegos",t)}${letraSel()}<a class="vo-btn" href="#j=juegos&t=${t}">🎮 Otros juegos</a></div><div id="vo-jg" class="vo-jg"></div>`;
+ main.innerHTML=cabJ(t,g)+`<div class="vo-barra">${selTema("juegos",t)}${letraSel()}<a class="vo-btn" href="#j=juegos&t=${t}">🎮 Otros juegos</a></div>${opcionesJ(t,ps,g)}<div id="vo-jg" class="vo-jg"></div>`;
  $("#vo-selt").onchange=e=>location.hash="j=juegos&t="+e.target.value+"&g="+g;
- ({ruleta:gRuleta,cajas:gCajas,rosco:gRosco,quien:gQuien,topos:gTopos,globos:gGlobos,metro:gMetro,alejo:gAlejo,flor:gFlor,anagrama:gAnagrama,sopa:gSopa,cruci:gCruci,clasifica:gClasifica}[g])(t,ps)}
+ const fn={ruleta:gRuleta,cajas:gCajas,rosco:gRosco,quien:gQuien,topos:gTopos,globos:gGlobos,metro:gMetro,alejo:gAlejo,flor:gFlor,anagrama:gAnagrama,sopa:gSopa,cruci:gCruci,clasifica:gClasifica}[g];
+ engOpciones(t,ps,g,fn);fn(t,palJ(t,ps))}
 const J=()=>$("#vo-jg");
+let JOPT=(()=>{try{return Object.assign({tipo:"auto",n:10,fuera:{},linea:"1"},JSON.parse(localStorage.getItem("voc-jopt"))||{})}catch(e){return {tipo:"auto",n:10,fuera:{},linea:"1"}}})();
+const guardaJ=()=>{try{localStorage.setItem("voc-jopt",JSON.stringify(JOPT))}catch(e){}};
+const palJ=(t,ps)=>{const f=JOPT.fuera[t]||[];const q=ps.filter(p=>!f.includes(p.id));return q.length>=4?q:ps};
+const cuantas=n=>JOPT.n?Math.min(JOPT.n,n):n;
+function opcionesJ(t,ps,g){const f=JOPT.fuera[t]||[];
+ return `<details class="vo-jopt"><summary>⚙️ Configurar el juego</summary><div class="fila"><b>Preguntas con</b>${[["auto","lo más claro para el tema"],["dib","el dibujo"],["def","la definición"],["mix","las dos, mezcladas"]].map(([v,n])=>`<label><input type="radio" name="jt" value="${v}" ${JOPT.tipo==v?"checked":""}> ${n}</label>`).join("")}</div>
+ <div class="fila"><b>Cuántas</b>${[[5,"5"],[10,"10"],[0,"todas"]].map(([v,n])=>`<label><input type="radio" name="jn" value="${v}" ${JOPT.n==v?"checked":""}> ${n}</label>`).join("")}</div>
+ <div class="fila"><b>Palabras que entran</b><span class="pals">${ps.map(p=>`<label><input type="checkbox" data-jp="${p.id}" ${f.includes(p.id)?"":"checked"}> ${esc(nombre(p))}</label>`).join("")}</span><small>Cada partida cambia el orden, las preguntas y las respuestas falsas. Hacen falta al menos 4 palabras.</small></div></details>`}
+function engOpciones(t,ps,g,f){document.querySelectorAll(".vo-jopt input").forEach(i=>i.onchange=()=>{
+  if(i.name=="jt")JOPT.tipo=i.value;else if(i.name=="jn")JOPT.n=+i.value;else{const fu=new Set(JOPT.fuera[t]||[]);i.checked?fu.delete(i.dataset.jp):fu.add(i.dataset.jp);JOPT.fuera[t]=[...fu]}
+  guardaJ();JGEN++;f(t,palJ(t,ps))})}
 const otra=(f,t,ps)=>{const b=$("#vo-otraj");if(b)b.onclick=()=>f(t,ps)};
 // tarjeta de pregunta con «ver respuesta» (para la pizarra)
 function revela(p,modo){return `<div class="vo-rev">${modo=="dib"?`<img src="${p.d}" alt="">`:`<div class="pal">${impHTML(p)}${ligHTML(p)}</div>`}<p class="pr">${modo=="dib"?"¿Qué es? Dilo y explícalo.":"Explica qué es, con tus palabras."}</p><button class="vo-btn pri" id="vo-ver">👀 Ver la respuesta</button><div class="sol" hidden>${modo=="dib"?`<div class="pal">${impHTML(p)}${ligHTML(p)}</div>`:`<img src="${p.d}" alt="">`}<p class="vo-gfr">${fmt(txt(p,"f"))}</p></div></div>`}
 function engReveal(p){$("#vo-ver").onclick=()=>{document.querySelector(".vo-rev .sol").hidden=false;$("#vo-ver").hidden=true;if(VOZ)decir(nombre(p)+". "+txt(p,"f"))}}
 // 🎡 Ruleta
-function gRuleta(t,ps){let quedan=shuffle(ps.slice()).slice(0,12),ang=0,quitar=true;
+function gRuleta(t,ps){let quedan=shuffle(ps.slice()).slice(0,Math.min(12,cuantas(ps.length))),ang=0,quitar=true;
  const pinta=()=>{const n=quedan.length;if(!n){J().innerHTML=fiesta("🎉 ¡Ya han salido todas las palabras!",true);otra(gRuleta,t,ps);return}
   const cols=["#f9d56e","#a8d96a","#8ecae6","#f4a6a6","#c9b6e4","#ffd6a5"];const R=150,c=160;
   const seg=quedan.map((p,i)=>{const a0=2*Math.PI*i/n,a1=2*Math.PI*(i+1)/n,x0=c+R*Math.sin(a0),y0=c-R*Math.cos(a0),x1=c+R*Math.sin(a1),y1=c-R*Math.cos(a1),am=(a0+a1)/2;
@@ -578,7 +592,7 @@ function gRuleta(t,ps){let quedan=shuffle(ps.slice()).slice(0,12),ang=0,quitar=t
    later(()=>{const p=quedan[k];$("#vo-res").innerHTML=revela(p,"pal")+`<button class="vo-btn" id="vo-sig">Seguir</button>`;engReveal(p);if(VOZ)decir(nombre(p));$("#vo-sig").onclick=()=>{if(quitar)quedan.splice(k,1);pinta()}},3300)}};
  pinta()}
 // 🎁 Caja sorpresa
-function gCajas(t,ps){const sel=shuffle(ps.slice()).slice(0,Math.min(12,ps.length));const abiertas=new Set();
+function gCajas(t,ps){const sel=shuffle(ps.slice()).slice(0,Math.min(12,cuantas(ps.length)));const abiertas=new Set();
  const pinta=()=>{J().innerHTML=`<div class="vo-cajas">${sel.map((p,i)=>`<button class="vo-caja${abiertas.has(i)?" ab":""}" data-i="${i}" ${abiertas.has(i)?"disabled":""}>${abiertas.has(i)?`<img src="${p.d}" alt="">`:`<span>🎁</span><b>${i+1}</b>`}</button>`).join("")}</div><div id="vo-res"></div>`;
   document.querySelectorAll(".vo-caja:not(.ab)").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,p=sel[i];abiertas.add(i);
    $("#vo-res").innerHTML=`<div class="vo-modal">${revela(p,"dib")}<button class="vo-btn" id="vo-sig">Cerrar</button></div>`;engReveal(p);$("#vo-sig").onclick=()=>{if(abiertas.size==sel.length){J().innerHTML=fiesta("🎉 ¡Todas las cajas abiertas!",true);otra(gCajas,t,ps)}else pinta()}})};
@@ -598,7 +612,7 @@ function gRosco(t,ps){const solo=ps.filter(p=>!p.w.includes(" "));const por={};s
   $("#vo-pasa").onclick=()=>{cola.push(cola.shift());pinta()}};
  pinta()}
 // 🕵️ ¿Quién soy?
-function gQuien(t,ps){const orden=shuffle(unicos(ps).slice()).slice(0,6);let r=0,estrellas=0;
+function gQuien(t,ps){const orden=shuffle(unicos(ps).slice()).slice(0,cuantas(unicos(ps).length));let r=0,estrellas=0;
  const ronda=()=>{if(r>=orden.length){J().innerHTML=fiesta(`🎉 ¡Has conseguido ${estrellas} ⭐!`,estrellas>=orden.length*2);otra(gQuien,t,ps);return}
   const p=orden[r],lv=nivDe(p)||"a",n=p.n?p.n[lv]:null;
   const pistas=[...(n?[n.dat[0],n.cie]:[]),txt(p,"f")].filter(Boolean).map(s=>oculta(s,p));let k=0;
@@ -610,8 +624,8 @@ function gQuien(t,ps){const orden=shuffle(unicos(ps).slice()).slice(0,6);let r=0
   pinta()};ronda()}
 // preguntas de «encuentra la buena»: dibujo o definición → palabra
 const CONCEPTO=new Set(["c1-animales"]);
-function pregunta(ps,p){const def=CONCEPTO.has(p.t)||Math.random()<.5;return {enun:def?`<p class="vo-gfr">${fmt(oculta(txt(p,"f"),p))}</p>`:`<img src="${p.d}" alt="" class="vo-jimg">`,ops:shuffle([p,...shuffle(ps.filter(x=>x.id!=p.id&&x.d!=p.d)).slice(0,3)])}}
-function serieBuena(t,ps,nombreJ,pintaOps,alAcertar,alTerminar){const orden=shuffle(ps.slice()).slice(0,Math.min(10,ps.length));let r=0,fallos=0;
+function pregunta(ps,p){const def=JOPT.tipo=="def"||(JOPT.tipo=="auto"&&(CONCEPTO.has(p.t)||Math.random()<.5))||(JOPT.tipo=="mix"&&Math.random()<.5);return {enun:def?`<p class="vo-gfr">${fmt(oculta(txt(p,"f"),p))}</p>`:`<img src="${p.d}" alt="" class="vo-jimg">`,ops:shuffle([p,...shuffle(ps.filter(x=>x.id!=p.id&&x.d!=p.d)).slice(0,3)])}}
+function serieBuena(t,ps,nombreJ,pintaOps,alAcertar,alTerminar,max){const orden=shuffle(ps.slice()).slice(0,Math.min(max||99,cuantas(ps.length)));let r=0,fallos=0;
  const ronda=()=>{if(r>=orden.length){alTerminar(fallos,orden.length);return}const p=orden[r],q=pregunta(ps,p);
   J().innerHTML=`<div class="vo-jq"><div class="enun">${q.enun}</div>${pintaOps(q.ops,r,orden.length)}<div class="vo-msg" id="vo-msg"></div></div>`;
   J().querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{if(b.classList.contains("hecho"))return;
@@ -624,11 +638,20 @@ function gTopos(t,ps){serieBuena(t,ps,"topos",(ops,r,n)=>{const h=shuffle([0,1,2
 function gGlobos(t,ps){const cols=["#f4a6a6","#8ecae6","#a8d96a","#f9d56e"];serieBuena(t,ps,"globos",(ops,r,n)=>`<p>${r+1} de ${n}</p><div class="vo-globos">${ops.map((o,i)=>`<button class="globo" data-id="${o.id}" style="--c:${cols[i]};animation-delay:${-i*1.3}s"><span>${esc(nombre(o))}</span></button>`).join("")}</div>`,
   ()=>{},(f,n)=>{J().innerHTML=fiesta(`🎉 ¡${n} globos explotados${f?"":" sin fallar"}!`,!f);otra(gGlobos,t,ps)})}
 // 🚇 Viaje en metro (línea 1 hasta Sol)
-const ESTACIONES=["Tetuán","Estrecho","Alvarado","Cuatro Caminos","Ríos Rosas","Iglesia","Bilbao","Tribunal","Gran Vía","Sol"];
-function gMetro(t,ps){const linea=r=>`<div class="vo-metro"><div class="via"></div>${ESTACIONES.map((e,i)=>`<div class="est${i<r?" pasada":""}${i==r?" aqui":""}"><i></i><span>${e}</span>${i==r?`<b class="tren">🚇</b>`:""}</div>`).join("")}</div>`;
- const n0=Math.min(ESTACIONES.length,ps.length);
- serieBuena(t,ps.length>=ESTACIONES.length?ps:ps,"metro",(ops,r,n)=>`${linea(r)}<p class="vo-pista">Próxima estación: <b>${ESTACIONES[Math.min(r+1,ESTACIONES.length-1)]}</b></p><div class="vo-ops">${ops.map(o=>`<button class="vo-op2" data-id="${o.id}">${esc(nombre(o))}</button>`).join("")}</div>`,
-  ()=>{},(f,n)=>{J().innerHTML=linea(ESTACIONES.length)+fiesta(`🎉 ¡Has llegado a Sol, el kilómetro cero!`,!f);otra(gMetro,t,ps)})}
+// líneas de Metro de Madrid: estaciones en orden y destino de la partida
+const LINEAS={
+ "1":{c:"#30a3dc",dest:"Sol",e:["Pinar de Chamartín","Bambú","Chamartín","Plaza de Castilla","Valdeacederas","Tetuán","Estrecho","Alvarado","Cuatro Caminos","Ríos Rosas","Iglesia","Bilbao","Tribunal","Gran Vía","Sol","Tirso de Molina","Antón Martín","Estación del Arte","Atocha","Menéndez Pelayo","Pacífico","Puente de Vallecas","Nueva Numancia","Portazgo","Buenos Aires","Alto del Arenal","Miguel Hernández","Sierra de Guadalupe","Villa de Vallecas","Congosto","La Gavia","Las Suertes","Valdecarros"]},
+ "2":{c:"#e0001b",dest:"Sol",e:["Las Rosas","Avenida de Guadalajara","Alsacia","La Almudena","La Elipa","Ventas","Manuel Becerra","Goya","Príncipe de Vergara","Retiro","Banco de España","Sevilla","Sol","Ópera","Santo Domingo","Noviciado","San Bernardo","Quevedo","Canal","Cuatro Caminos"]},
+ "3":{c:"#ffd400",dest:"Sol",e:["El Casar","Villaverde Alto","San Cristóbal","Villaverde Bajo-Cruce","Ciudad de los Ángeles","San Fermín-Orcasur","Hospital 12 de Octubre","Almendrales","Legazpi","Delicias","Palos de la Frontera","Embajadores","Lavapiés","Sol","Callao","Plaza de España","Ventura Rodríguez","Argüelles","Moncloa"]},
+ "5":{c:"#8fbf1a",dest:"Gran Vía",e:["Alameda de Osuna","El Capricho","Canillejas","Torre Arias","Suanzes","Ciudad Lineal","Pueblo Nuevo","Quintana","El Carmen","Ventas","Diego de León","Núñez de Balboa","Rubén Darío","Alonso Martínez","Chueca","Gran Vía","Callao","Ópera","La Latina","Puerta de Toledo","Acacias","Pirámides","Marqués de Vadillo","Urgel","Oporto","Vista Alegre","Carabanchel","Eugenia de Montijo","Aluche","Empalme","Campamento","Casa de Campo"]},
+ "6":{c:"#a0a5a7",dest:"Nuevos Ministerios",e:["Laguna","Carpetana","Oporto","Opañel","Plaza Elíptica","Usera","Legazpi","Arganzuela-Planetario","Méndez Álvaro","Pacífico","Conde de Casal","Sainz de Baranda","O'Donnell","Manuel Becerra","Diego de León","Avenida de América","República Argentina","Nuevos Ministerios","Cuatro Caminos","Guzmán el Bueno","Vicente Aleixandre","Ciudad Universitaria","Moncloa","Argüelles","Príncipe Pío","Puerta del Ángel","Alto de Extremadura","Lucero"]}};
+function tramo(L,n){const e=L.e,d=e.indexOf(L.dest);let a=d-n+1;if(a<0)a=0;return e.slice(a,a+n)}
+function gMetro(t,ps){const L=LINEAS[JOPT.linea]||LINEAS["1"];const N=Math.min(cuantas(ps.length),L.e.length);const ES=tramo(L,N+1);
+ const sel=`<div class="vo-lineas"><b>Línea:</b>${Object.entries(LINEAS).map(([k,l])=>`<button class="ln${JOPT.linea==k?" on":""}" data-ln="${k}" style="--c:${l.c}" aria-label="Línea ${k}">${k}</button>`).join("")}</div>`;
+ const linea=r=>`${sel}<div class="vo-metro" style="--c:${L.c}">${ES.map((e,i)=>`<div class="est${i<r?" pasada":""}${i==r?" aqui":""}"><i></i><span>${esc(e)}</span>${i==r?`<b class="tren">🚇</b>`:""}</div>`).join("")}</div>`;
+ const engL=()=>document.querySelectorAll("[data-ln]").forEach(b=>b.onclick=()=>{JOPT.linea=b.dataset.ln;guardaJ();JGEN++;gMetro(t,ps)});
+ serieBuena(t,ps,"metro",(ops,r,n)=>{later(engL,0);return `${linea(r)}<p class="vo-pista">Línea ${JOPT.linea} hacia <b>${esc(ES[ES.length-1])}</b> · Próxima estación: <b>${esc(ES[Math.min(r+1,ES.length-1)])}</b></p><div class="vo-ops">${ops.map(o=>`<button class="vo-op2" data-id="${o.id}">${esc(nombre(o))}</button>`).join("")}</div>`},
+  ()=>{},(f,n)=>{J().innerHTML=linea(ES.length-1)+fiesta(`🎉 ¡Has llegado a ${esc(ES[ES.length-1])}${ES[ES.length-1]=="Sol"?", el kilómetro cero":""}!`,!f);engL();otra(gMetro,t,ps)},N)}
 // 🥕 Las zanahorias de Alejo
 function gAlejo(t,ps){let z=0;serieBuena(t,ps,"alejo",(ops,r,n)=>`<div class="vo-alejo"><img src="${ALEJO}" alt="Alejo"><div class="zan">${"🥕".repeat(r)}${"<i></i>".repeat(n-r)}</div></div><div class="vo-ops">${ops.map(o=>`<button class="vo-op2" data-id="${o.id}">${esc(nombre(o))}</button>`).join("")}</div>`,
   r=>{z=r},(f,n)=>{J().innerHTML=`<div class="vo-alejo fin"><img src="${ZANAHORIA}" alt="Alejo convertido en zanahoria"></div>`+fiesta(`🥕 ¡Alejo ha comido ${n} zanahorias y se ha convertido en zanahoria!`,true);otra(gAlejo,t,ps)})}
@@ -643,7 +666,7 @@ function gFlor(t,ps){const p=shuffle(ps.slice())[0],W=MAYUS(p.w);let usadas=new 
   document.querySelectorAll(".teclas button").forEach(b=>b.onclick=()=>{const l=b.dataset.l;usadas.add(l);if(!W.includes(l))fallos++;pinta()})};
  pinta()}
 // 🔀 Anagrama
-function gAnagrama(t,ps){const orden=shuffle(ps.filter(p=>!p.w.includes(" ")).slice()).slice(0,6);let r=0;
+function gAnagrama(t,ps){const pp=ps.filter(p=>!p.w.includes(" "));const orden=shuffle(pp.slice()).slice(0,cuantas(pp.length));let r=0;
  const ronda=()=>{if(r>=orden.length){J().innerHTML=fiesta("🎉 ¡Todas ordenadas!",true);otra(gAnagrama,t,ps);return}
   const p=orden[r],W=MAYUS(p.w);let fichas=shuffle([...W].map((c,i)=>({c,i})));if(fichas.map(f=>f.c).join("")==W&&W.length>2)fichas.reverse();let puestas=[];
   const pinta=()=>{J().innerHTML=`<p>${r+1} de ${orden.length}</p><div class="vo-gq"><img src="${p.d}" alt=""><p class="vo-gfr">${fmt(oculta(txt(p,"f"),p))}</p></div>
@@ -804,7 +827,9 @@ mark.vo-k{background:linear-gradient(transparent 55%,#ffe27a 55%);color:inherit;
 @keyframes vo-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}@keyframes vo-pum{to{transform:scale(1.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.vo-globos .globo{animation:none}}
 .vo-metro{display:flex;gap:0;overflow-x:auto;padding:30px 6px 6px;position:relative;margin:6px 0}.vo-metro .est{flex:1 0 74px;display:flex;flex-direction:column;align-items:center;position:relative;font-size:12px;text-align:center}
-.vo-metro .est::before{content:"";position:absolute;top:8px;left:0;right:0;height:6px;background:#3aa6dd}.vo-metro .est i{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #1f2a30;position:relative;z-index:1}.vo-metro .est.pasada i{background:#3aa6dd}.vo-metro .est span{margin-top:4px}.vo-metro .tren{position:absolute;top:-30px;font-size:26px}
+.vo-metro .est::before{content:"";position:absolute;top:8px;left:0;right:0;height:6px;background:var(--c,#3aa6dd)}.vo-metro .est i{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #1f2a30;position:relative;z-index:1}.vo-metro .est.pasada i{background:var(--c,#3aa6dd)}
+.vo-lineas{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}.vo-lineas .ln{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);background:var(--c);color:#fff;font:700 18px Texto,sans-serif;cursor:pointer;opacity:.55;text-shadow:0 1px 1px #000}.vo-lineas .ln.on{opacity:1;transform:scale(1.12)}
+.vo-jopt{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 12px;margin:6px 0 10px;max-width:900px}.vo-jopt summary{font:700 16px Texto,sans-serif;cursor:pointer}.vo-jopt .fila{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;font-size:15px}.vo-jopt .pals{display:flex;flex-wrap:wrap;gap:4px 12px}.vo-jopt small{display:block;width:100%;color:#6b7a80}.vo-metro .est span{margin-top:4px}.vo-metro .tren{position:absolute;top:-30px;font-size:26px}
 .vo-pista{font-size:17px}
 .vo-alejo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0}.vo-alejo img{height:130px}.vo-alejo .zan{font-size:30px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.vo-alejo .zan i{width:22px;height:22px;border-radius:50%;border:2px dashed #bbb;display:inline-block}.vo-alejo.fin img{height:180px}
 .vo-flor{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}.vo-flor .flor{width:150px}.vo-flor .lado{flex:1;min-width:280px}.vo-flor .pal{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.vo-flor .hue{width:34px;height:44px;border-bottom:4px solid var(--ink);font:700 30px Texto,sans-serif;text-align:center}.vo-flor .esp{width:18px}
