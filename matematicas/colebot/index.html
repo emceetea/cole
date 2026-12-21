@@ -222,7 +222,7 @@ body.cb-grande #cb-juego{position:fixed;inset:0;z-index:200}
 .cb-pal2.usada{opacity:.35}.cb-ghost2{position:fixed;pointer-events:none;z-index:99;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 6px 16px rgba(0,0,0,.3)!important}
 .cb-arr .cb-actb input{display:none}.cb-esc .cb-banco2,.cb-esc .cb-huecos{display:none}
 .cb-actb input{font:18px CLig,Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px 8px;min-width:240px;flex:1}
-.cb-sig{display:inline-block;margin:8px 0 0;font:700 17px Texto,sans-serif;padding:8px 16px;border-radius:12px;border:3px solid #142927;background:#2e9d4f;color:#fff;cursor:pointer;box-shadow:0 3px 0 #142927}.cb-sig:hover{background:#268543}.cb-sig:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
+.cb-sig{display:inline-block;margin:8px 0 0;font:700 17px Texto,sans-serif;padding:8px 16px;border-radius:12px;border:3px solid #142927;background:#2e9d4f;color:#fff;cursor:pointer;box-shadow:0 3px 0 #142927}.cb-sig:hover{background:#268543}.cb-sig:disabled{background:#b9c0c4;color:#f4f6f7;cursor:not-allowed;box-shadow:0 3px 0 #8a9398;border-color:#8a9398}.cb-sigbar{margin:8px 0}.cb-sigbar[hidden]{display:none}.cb-sigaviso{display:block;margin-top:6px;color:#3d4a50}.cb-sigaviso[hidden]{display:none}.cb-sig:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
 .cb-res{font-weight:700}.cb-res.ok{color:#2e9d4f}.cb-res.no{color:#c0392b}
 @media(max-width:860px){.cb-mesa{grid-template-columns:1fr}.cb-pal{grid-template-columns:repeat(6,1fr)}.cb-btn{border-radius:12px}}
 @media(max-width:480px){.cb-pal{grid-template-columns:repeat(4,1fr)}.cb-chip{width:50px;height:50px}.cb-msg{font-size:17px}}
@@ -1192,7 +1192,7 @@ function abrirNiveles(tm){if(tm&&SERIES[tm])SER=tm;const SS=SERIES[SER];$("cb-ni
  $("cb-niv").scrollIntoView({behavior:"smooth",block:"start"})}
 function empezarNivel(n){
  const tm=arguments[1]||SER||"sancho",SS=SERIES[tm];SER=tm;
- LVL=SS.lista.find(l=>l.n==n);rellenar(LVL,tm);cfg.rows=LVL.c.length;cfg.cols=LVL.c[0].length;T=TEMAS[tm];
+ LVL=SS.lista.find(l=>l.n==n);rellenar(LVL,tm);pintaSig(false);cfg.rows=LVL.c.length;cfg.cols=LVL.c[0].length;T=TEMAS[tm];
  if(SS.fle&&cfg.fle!=SS.fle){cfg.fle=SS.fle;marca("o-fle",SS.fle)}
  cfg.bucle=SS.bucle?true:($("o-bucle").querySelector('[aria-pressed="true"]')||{dataset:{}}).dataset.v=="si";
  const obs=new Set();let rob={x:0,y:0,d:LVL.d||0};
@@ -1267,7 +1267,7 @@ function resultadoNivel(){
  const [fx,fy]=LVL.fin,P=LVL.par||[],faltan=P.filter((_,i)=>!EST.vis.has(i)).map(p=>p.n);
  const enFin=EST.x==fx&&EST.y==fy;
  if(enFin&&!faltan.length){if(LVL.deja){EST.carga=[];ponerCarga()}SON.bien();fiesta();transformar();marcaHecha(LVL.n);
-  if(LVL.emofin)ponEmo(LVL.emofin);msg(`🎉 ¡Muy bien! ${T.quien} ha llegado ${LVL.nfin}.${emoTxt(LVL.emofin)} <small>Lo has hecho con ${aplanar(SEQ).length} órdenes. ${LVL.tm=="patio"?"Ahora decid en voz alta el camino que ha seguido.":"Ahora escribe en tu cuaderno las indicaciones que le has dado."}</small>${botonSig()}`,"bien");return}
+  if(LVL.emofin)ponEmo(LVL.emofin);msg(`🎉 ¡Muy bien! ${T.quien} ha llegado ${LVL.nfin}.${emoTxt(LVL.emofin)} <small>Lo has hecho con ${aplanar(SEQ).length} órdenes. ${LVL.tm=="patio"?"Ahora decid en voz alta el camino que ha seguido.":"Ahora escribe en tu cuaderno las indicaciones que le has dado."}</small>`,"bien");pintaSig(true);return}
  const lista=faltan.length>1?faltan.slice(0,-1).join(", ")+" y "+faltan[faltan.length-1]:faltan[0];
  if(enFin)msg(`${T.quien} ha llegado ${LVL.nfin}, pero antes tenía que pasar por ${lista}${LVL.orden?" (y en orden)":""}.`,"mal");
  else msg(`${T.quien} no ha llegado ${LVL.nfin}${faltan.length?`, y le falta pasar por ${lista}`:""}. Revisa las órdenes o prueba el paso a paso.`,"mal")}
@@ -1348,7 +1348,15 @@ function chispas(x,y,colores,n){const svg=document.querySelector("#cb-tab svg");
   c.setAttribute("cx",x*100+50);c.setAttribute("cy",y*100+50);c.setAttribute("r",4+Math.random()*4);c.setAttribute("fill",colores[i%colores.length]);svg.appendChild(c);
   c.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`,opacity:0}],{duration:600+Math.random()*300,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>c.remove()}}
 function transformar(){if(!T.transforma)return;const fl=$("cb-flip");if(!fl)return;setTimeout(()=>{const g=fl.querySelector("g");if(g)g.innerHTML=ico(T.transforma)+(T.mano?`<g id="cb-carga">${cargaSVG()}</g>`:"");fl.style.transition="none";fl.style.transform="none";chispas(EST.x,EST.y,["#f97903","#fff3a8","#5cb85c"],14)},450)}
-function botonSig(){const L=(SERIES[LVL.tm]||{}).lista||[],i=L.findIndex(l=>l.n==LVL.n),sig=L[i+1];return sig?` <button id="cb-sig" class="cb-sig" data-n="${sig.n}">Siguiente nivel ▶</button>`:` <button id="cb-sig" class="cb-sig" data-n="">🏆 Volver a los niveles</button>`}
+function actHecha(caja,a){if(!a)return true;const r=caja.querySelector(".cb-res");if(r&&r.classList.contains("ok"))return true;
+ if(a.t=="e"&&!a.sol){const inp=caja.querySelector("input"),v=inp?inp.value.trim():"",h=[...caja.querySelectorAll(".cb-h2")].some(x=>x.dataset.w);return MODOR=="arr"?(h||!!v):(!!v||h)}return false}
+function actsOk(){if(!LVL||!LVL.act||!LVL.act.length)return true;const cs=[...document.querySelectorAll("#cb-acts .cb-act")];return cs.length?cs.every(c=>actHecha(c,LVL.act[+c.dataset.i])):true}
+function pintaSig(on){let b=$("cb-sigbar");if(!b){const m=$("cb-msg");if(!m)return;b=document.createElement("div");b.id="cb-sigbar";b.className="cb-sigbar";m.insertAdjacentElement("afterend",b)}
+ b.hidden=!on;b.innerHTML=on?botonSig():""}
+function actualizaSig(){const b=$("cb-sig");if(!b)return;const ok=actsOk();b.disabled=!ok;const n=$("cb-sigaviso");if(n)n.hidden=ok}
+document.addEventListener("click",()=>setTimeout(actualizaSig,0));document.addEventListener("input",()=>setTimeout(actualizaSig,0));
+function botonSig(){const L=(SERIES[LVL.tm]||{}).lista||[],i=L.findIndex(l=>l.n==LVL.n),sig=L[i+1],ok=actsOk(),d=ok?"":" disabled";
+ return (sig?` <button id="cb-sig" class="cb-sig" data-n="${sig.n}"${d}>Siguiente nivel ▶</button>`:` <button id="cb-sig" class="cb-sig" data-n=""${d}>🏆 Volver a los niveles</button>`)+`<small id="cb-sigaviso" class="cb-sigaviso"${ok?" hidden":""}>Para seguir, completa antes las actividades del tablero, más abajo.</small>`}
 document.addEventListener("click",e=>{if(e.target.id!="cb-sig")return;const n=e.target.dataset.n;if(n){empezarNivel(+n,LVL.tm);const t=$("cb-tab");if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"center"})}else abrirNiveles(LVL.tm)});
 function fiesta(){const svg=document.querySelector("#cb-tab svg");if(!svg||!svg.animate)return;const W=cfg.cols*100,H=cfg.rows*100,col=["#e05a5a","#f2c230","#3db5e8","#5bc489","#b39ddb","#ef9a55"];
  for(let i=0;i<60;i++){const r=document.createElementNS("http://www.w3.org/2000/svg","rect");const x=Math.random()*W;r.setAttribute("x",x);r.setAttribute("y",-20);r.setAttribute("width",9);r.setAttribute("height",14);r.setAttribute("rx",2);r.setAttribute("fill",col[i%col.length]);svg.appendChild(r);
@@ -1770,7 +1778,7 @@ $("mi-import").onclick=()=>$("mi-impfile").click();
 $("mi-impfile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const g=JSON.parse(r.result);if(typeof g!="object"||!Array.isArray(g.objs))throw 0;MIA=Object.assign({quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der",imgs:{}},g);guardaMia();pintarMia();$("mi-aviso").textContent="Temática cargada."}catch(err){$("mi-aviso").textContent="Ese archivo no es una temática de Colebot."}};r.readAsText(f);e.target.value=""};
 $("mi-borrar").onclick=()=>{if(!confirm("¿Borrar tu temática de este navegador?"))return;MIA={quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der",imgs:{}};try{localStorage.removeItem("colebot-mitema")}catch(e){}pintarMia()};
 // ================= cambiar de pantalla =================
-$("cb-jugar").onclick=()=>{
+$("cb-jugar").onclick=()=>{pintaSig(false);
  if(cfg.modo=="niveles"){abrirNiveles(SERIES[cfg.tema]?cfg.tema:"sancho");return}
  LVL=null;FLE0=null;document.body.classList.remove("cb-modoniv");
  if($("o-tam").querySelector('[aria-pressed="true"]').dataset.v=="otro")leerOtro();
