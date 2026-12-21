@@ -158,11 +158,12 @@ body.cb-grande #cb-juego{position:fixed;inset:0;z-index:200}
 .cb-chip.err{background:#e86a5c!important}
 .cb-loop{display:flex;align-items:stretch;border-radius:14px;box-shadow:0 0 0 2px var(--ink);background:#cdbdf2;padding:4px;gap:4px;touch-action:none;flex:none;max-width:100%}
 .cb-loop.sel{outline:4px dashed #6c4fc2;outline-offset:2px}
-.cb-loophead{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:54px;cursor:grab;user-select:none}
+.cb-loophead{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:76px;padding:0 2px;cursor:grab;user-select:none}
 .cb-loophead svg{width:30px;height:30px;pointer-events:none}
 .cb-veces{font:700 18px Texto,sans-serif;border:0;background:#fff;border-radius:10px;box-shadow:0 0 0 2px var(--ink);width:44px;padding:2px 0;cursor:pointer}
 .cb-inner{display:flex;flex-wrap:wrap;gap:6px;min-width:66px;min-height:62px;padding:4px;border-radius:10px;background:#efe9fd;align-items:center}
-.cb-inner:empty::before{content:"Mete aquí flechas";font-size:12px;color:#6c5a99;padding:0 4px}
+.cb-lbtn{font:700 13px Texto,sans-serif;border:0;border-radius:9px;padding:4px 7px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);white-space:nowrap}.cb-loop.sel .cb-cerrar{background:#6c4fc2;color:#fff;box-shadow:none}
+.cb-inner:empty::before{content:"Toca flechas para meterlas aquí";font-size:12px;color:#6c5a99;padding:0 4px}
 .cb-ghost{position:fixed;pointer-events:none;z-index:99;opacity:.9;transform:translate(-50%,-50%) scale(1.05)}
 .cb-hueco{width:8px;height:58px;border-radius:4px;background:#f2c230;flex:none}
 .cb-acc{display:flex;gap:8px;flex-wrap:wrap}
@@ -770,7 +771,7 @@ function paleta(){
 // ================= secuencia (modelo y vista) =================
 function nodo(c){return c=="bucle"?{c,n:2,cuerpo:[]}:{c}}
 function vista(){
- const pinta=lista=>lista.map(n=>n.c=="bucle"?`<div class="cb-loop${destino==n?" sel":""}" data-id="${ids.get(n)}"><div class="cb-loophead" data-id="${ids.get(n)}">${ICO.bucle}<button class="cb-veces" data-id="${ids.get(n)}" aria-label="Número de veces">×${n.n}</button></div><div class="cb-inner" data-id="${ids.get(n)}">${pinta(n.cuerpo)}</div></div>`:`<div class="cb-chip ${CLASE(n.c)}" data-id="${ids.get(n)}" aria-label="${NOMBRE[n.c]}">${ICO[n.c]}</div>`).join("");
+ const pinta=lista=>lista.map(n=>n.c=="bucle"?`<div class="cb-loop${destino==n?" sel":""}" data-id="${ids.get(n)}"><div class="cb-loophead" data-id="${ids.get(n)}">${ICO.bucle}<button class="cb-veces" data-id="${ids.get(n)}" aria-label="Número de veces">×${n.n}</button>${destino==n?`<button class="cb-lbtn cb-cerrar" data-id="${ids.get(n)}" title="Las siguientes flechas irán fuera del bucle">✓ Cerrar</button>`:`<button class="cb-lbtn cb-abrir" data-id="${ids.get(n)}" title="Meter más flechas en este bucle">＋ Meter</button>`}</div><div class="cb-inner" data-id="${ids.get(n)}">${pinta(n.cuerpo)}</div></div>`:`<div class="cb-chip ${CLASE(n.c)}" data-id="${ids.get(n)}" aria-label="${NOMBRE[n.c]}">${ICO[n.c]}</div>`).join("");
  numerar(SEQ);
  const el=$("cb-seq");el.innerHTML=pinta(SEQ);el.classList.toggle("vacia",!SEQ.length);
  const tot=aplanar(SEQ).length;$("cb-cuenta").textContent=`Línea de órdenes · ${tot} ${tot==1?"paso":"pasos"}`+(!LVL&&RR.max?` · ${contar(SEQ)} de ${RR.max} órdenes`:"");
@@ -779,7 +780,8 @@ let ids=new Map(),porId=new Map(),cont=0;
 function numerar(l){for(const n of l){if(!ids.has(n)){ids.set(n,++cont);porId.set(cont,n)}if(n.cuerpo)numerar(n.cuerpo)}}
 function padre(n,l=SEQ){if(l.includes(n))return l;for(const m of l)if(m.cuerpo){const p=padre(n,m.cuerpo);if(p)return p}return null}
 function aplanar(l,out=[]){for(const n of l){if(n.c=="bucle"){for(let i=0;i<n.n;i++)aplanar(n.cuerpo,out)}else out.push(n)}return out}
-function anadir(c){if(corriendo)return;const n=nodo(c);const l=destino&&c!="bucle"?destino.cuerpo:SEQ;l.push(n);if(c=="bucle")destino=n;reiniciar();vista();SON.giro()}
+function anadir(c){if(corriendo)return;const n=nodo(c);const l=destino&&c!="bucle"?destino.cuerpo:SEQ;l.push(n);if(c=="bucle")destino=n;reiniciar();vista();SON.giro();if(c=="bucle")msg("🔁 Las flechas que toques ahora entrarán en el bucle. Cuando termines, pulsa «✓ Cerrar» para seguir poniendo flechas fuera.")}
+document.addEventListener("click",e=>{const b=e.target.closest(".cb-lbtn");if(!b||corriendo)return;const n=porId.get(+b.dataset.id);destino=b.classList.contains("cb-cerrar")?null:n;vista();if(!destino)msg("Bucle cerrado: las flechas irán ahora a la línea, después del bucle.");else msg("🔁 Las flechas que toques entrarán en este bucle. Pulsa «✓ Cerrar» al terminar.")});
 // ================= arrastrar y soltar (ratón, dedo y lápiz) =================
 let drag=null;
 function empezarArrastre(e,info,el){
@@ -834,7 +836,7 @@ document.addEventListener("pointerup",e=>{
 document.addEventListener("pointercancel",()=>{if(drag){if(drag.ghost)drag.ghost.remove();if(drag.el)drag.el.style.opacity="";drag=null;document.querySelectorAll(".cb-hueco").forEach(h=>h.remove())}});
 $("cb-pal").addEventListener("pointerdown",e=>{const b=e.target.closest(".cb-btn");if(!b||editando)return;e.preventDefault();empezarArrastre(e,{c:b.dataset.c},b)});
 $("cb-seq").addEventListener("pointerdown",e=>{
- if(e.target.closest(".cb-veces"))return;
+ if(e.target.closest(".cb-veces,.cb-lbtn"))return;
  const ch=e.target.closest(".cb-chip,.cb-loophead");if(!ch)return;e.preventDefault();
  const n=porId.get(+ch.dataset.id);empezarArrastre(e,{nodo:n},ch.classList.contains("cb-loophead")?ch.parentNode:ch)});
 $("cb-seq").addEventListener("click",e=>{const v=e.target.closest(".cb-veces");if(!v||corriendo)return;const n=porId.get(+v.dataset.id);n.n=n.n>=9?2:n.n+1;reiniciar();vista()});
