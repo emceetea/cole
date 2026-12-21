@@ -247,13 +247,13 @@ function decir(t){if(!VOZ)return;speechSynthesis.cancel();const u=new SpeechSynt
 if(VOZ)speechSynthesis.getVoices();
 // ---------- tarjetas ----------
 Object.entries(D.P).forEach(([k,p])=>p.id=k);
-const NV=[["v","Verde · 1.º ciclo","#a8d96a",1],["a","Amarillo · 2.º ciclo","#fdcf7f",2],["r","Rojo · 3.º ciclo","#f79a86",3]];
+const NV=[["v","Básico · verde","#a8d96a",1],["a","Avanzado · amarillo","#fdcf7f",2],["r","Experto · rojo","#f79a86",3]];
 const NDEF={c1:"v",c2:"a",c3:"r"};
 let NIVT=(()=>{try{return JSON.parse(localStorage.getItem("voc-nivel"))||{}}catch(e){return {}}})();const NIVC={};
 const nivDe=p=>p.n?(NIVC[p.id]||NIVT[p.t]||NDEF[TEMA[p.t].c]):null;
 function txt(p,k){const lv=nivDe(p);if(lv)return p.n[lv][k];if(k=="f")return p.f;const i=CARAS.findIndex(c=>c[0]==k);return p.x?p.x[i]:""}
 const pest=p=>`<span class="vo-nvt" role="group" aria-label="Nivel de la tarjeta">${NV.map(([k,n,c,d])=>`<button data-nv="${k}" data-id="${p.id}" class="${nivDe(p)==k?"on":""}" style="--c:${c}" title="${n}" aria-label="${n}" aria-pressed="${nivDe(p)==k}"></button>`).join("")}</span>`;
-function nivSel(t){const lv=NIVT[t]||NDEF[TEMA[t].c];return `<span class="vo-nvsel" role="group" aria-label="Nivel de todas las tarjetas"><b>Nivel:</b>${NV.map(([k,n,c,d])=>`<button data-nvt="${k}" data-t="${t}" class="${lv==k?"on":""}" style="--c:${c}" aria-pressed="${lv==k}"><i class="pt"></i> ${n.split(" · ")[1]}</button>`).join("")}</span>`}
+function nivSel(t){const lv=NIVT[t]||NDEF[TEMA[t].c];return `<span class="vo-nvsel" role="group" aria-label="Nivel de todas las tarjetas"><b>Nivel:</b>${NV.map(([k,n,c,d])=>`<button data-nvt="${k}" data-t="${t}" class="${lv==k?"on":""}" style="--c:${c}" aria-pressed="${lv==k}"><i class="pt"></i> ${n.split(" · ")[0]}</button>`).join("")}</span>`}
 function cab(p){const t=TEMA[p.t];return `<div class="vo-cab"><span>${ico(t.i)}${esc(t.t)}</span>${p.n?pest(p):niv(t.c)}</div>`}
 function relHTML(p){return p.r.length?`<p class="vo-rel">Relacionadas: ${p.r.filter(r=>D.P[r]).map(r=>`<a href="#p=${r}">${esc(nombre(D.P[r]))}</a>`).join(" ")}</p>`:""}
 function frente(p){return `${cab(p)}<div class="vo-dib"><img src="${p.d}" alt="${esc(nombre(p))}" loading="lazy"></div>${impHTML(p)}${ligHTML(p)}${silHTML(p)}`}
@@ -275,7 +275,7 @@ function tarjeta(id){const p=D.P[id];return `<div class="vo-tj" ${p.n?`data-lv="
 function vInicio(){
  const porC=c=>D.bloques.map((b,bi)=>{const ts=D.temas.filter(t=>t.c==c&&t.b==bi);if(!ts.length)return"";return `<h3>${esc(b)}</h3><ul>${ts.map(t=>t.n?`<li><a class="listo" href="#t=${t.id}">${ico(t.i)}${esc(t.t)}<span class="n">${t.n}</span></a></li>`:`<li><a class="pronto" href="#t=${t.id}">${ico(t.i)}${esc(t.t)}<span class="n">pronto</span></a></li>`).join("")}</ul>`}).join("");
  main.innerHTML=`<section class="top"><div>${tit("Vocabulario de Naturales")}<div class="curso">Ciencias de la Naturaleza · de 1.º a 6.º</div></div></section>
- <p class="vo-intro">Tarjetas con dibujo y palabra, ordenadas por ciclos y por los contenidos de Ciencias de la Naturaleza del Decreto 61/2022 (LOMLOE, Comunidad de Madrid). Toca una tarjeta o sus flechas ‹ › para pasar de una cara a otra: la palabra, su definición (que se puede escuchar), qué es, sus tipos, datos y curiosidades, y una científica (en cada tema puedes elegir cuáles salen); las bolitas de abajo indican en qué cara estás. Si tocas el dibujo, se abre la ficha completa. Las tres bolitas de arriba cambian el nivel de la tarjeta: verde (1.er ciclo), amarillo (2.º) y rojo (3.er ciclo, más completo). Las palabras relacionadas te llevan de una a otra.</p>
+ <p class="vo-intro">Tarjetas con dibujo y palabra, ordenadas por ciclos y por los contenidos de Ciencias de la Naturaleza del Decreto 61/2022 (LOMLOE, Comunidad de Madrid). Toca una tarjeta o sus flechas ‹ › para pasar de una cara a otra: la palabra, su definición (que se puede escuchar), qué es, sus tipos, datos y curiosidades, y una científica (en cada tema puedes elegir cuáles salen); las bolitas de abajo indican en qué cara estás. Si tocas el dibujo, se abre la ficha completa. Las tres bolitas de arriba cambian el nivel de la tarjeta: verde (básico), amarillo (avanzado) y rojo (experto, el más completo). Cada ciclo empieza en uno, pero se puede cambiar. Las palabras relacionadas te llevan de una a otra.</p>
  <input class="vo-busca" id="vo-q" type="search" placeholder="🔎 Busca una palabra: raíz, mamífero, semilla…" aria-label="Buscar una palabra"><div class="vo-res" id="vo-res"></div>
  <div class="vo-barra"><a class="vo-btn" href="#l=planta">🌱 Lámina de la planta</a><a class="vo-btn" href="#j=parejas&t=c1-plantas">🃏 Parejas</a><a class="vo-btn" href="#j=quees&t=c1-animales">❓ ¿Qué es?</a><a class="vo-btn" href="#imprimir">🖨️ Imprimir tarjetas</a></div>
  <nav class="vo-indice" aria-label="Índice por ciclos">${D.ciclos.map(([c,n,cur])=>`<section class="vo-ciclo"><h2>${n}</h2><p class="cur">${cur}</p>${porC(c)}</section>`).join("")}</nav>`;
