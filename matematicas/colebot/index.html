@@ -1106,16 +1106,16 @@ moneda:`<circle cx="50" cy="50" r="30" fill="#f2c230" stroke="${INK}" stroke-wid
 valla:`<g stroke="${INK}" stroke-width="3.5"><rect x="20" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="71" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="10" y="30" width="80" height="26" rx="3" fill="#fff"/></g><g fill="#e0533d">${[0,1,2,3].map(i=>`<path d="M${17+i*19} 32h10l-8 22h-10z"/>`).join("")}</g><rect x="10" y="30" width="80" height="26" rx="3" fill="none" stroke="${INK}" stroke-width="3.5"/>`,
 bache:`<path d="M16 56Q18 36 42 38Q60 26 76 42Q90 56 74 68Q54 82 32 74Q14 70 16 56Z" fill="#555c61" stroke="${INK}" stroke-width="3.5"/><path d="M14 40L22 46M84 32L76 40M86 76L78 70" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`});
 const VARS={sancho:{objs:["u14_10","libro","botella","camiseta"],obss:["olivo","lago","u13_22"]},robots:{objs:["engranaje","tuerca","tornillo"],obss:["caja","barril","aceite"]},jardin:{objs:["flor","seta","fresa"],obss:["piedra","charco","tronco"]}};
-TEMAS.patio={n:"Moci",quien:"Moci",rob:"p:moci_lado",perfil:true,meta:"columpio",obj:"balon",obs:"charco",tile:["#fff3f6","#f1ebff"],borde:"#c9a9d9",noRota:true,mira:"der",
+TEMAS.patio={n:"Moci",quien:"Moci",rob:"p:moci_lado",perfil:true,mano:[78,74,36],meta:"columpio",obj:"balon",obs:"charco",tile:["#fff3f6","#f1ebff"],borde:"#c9a9d9",noRota:true,mira:"der",
  txt:{meta:"el columpio",obj:"juguetes",obs:"obstáculos",uno:"un obstáculo",obj1:"juguete",todos:"todos los juguetes",obsA:"los obstáculos",objA:"los juguetes"}};
 VARS.patio={objs:["balon","regalo","corazon","tirita","cubo","bloques"],obss:["charco","piedra","banco","tormenta"]};
-TEMAS.montana={n:"Oso Cresposo",quien:"Cresposo",rob:"p:oso",meta:"refugio",obj:"pina",obs:"piedra",tile:["#eaf1e4","#d9e6d0"],borde:"#7c9a6a",noRota:true,perfil:true,mira:"der",
+TEMAS.montana={n:"Oso Cresposo",quien:"Cresposo",rob:"p:oso",mano:[79,26,28],meta:"refugio",obj:"pina",obs:"piedra",tile:["#eaf1e4","#d9e6d0"],borde:"#7c9a6a",noRota:true,perfil:true,mira:"der",
  txt:{meta:"el refugio",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}};
 VARS.montana={objs:["pina","brujula","mapa","linterna","mochila","seta"],obss:["piedra","tormenta","hoguera","lobo"]};
-TEMAS.bartolome={n:"Duende Bartolomé",quien:"Bartolomé",rob:"p:bartolome",meta:"buzon",obj:"carta",obs:"piedra",tile:["#eef6ea","#e2eef7"],borde:"#5c9e5a",noRota:true,mira:"der",
+TEMAS.bartolome={n:"Duende Bartolomé",quien:"Bartolomé",rob:"p:bartolome",mano:[67,57,28],meta:"buzon",obj:"carta",obs:"piedra",tile:["#eef6ea","#e2eef7"],borde:"#5c9e5a",noRota:true,mira:"der",
  txt:{meta:"el buzón",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}};
 VARS.bartolome={objs:["carta","castanas","pocion","varita","libro","luciernaga","tarta"],obss:["piedra","charco","brujas"]};
-TEMAS.dadice={n:"Dadice",quien:"Dadice",rob:"p:dadice",meta:"globo",obj:"avion",obs:"piedra",tile:["#f3eefc","#e6eef9"],borde:"#8b7bc4",noRota:true,perfil:true,mira:"der",
+TEMAS.dadice={n:"Dadice",quien:"Dadice",rob:"p:dadice",mano:[62,16,30],meta:"globo",obj:"avion",obs:"piedra",tile:["#f3eefc","#e6eef9"],borde:"#8b7bc4",noRota:true,perfil:true,mira:"der",
  txt:{meta:"el globo",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}};
 VARS.dadice={objs:["avion","piramide","coliseo","muralla","tajmahal","planeta","cohete"],obss:["piedra","tormenta"]};
 TEMAS.huerto={n:"Alejo",quien:"Alejo",rob:"p:alejo",perfil:true,mano:[70,70,30],transforma:"p:zanahoria",meta:"cesta",obj:"zanahoria",obs:"charco",tile:["#eef3d2","#dfe9b8"],borde:"#9cba6a",noRota:true,mira:"der",
