@@ -1118,7 +1118,7 @@ VARS.bartolome={objs:["carta","castanas","pocion","varita","libro","luciernaga",
 TEMAS.dadice={n:"Dadice",quien:"Dadice",rob:"p:dadice",meta:"globo",obj:"avion",obs:"piedra",tile:["#f3eefc","#e6eef9"],borde:"#8b7bc4",noRota:true,perfil:true,mira:"der",
  txt:{meta:"el globo",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}};
 VARS.dadice={objs:["avion","piramide","coliseo","muralla","tajmahal","planeta","cohete"],obss:["piedra","tormenta"]};
-TEMAS.huerto={n:"Alejo",quien:"Alejo",rob:"p:alejo",perfil:true,transforma:"p:zanahoria",meta:"cesta",obj:"zanahoria",obs:"charco",tile:["#eef3d2","#dfe9b8"],borde:"#9cba6a",noRota:true,mira:"der",
+TEMAS.huerto={n:"Alejo",quien:"Alejo",rob:"p:alejo",perfil:true,mano:[70,70,30],transforma:"p:zanahoria",meta:"cesta",obj:"zanahoria",obs:"charco",tile:["#eef3d2","#dfe9b8"],borde:"#9cba6a",noRota:true,mira:"der",
  txt:{meta:"la cesta",obj:"frutas y verduras",obs:"obstáculos",uno:"un obstáculo",obj1:"fruta o verdura",todos:"todas las frutas y verduras",obsA:"los obstáculos",objA:"las frutas y verduras"}};
 VARS.huerto={objs:["zanahoria","lechuga","tomate","fresa","calabaza","mazorca","naranja","cerezas"],obss:["charco","piedra","espantapajaros","caracol"]};
 for(const t in VARS)Object.assign(TEMAS[t],VARS[t]);
@@ -1254,7 +1254,7 @@ function dibujarMarcas(){
  const svg=document.querySelector("#cb-tab svg");if(!svg)return;svg.querySelectorAll(".cb-marca").forEach(m=>m.remove());
  if(ACT===null)return;for(const o of (MARCAS[ACT]||[])){const [x,y]=o.split(",").map(Number);const c=document.createElementNS("http://www.w3.org/2000/svg","rect");
   c.setAttribute("class","cb-marca");c.setAttribute("x",x*100+5);c.setAttribute("y",y*100+5);c.setAttribute("width",90);c.setAttribute("height",90);c.setAttribute("rx",40);c.setAttribute("fill","none");c.setAttribute("stroke","#e05a5a");c.setAttribute("stroke-width",6);c.setAttribute("pointer-events","none");svg.appendChild(c)}}
-function cargaSVG(){return (EST.carga||[]).map((c,i)=>{const x=24+i*18,y=36;return (D[c]&&!DIBUJOS.has(c))?`<g transform="translate(${x} ${y}) scale(.42)">${D[c]}</g>`:`<image href="dibujos/${c}.svg" x="${x}" y="${y}" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>`}).join("")}
+function cargaSVG(){const m=T&&T.mano,t=m?m[2]:44;return (EST.carga||[]).map((c,i)=>{const x=m?m[0]-t/2+i*6:24+i*18,y=m?m[1]-t/2-i*7:36;return (D[c]&&!DIBUJOS.has(c))?`<g transform="translate(${x} ${y}) scale(${t/105})">${D[c]}</g>`:`<image href="dibujos/${c}.svg" x="${x}" y="${y}" width="${t}" height="${t}" preserveAspectRatio="xMidYMid meet"/>`}).join("")}
 function ponerCarga(){const g=$("cb-carga");if(g)g.innerHTML=cargaSVG()}
 function llegadaNivel(){
  if(!LVL)return;const P=LVL.par||[];
@@ -1325,7 +1325,7 @@ function dibujar(){
  if(TAB.meta)s.push(pon(T.meta,TAB.meta.x,TAB.meta.y,"","a-meta",["meta","evitar","ida"].includes(RR.obj)||LVL?mkA:""));
  for(const o of EST.objs){const [x,y]=o.split(",").map(Number);const tp=EST.tipo.get(o)||T.obj;const mko=LVL?"":RR.obj=="evitar"?(pedido(o)?mkRd:""):(RR.obj=="coger"||RR.obj=="meta"&&RR.con)&&pedido(o)?mkV:"";s.push(pon(tp,x,y,`data-o="${o}"`,tp=="engranaje"?"a-gira":"a-obj",mko))}
  if(!LVL)for(const o of EST.obs){const [x,y]=o.split(",").map(Number);s.push(pon(EST.tipo.get(o)||T.obs,x,y,`data-b="${o}"`,"",mkR))}
- if(T.noRota){const m=espejo();s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px)"><g class="cb-cuerpo"><g id="cb-flip" style="transform:${volteo()};filter:${EMOF[EST.emo||""]||"none"}"><g transform="translate(-50 -50)">${ico(T.rob)}</g></g><g transform="translate(-50 -50)"><g id="cb-carga">${cargaSVG()}</g></g></g>${T.perfil?"":`<g transform="translate(30 30)"><g id="cb-flecha" style="transform:rotate(${EST.rot}deg)"><circle r="15" fill="#f2c230" stroke="${INK}" stroke-width="3"/><path d="M0 -9L8 3H3V9H-3V3H-8Z" fill="${INK}"/></g></g>`}</g></svg>`)}
+ if(T.noRota){const m=espejo();s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px)"><g class="cb-cuerpo"><g id="cb-flip" style="transform:${volteo()};filter:${EMOF[EST.emo||""]||"none"}"><g transform="translate(-50 -50)">${ico(T.rob)}${T.mano?`<g id="cb-carga">${cargaSVG()}</g>`:""}</g></g>${T.mano?"":`<g transform="translate(-50 -50)"><g id="cb-carga">${cargaSVG()}</g></g>`}</g>${T.perfil?"":`<g transform="translate(30 30)"><g id="cb-flecha" style="transform:rotate(${EST.rot}deg)"><circle r="15" fill="#f2c230" stroke="${INK}" stroke-width="3"/><path d="M0 -9L8 3H3V9H-3V3H-8Z" fill="${INK}"/></g></g>`}</g></svg>`)}
  else s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px) rotate(${EST.rot}deg)"><g class="cb-cuerpo"><g transform="translate(-50 -50)">${ico(T.rob)}<g id="cb-carga">${cargaSVG()}</g></g></g></g></svg>`);
  $("cb-tab").innerHTML=s.join("");if(LVL)dibujarMarcas();
 }
@@ -1347,7 +1347,7 @@ function chispas(x,y,colores,n){const svg=document.querySelector("#cb-tab svg");
  for(let i=0;i<n;i++){const c=document.createElementNS("http://www.w3.org/2000/svg","circle");const a=Math.random()*Math.PI*2,d=30+Math.random()*40;
   c.setAttribute("cx",x*100+50);c.setAttribute("cy",y*100+50);c.setAttribute("r",4+Math.random()*4);c.setAttribute("fill",colores[i%colores.length]);svg.appendChild(c);
   c.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`,opacity:0}],{duration:600+Math.random()*300,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>c.remove()}}
-function transformar(){if(!T.transforma)return;const fl=$("cb-flip");if(!fl)return;setTimeout(()=>{const g=fl.querySelector("g");if(g)g.innerHTML=ico(T.transforma);fl.style.transition="none";fl.style.transform="none";chispas(EST.x,EST.y,["#f97903","#fff3a8","#5cb85c"],14)},450)}
+function transformar(){if(!T.transforma)return;const fl=$("cb-flip");if(!fl)return;setTimeout(()=>{const g=fl.querySelector("g");if(g)g.innerHTML=ico(T.transforma)+(T.mano?`<g id="cb-carga">${cargaSVG()}</g>`:"");fl.style.transition="none";fl.style.transform="none";chispas(EST.x,EST.y,["#f97903","#fff3a8","#5cb85c"],14)},450)}
 function botonSig(){const L=(SERIES[LVL.tm]||{}).lista||[],i=L.findIndex(l=>l.n==LVL.n),sig=L[i+1];return sig?` <button id="cb-sig" class="cb-sig" data-n="${sig.n}">Siguiente nivel ▶</button>`:` <button id="cb-sig" class="cb-sig" data-n="">🏆 Volver a los niveles</button>`}
 document.addEventListener("click",e=>{if(e.target.id!="cb-sig")return;const n=e.target.dataset.n;if(n){empezarNivel(+n,LVL.tm);const t=$("cb-tab");if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"center"})}else abrirNiveles(LVL.tm)});
 function fiesta(){const svg=document.querySelector("#cb-tab svg");if(!svg||!svg.animate)return;const W=cfg.cols*100,H=cfg.rows*100,col=["#e05a5a","#f2c230","#3db5e8","#5bc489","#b39ddb","#ef9a55"];
