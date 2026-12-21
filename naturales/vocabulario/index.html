@@ -169,6 +169,29 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .vo-etq{font:700 20px ImprentaB,Texto,sans-serif;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:4px 12px;cursor:grab;touch-action:none;user-select:none}
 .vo-etq.sel{background:#fff3b0;box-shadow:0 0 0 3px #f2c230}.vo-etq.puesta{opacity:.3;cursor:default}
 .vo-ghost{position:fixed;pointer-events:none;z-index:99;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+mark.vo-k{background:linear-gradient(transparent 55%,#ffe27a 55%);color:inherit;font-weight:700;padding:0 1px}
+.vo-tit{color:#1f4e79}.vo-num{color:#b5361f}
+.vo-modos{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.vo-modo{display:inline-flex;gap:6px;align-items:center;font:700 15px Texto,sans-serif;padding:6px 12px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none}.vo-modo.on{background:#f2c230}
+.vo-mgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:14px 0}
+.vo-mtar{display:flex;flex-direction:column;gap:4px;padding:16px;border:2px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--ink)}.vo-mtar:hover{background:#fff6d6}.vo-mtar .e{font-size:38px}.vo-mtar b{font-size:20px}.vo-mtar small{font-size:15px;color:#3d4a50}
+.vo-prog{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap;font-size:16px}.vo-prog .b{flex:1;min-width:140px;max-width:420px;height:12px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}.vo-prog .b i{display:block;height:100%;background:#7cc36a}
+.vo-ops2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0;font-size:15px}.vo-btn.pri{background:#f2c230;color:var(--ink)}.vo-btn.si{background:#cdeec3}.vo-btn.no{background:#fde3e0}.vo-btn:disabled{opacity:.4}
+.vo-gtj{perspective:1000px;width:min(560px,100%);height:360px;margin:10px 0;cursor:pointer;outline:none}.vo-gtj .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.vo-gtj.vuelta .in{transform:rotateY(180deg)}
+.vo-gtj .c{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:3px solid var(--ink);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;box-sizing:border-box;box-shadow:0 6px 0 var(--ink);text-align:center}
+.vo-gtj .c.d{transform:rotateY(180deg);background:#fffbea}.vo-gtj img{max-width:70%;max-height:220px}.vo-gtj img.mini{max-height:110px}.vo-gtj small{color:#7a868c;font-size:13px}
+.vo-gtj .vo-imp{font-size:40px}.vo-gtj .vo-lig{font-size:44px}.vo-gfr{font-size:20px;line-height:1.4;margin:6px 0;max-width:640px}
+.vo-gbot{display:flex;gap:8px;flex-wrap:wrap}.vo-gbot .vo-btn{font-size:18px;padding:10px 16px}.vo-ayk{font-size:13px;color:#7a868c}
+.vo-gq{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px;max-width:760px}.vo-gq img{max-height:170px;max-width:200px}.vo-gq span{font:700 26px Texto,sans-serif}
+.vo-op2{font:700 20px Texto,sans-serif;padding:14px 18px;min-width:150px;border:2px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.vo-op.ok,.vo-op2.ok{background:#cdeec3}.vo-op.no,.vo-op2.no{background:#fde3e0}
+.vo-esc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.vo-esc .art{font-size:26px;color:#6b7a80}.vo-esc input{font:30px ImprentaN,Texto,sans-serif;padding:6px 12px;border:2px solid var(--ink);border-radius:12px;width:min(340px,70vw)}.vo-big{font-size:22px!important;padding:12px 22px!important}
+.vo-apr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.vo-apr span{padding:4px 10px;border-radius:999px;border:2px solid var(--ink);font-size:15px}.vo-apr .n0{background:#fff}.vo-apr .n1{background:#fff1c2}.vo-apr .n3{background:#cdeec3}
+.vo-fin{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px;max-width:640px}.vo-nota{font:700 64px Texto,sans-serif;margin:0}.vo-vfp{font:700 20px Texto,sans-serif}
+.vo-unir{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:10px 0}.vo-unir>div{display:flex;flex-direction:column;gap:10px}
+.vo-u{border:2px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer;min-height:84px;font:700 22px Texto,sans-serif;display:flex;align-items:center;justify-content:center}.vo-u img{max-height:70px;max-width:90%}
+.vo-u.sel{background:#f2c230}.vo-u.ok{background:#cdeec3;opacity:.7;cursor:default}.vo-u.no{background:#fde3e0}
+@media(max-width:600px){.vo-gtj{height:320px}.vo-gtj .vo-imp{font-size:32px}.vo-gtj .vo-lig{font-size:34px}.vo-gfr{font-size:18px}.vo-op2{min-width:0;flex:1 1 40%;font-size:18px}.vo-u{font-size:18px}}
+
 .vo-msg{font-size:18px;margin:8px 0;min-height:26px;font-weight:700}.vo-msg.ok{color:#2e7d32}.vo-msg.no{color:#c0392b}
 .vo-mesa{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px}
 @media(max-width:600px){.vo-mesa{grid-template-columns:repeat(3,1fr)}}
@@ -257,12 +280,12 @@ function nivSel(t){const lv=NIVT[t]||NDEF[TEMA[t].c];return `<span class="vo-nvs
 function cab(p){const t=TEMA[p.t];return `<div class="vo-cab"><span>${ico(t.i)}${esc(t.t)}</span>${p.n?pest(p):niv(t.c)}</div>`}
 function relHTML(p){return p.r.length?`<p class="vo-rel">Relacionadas: ${p.r.filter(r=>D.P[r]).map(r=>`<a href="#p=${r}">${esc(nombre(D.P[r]))}</a>`).join(" ")}</p>`:""}
 function frente(p){return `${cab(p)}<div class="vo-dib"><img src="${p.d}" alt="${esc(nombre(p))}" loading="lazy"></div>${impHTML(p)}${ligHTML(p)}${silHTML(p)}`}
-function dorso(p,id){return `${cab(p)}${impHTML(p)}${ligHTML(p)}<p class="vo-fr ${p.n?"lv-"+nivDe(p):""}">${esc(txt(p,"f"))}</p>${relHTML(p)}<div class="vo-acc">${VOZ?`<button data-decir="${id}">🔊 Escuchar</button>`:""}<a href="#p=${id}">Ver ficha</a></div>`}
+function dorso(p,id){return `${cab(p)}${impHTML(p)}${ligHTML(p)}<p class="vo-fr ${p.n?"lv-"+nivDe(p):""}">${fmt(txt(p,"f"))}</p>${relHTML(p)}<div class="vo-acc">${VOZ?`<button data-decir="${id}">🔊 Escuchar</button>`:""}<a href="#p=${id}">Ver ficha</a></div>`}
 const CARAS=[["teo","📖","Qué es"],["tip","🧩","Tipos"],["dat","🔢","Datos y curiosidades"],["cie","🔬","Científica"]];
 let CON=(()=>{try{const v=JSON.parse(localStorage.getItem("voc-caras"));if(Array.isArray(v))return v}catch(e){}return CARAS.map(c=>c[0])})();
 function carasActivas(p){return p.x?CARAS.filter(c=>CON.includes(c[0])):[]}
 function extraHTML(p,k){const i=CARAS.findIndex(c=>c[0]==k),[,em,nom]=CARAS[i],v=txt(p,k);
- const cuerpo=Array.isArray(v)?`<ul>${v.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p>${esc(v)}</p>`;
+ const cuerpo=Array.isArray(v)?`<ul>${v.map(t=>`<li>${fmt(t)}</li>`).join("")}</ul>`:`<p>${fmt(v)}</p>`;
  return {t:`${em} ${nom}`,c:cuerpo,k}}
 function caraExtra(p,id,k,n,tot){const e=extraHTML(p,k);return `${cab(p)}<div class="vo-ext ${k=="dat"?"datos":""} ${p.n?"lv-"+nivDe(p):""}"><h4>${e.t}: ${esc(nombre(p))}</h4>${e.c}</div>`}
 const pasos=(n,tot)=>tot>1?`<div class="vo-pasos" aria-label="Cara ${n+1} de ${tot}">${Array.from({length:tot},(_,j)=>`<i class="${j==n?"on":""}"></i>`).join("")}</div><button class="vo-fl vo-fl-i" data-paso="-1" aria-label="Cara anterior" title="Cara anterior">‹</button><button class="vo-fl vo-fl-d" data-paso="1" aria-label="Cara siguiente" title="Cara siguiente">›</button>`:"";
@@ -277,7 +300,7 @@ function vInicio(){
  main.innerHTML=`<section class="top"><div>${tit("Vocabulario de Naturales")}<div class="curso">Ciencias de la Naturaleza · de 1.º a 6.º</div></div></section>
  <p class="vo-intro">Tarjetas con dibujo y palabra, ordenadas por ciclos y por los contenidos de Ciencias de la Naturaleza del Decreto 61/2022 (LOMLOE, Comunidad de Madrid). Toca una tarjeta o sus flechas ‹ › para pasar de una cara a otra: la palabra, su definición (que se puede escuchar), qué es, sus tipos, datos y curiosidades, y una científica (en cada tema puedes elegir cuáles salen); las bolitas de abajo indican en qué cara estás. Si tocas el dibujo, se abre la ficha completa. Las tres bolitas de arriba cambian el nivel de la tarjeta: verde (básico), amarillo (avanzado) y rojo (experto, el más completo). Cada ciclo empieza en uno, pero se puede cambiar. Las palabras relacionadas te llevan de una a otra.</p>
  <input class="vo-busca" id="vo-q" type="search" placeholder="🔎 Busca una palabra: raíz, mamífero, semilla…" aria-label="Buscar una palabra"><div class="vo-res" id="vo-res"></div>
- <div class="vo-barra"><a class="vo-btn" href="#l=planta">🌱 Lámina de la planta</a><a class="vo-btn" href="#j=parejas&t=c1-plantas">🃏 Parejas</a><a class="vo-btn" href="#j=quees&t=c1-animales">❓ ¿Qué es?</a><a class="vo-btn" href="#imprimir">🖨️ Imprimir tarjetas</a></div>
+ <div class="vo-barra"><a class="vo-btn" href="#l=planta">🌱 Lámina de la planta</a><a class="vo-btn pri" href="#j=estudiar&t=c1-plantas">🎓 Estudiar</a><a class="vo-btn" href="#j=parejas&t=c1-plantas">🃏 Parejas</a><a class="vo-btn" href="#j=quees&t=c1-animales">❓ ¿Qué es?</a><a class="vo-btn" href="#imprimir">🖨️ Imprimir tarjetas</a></div>
  <nav class="vo-indice" aria-label="Índice por ciclos">${D.ciclos.map(([c,n,cur])=>`<section class="vo-ciclo"><h2>${n}</h2><p class="cur">${cur}</p>${porC(c)}</section>`).join("")}</nav>`;
  const q=$("#vo-q");q.oninput=()=>{const v=norm(q.value.trim());$("#vo-res").innerHTML=v?Object.entries(D.P).filter(([i,p])=>norm(p.w).includes(v)||norm(p.f).includes(v)).slice(0,24).map(([i,p])=>`<a class="vo-chip" href="#p=${i}"><img src="${p.d}" alt="">${esc(nombre(p))}</a>`).join("")||"<p>No hay ninguna palabra con eso todavía.</p>":""}}
 function vTema(id){
@@ -285,7 +308,7 @@ function vTema(id){
  const ps=palabras(id),x=t.x||{};
  main.innerHTML=`<p class="vo-miga"><a href="#">Vocabulario</a> › ${CIC[t.c][1]} (${CIC[t.c][2]})</p>
  <section class="top"><div>${tit(t.t)}<div class="curso">${CIC[t.c][1]} · ${esc(D.bloques[t.b])}</div></div></section>
- ${ps.length?`<div class="vo-barra">${letraSel()}${x.lamina?`<a class="vo-btn" href="#l=${x.lamina}">🌱 Lámina</a>`:""}<a class="vo-btn" href="#j=parejas&t=${id}">🃏 Parejas</a><a class="vo-btn" href="#j=quees&t=${id}">❓ ¿Qué es?</a>${x.lamina?`<a class="vo-btn" href="#l=${x.lamina}&rotular">🏷️ Rotular</a>`:""}<a class="vo-btn" href="#imprimir&t=${id}">🖨️ Imprimir</a></div>${ps.some(p=>p.n)?nivSel(id):""}${carasSel()}
+ ${ps.length?`<div class="vo-barra">${letraSel()}${x.lamina?`<a class="vo-btn" href="#l=${x.lamina}">🌱 Lámina</a>`:""}<a class="vo-btn pri" href="#j=estudiar&t=${id}">🎓 Estudiar</a><a class="vo-btn" href="#j=parejas&t=${id}">🃏 Parejas</a><a class="vo-btn" href="#j=quees&t=${id}">❓ ¿Qué es?</a>${x.lamina?`<a class="vo-btn" href="#l=${x.lamina}&rotular">🏷️ Rotular</a>`:""}<a class="vo-btn" href="#imprimir&t=${id}">🖨️ Imprimir</a></div>${ps.some(p=>p.n)?nivSel(id):""}${carasSel()}
  ${x.colebot?`<div class="vo-enl"><b>🤖 En Colebot:</b>${x.colebot.map(([u,n])=>`<a href="../../matematicas/colebot/#u=${u}">${esc(n)}</a>`).join("")}</div>`:""}
  <div class="vo-rejilla">${ps.map(p=>tarjeta(p.id)).join("")}</div>`:`<p class="vo-intro">Este tema está en preparación. Mientras tanto, puedes ver los que ya están listos en el <a href="#">índice</a>.</p>`}`}
 function vFicha(id){
@@ -353,6 +376,124 @@ function vQueEs(t){
   const oir=$("#vo-oir");if(oir)oir.onclick=()=>decir(p.f.replace(new RegExp(p.w,"gi"),"…"));
   document.querySelectorAll(".vo-op").forEach(b=>b.onclick=()=>{if(b.dataset.id==p.id){b.classList.add("ok");if(!fallo)bien++;$("#vo-msg").className="vo-msg ok";$("#vo-msg").textContent=`✔ ¡Sí! Es ${nombre(p)}.`;if(VOZ)decir(nombre(p));r++;setTimeout(ronda,1400)}else{fallo=true;b.classList.add("no");$("#vo-msg").className="vo-msg no";$("#vo-msg").textContent="✘ No es ese. Lee otra vez la pista."}})};
  ronda()}
+// ---------- palabras clave resaltadas (DUA) ----------
+const GLOS=["savia bruta","savia elaborada","savia","clorofila","fotosíntesis","polinización","polen","pistilo","estambres","pétalos","sépalos","óvulos","ovario","germina","germinación","esporas","cotiledones","embrión","yemas","yema","cámbium","corteza","anillos","branquias","pulmones","aletas","vértebras","columna vertebral","esqueleto","metamorfosis","ovíparos","ovíparas","vivíparos","mamas","leche","sangre fría","sangre caliente","exoesqueleto","hábitat","depredadores","carroñeros","rumiantes","estomas","oxígeno","dióxido de carbono","sales minerales","renacuajo","larvas","queratina","muda","crías","presas","semillas","raíces","hojas","flores","frutos"];
+const CLAVES=(()=>{const s=new Set(GLOS);Object.values(D.P).forEach(p=>{s.add(p.w.toLowerCase());if(!/s$/.test(p.w))s.add(p.w.toLowerCase()+(/[aeiouáéíóú]$/.test(p.w)?"s":"es"))});
+ return [...s].sort((a,b)=>b.length-a.length)})();
+const RX_CLAVE=new RegExp("(^|[^\\p{L}])("+CLAVES.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![\\p{L}])","giu");
+function fmt(t){let h=esc(t);
+ h=h.replace(/^([^:]{2,40}):\s/,'<b class="vo-tit">$1:</b> ');                               // «Tipo: …»
+ h=h.replace(RX_CLAVE,'$1<mark class="vo-k">$2</mark>');
+ h=h.replace(/(\d[\d.,]*\s?(?:%|kilos?|kg|gramos?|metros?|km\/h|km|años|horas|veces|milímetros|toneladas|especies)?)/g,'<b class="vo-num">$1</b>');
+ return h}
+// ---------- estudiar con las tarjetas ----------
+const MODOS=[["tarjetas","🃏","Tarjetas","Mira la tarjeta, piensa y dale la vuelta"],["aprender","🧠","Aprender","Preguntas que se adaptan a lo que ya sabes"],["escribir","✍️","Escribir","Mira el dibujo y escribe la palabra"],["dictado","👂","Dictado","Escucha la palabra y escríbela"],["test","📝","Test","Diez preguntas variadas y tu nota"],["unir","🔗","Unir","Une cada dibujo con su palabra"]];
+let SABE=(()=>{try{return JSON.parse(localStorage.getItem("voc-sabe"))||{}}catch(e){return {}}})();
+const guardaSabe=()=>{try{localStorage.setItem("voc-sabe",JSON.stringify(SABE))}catch(e){}};
+const norm2=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zñ ]/g,"").replace(/\s+/g," ").trim();
+const sinArt=s=>s.toLowerCase().replace(/^(el|la|los|las)\s+/,"").trim();
+function corrige(esc_,p){const r=sinArt(esc_),ok=p.w.toLowerCase();if(r==ok)return "bien";
+ if(norm2(r).replace(/ñ/g,"n")==norm2(ok).replace(/ñ/g,"n"))return "tilde";return "mal"}
+function cabEst(t,modo){const m=MODOS.find(x=>x[0]==modo);
+ return `<p class="vo-miga"><a href="#">Vocabulario</a> › <a href="#t=${t}">${esc(TEMA[t].t)}</a> › <a href="#j=estudiar&t=${t}">Estudiar</a></p>
+ <section class="top"><div>${tit(m?m[2]:"Estudiar")}<div class="curso">${m?m[3]:"Elige una forma de estudiar las tarjetas de este tema"}</div></div></section>
+ <div class="vo-modos">${MODOS.map(([k,e,n])=>`<a class="vo-modo${k==modo?" on":""}" href="#j=estudiar&t=${t}&m=${k}"><span>${e}</span>${n}</a>`).join("")}${modo?"":""}</div>`}
+function vEstudiar(t,modo){
+ t=TEMA[t]&&TEMA[t].n?t:"c1-plantas";const ps=palabras(t);SABE[t]=SABE[t]||{};
+ if(!modo){const dom=ps.filter(p=>(SABE[t][p.id]||0)>=2).length;
+  main.innerHTML=cabEst(t,"")+`<div class="vo-barra">${selTema("estudiar",t)}${letraSel()}${nivSel(t)}</div>
+  <div class="vo-prog"><div class="b"><i style="width:${Math.round(100*dom/ps.length)}%"></i></div><span>Dominas <b>${dom}</b> de ${ps.length} palabras</span>${dom?`<button class="vo-btn" id="vo-borra">Empezar de cero</button>`:""}</div>
+  <div class="vo-mgr">${MODOS.map(([k,e,n,d])=>`<a class="vo-mtar" href="#j=estudiar&t=${t}&m=${k}"><span class="e">${e}</span><b>${n}</b><small>${d}</small></a>`).join("")}</div>`;
+  $("#vo-selt").onchange=e=>location.hash="j=estudiar&t="+e.target.value;
+  const bo=$("#vo-borra");if(bo)bo.onclick=()=>{SABE[t]={};guardaSabe();vEstudiar(t)};return}
+ main.innerHTML=cabEst(t,modo)+`<div class="vo-barra">${selTema("estudiar",t)}${letraSel()}</div><div id="vo-est"></div>`;
+ $("#vo-selt").onchange=e=>location.hash="j=estudiar&t="+e.target.value+"&m="+modo;
+ ({tarjetas:mTarjetas,aprender:mAprender,escribir:mEscribir,dictado:mDictado,test:mTest,unir:mUnir}[modo]||mTarjetas)(t,ps)}
+const marca=(t,id,ok)=>{const v=SABE[t][id]||0;SABE[t][id]=ok?Math.min(3,v+1):Math.max(0,v-1);guardaSabe()};
+// 🃏 Tarjetas
+function mTarjetas(t,ps){let mazo=shuffle(ps.slice()),i=0,vuelta=false,cara="dib",voz=false,repasar=[],sabe=0;
+ const pinta=()=>{const E=$("#vo-est");
+  if(i>=mazo.length){E.innerHTML=`<div class="vo-fin"><p class="vo-msg ok">🎉 ¡Terminado! Te sabes ${sabe} de ${mazo.length}.</p>${repasar.length?`<p>Para repasar: ${repasar.map(p=>`<b>${esc(nombre(p))}</b>`).join(", ")}</p><button class="vo-btn pri" id="vo-rep">↻ Repasar solo esas (${repasar.length})</button>`:""} <button class="vo-btn" id="vo-tod">🔀 Otra vez todas</button></div>`;
+   const r=$("#vo-rep");if(r)r.onclick=()=>{mazo=shuffle(repasar);repasar=[];sabe=0;i=0;vuelta=false;pinta()};$("#vo-tod").onclick=()=>{mazo=shuffle(ps.slice());repasar=[];sabe=0;i=0;vuelta=false;pinta()};return}
+  const p=mazo[i];
+  const del={dib:`<img src="${p.d}" alt="">`,pal:impHTML(p)+ligHTML(p),def:`<p class="vo-gfr">${fmt(txt(p,"f"))}</p>`}[cara];
+  const det=`${cara!="dib"?`<img class="mini" src="${p.d}" alt="">`:""}${cara!="pal"?impHTML(p)+ligHTML(p):""}${cara!="def"?`<p class="vo-gfr">${fmt(txt(p,"f"))}</p>`:""}`;
+  E.innerHTML=`<div class="vo-ops2"><span>Primero ver:</span>${[["dib","el dibujo"],["pal","la palabra"],["def","la definición"]].map(([k,n])=>`<button class="vo-btn${cara==k?" pri":""}" data-cara2="${k}">${n}</button>`).join("")}${VOZ?`<button class="vo-btn" id="vo-voz" aria-pressed="${voz}">🔊 Leer en voz alta: ${voz?"sí":"no"}</button>`:""}</div>
+  <div class="vo-prog"><div class="b"><i style="width:${Math.round(100*i/mazo.length)}%"></i></div><span>Tarjeta ${i+1} de ${mazo.length}</span></div>
+  <div class="vo-gtj${vuelta?" vuelta":""}" id="vo-gtj" role="button" tabindex="0" aria-label="Toca para dar la vuelta"><div class="in"><div class="c">${del}<small>Toca para dar la vuelta</small></div><div class="c d">${det}</div></div></div>
+  <div class="vo-gbot"><button class="vo-btn" id="vo-ant" ${i?"":"disabled"}>‹ Anterior</button><button class="vo-btn no" id="vo-rp">↻ Repasar</button><button class="vo-btn si" id="vo-ss">✔ Me la sé</button></div>
+  <p class="vo-ayk">Teclado: espacio = dar la vuelta · S = me la sé · R = repasar · ← anterior</p>`;
+  const g=$("#vo-gtj");const gira=()=>{vuelta=!vuelta;g.classList.toggle("vuelta",vuelta);if(voz&&VOZ)decir(vuelta?nombre(p)+". "+txt(p,"f"):(cara=="def"?txt(p,"f"):nombre(p)))};
+  g.onclick=gira;
+  document.querySelectorAll("[data-cara2]").forEach(b=>b.onclick=()=>{cara=b.dataset.cara2;vuelta=false;pinta()});
+  const vz=$("#vo-voz");if(vz)vz.onclick=()=>{voz=!voz;pinta()};
+  $("#vo-ant").onclick=()=>{if(i){i--;vuelta=false;pinta()}};
+  $("#vo-ss").onclick=()=>{sabe++;marca(t,p.id,true);i++;vuelta=false;pinta()};
+  $("#vo-rp").onclick=()=>{repasar.push(p);marca(t,p.id,false);i++;vuelta=false;pinta()};
+  if(voz&&VOZ&&!vuelta)decir(cara=="def"?txt(p,"f"):nombre(p))};
+ document.onkeydown=e=>{if(!$("#vo-gtj")||/input|select|textarea/i.test(e.target.tagName))return;
+  if(e.key==" "){e.preventDefault();$("#vo-gtj").click()}else if(e.key.toLowerCase()=="s")$("#vo-ss").click();else if(e.key.toLowerCase()=="r")$("#vo-rp").click();else if(e.key=="ArrowLeft")$("#vo-ant").click()};
+ pinta()}
+// pregunta de elegir (dibujo → palabra o definición → dibujo)
+function preguntaElegir(p,ps,tipo,cb){const ops=shuffle([p,...shuffle(ps.filter(x=>x.id!=p.id&&x.d!=p.d)).slice(0,3)]);
+ const enun=tipo=="dib"?`<div class="vo-gq"><img src="${p.d}" alt=""><span>¿Qué palabra va con este dibujo?</span></div>`:`<div class="vo-gq"><p class="vo-gfr">${fmt(txt(p,"f").replace(new RegExp(p.w,"gi"),"…"))}</p></div>`;
+ const bots=ops.map(o=>tipo=="dib"?`<button class="vo-op2" data-id="${o.id}">${esc(nombre(o))}</button>`:`<button class="vo-op" data-id="${o.id}" aria-label="${esc(nombre(o))}"><img src="${o.d}" alt=""></button>`).join("");
+ return {html:`${enun}<div class="vo-ops">${bots}</div><div class="vo-msg" id="vo-msg"></div>`,engancha:f=>{if(f)cb=f;let hecho=false;
+  document.querySelectorAll("#vo-est [data-id]").forEach(b=>b.onclick=()=>{if(hecho)return;const ok=b.dataset.id==p.id;hecho=true;b.classList.add(ok?"ok":"no");
+   if(!ok)document.querySelector(`#vo-est [data-id="${p.id}"]`).classList.add("ok");
+   $("#vo-msg").className="vo-msg "+(ok?"ok":"no");$("#vo-msg").innerHTML=ok?`✔ ¡Muy bien! Es ${esc(nombre(p))}.`:`✘ Era <b>${esc(nombre(p))}</b>. ¡La próxima la sabrás!`;
+   if(VOZ)decir(nombre(p));setTimeout(()=>cb(ok),ok?1200:2200)})}}}
+// pregunta de escribir
+function preguntaEscribir(p,modo,cb){const pista=modo=="dictado"?`<div class="vo-gq">${VOZ?`<button class="vo-btn pri vo-big" id="vo-oir">🔊 Escuchar</button>`:""}</div>`:`<div class="vo-gq"><img src="${p.d}" alt=""><p class="vo-gfr">${fmt(txt(p,"f").replace(new RegExp(p.w,"gi"),"…"))}</p></div>`;
+ let letras=0;
+ return {html:`${pista}<div class="vo-esc">${p.a?`<span class="art">${esc(p.a)}</span>`:""}<input id="vo-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escribe la palabra"><button class="vo-btn pri" id="vo-ok">Comprobar</button><button class="vo-btn" id="vo-pis">💡 Una letra</button></div><div class="vo-msg" id="vo-msg"></div>`,
+ engancha:f=>{if(f)cb=f;const inp=$("#vo-in");inp.focus();const oir=$("#vo-oir");if(oir){oir.onclick=()=>decir(p.w);setTimeout(()=>decir(p.w),300)}
+  $("#vo-pis").onclick=()=>{letras=Math.min(p.w.length,letras+1);inp.value=p.w.slice(0,letras);inp.focus()};
+  let hecho=false;const comprueba=()=>{if(hecho||!inp.value.trim())return;const r=corrige(inp.value,p);
+   if(r=="bien"){hecho=true;$("#vo-msg").className="vo-msg ok";$("#vo-msg").innerHTML=`✔ ¡Perfecto! <b>${esc(nombre(p))}</b>`;if(VOZ)decir(nombre(p));setTimeout(()=>cb(letras==0),1300)}
+   else if(r=="tilde"){$("#vo-msg").className="vo-msg";$("#vo-msg").innerHTML=`Casi: revisa las <b>tildes</b> (o la ñ). Se escribe <b>${esc(p.w)}</b>.`;hecho=true;setTimeout(()=>cb(false),2400)}
+   else{$("#vo-msg").className="vo-msg no";$("#vo-msg").innerHTML=`✘ Se escribe <b>${esc(p.w)}</b>. ¡Cópiala para recordarla!`;hecho=true;setTimeout(()=>cb(false),2600)}};
+  $("#vo-ok").onclick=comprueba;inp.onkeydown=e=>{if(e.key=="Enter")comprueba()}}}}
+function serie(t,ps,modo,crea){let orden=shuffle(ps.slice()),r=0,bien=0;
+ const ronda=()=>{const E=$("#vo-est");
+  if(r>=orden.length){E.innerHTML=`<div class="vo-fin"><p class="vo-msg ok">🎉 ¡Has acertado ${bien} de ${orden.length}!</p><button class="vo-btn pri" id="vo-rep">Otra vez</button></div>`;$("#vo-rep").onclick=()=>serie(t,ps,modo,crea);return}
+  const p=orden[r],q=crea(p);E.innerHTML=`<div class="vo-prog"><div class="b"><i style="width:${Math.round(100*r/orden.length)}%"></i></div><span>${r+1} de ${orden.length} · ⭐ ${bien}</span></div>`+q.html;
+  q.engancha(ok=>{if(ok)bien++;marca(t,p.id,ok);r++;ronda()})};ronda()}
+const mEscribir=(t,ps)=>serie(t,ps,"escribir",p=>preguntaEscribir(p,"escribir"));
+const mDictado=(t,ps)=>VOZ?serie(t,ps,"dictado",p=>preguntaEscribir(p,"dictado")):($("#vo-est").innerHTML=`<p class="vo-msg">Este navegador no puede leer en voz alta. Prueba con «Escribir».</p>`);
+// 🧠 Aprender: elegir con dibujo → elegir con definición → escribir, hasta dominarlas
+function mAprender(t,ps){const nivel=id=>SABE[t][id]||0;
+ const ronda=()=>{const E=$("#vo-est");const pend=ps.filter(p=>nivel(p.id)<3);
+  const cuenta=[0,1,2,3].map(k=>ps.filter(p=>Math.min(3,nivel(p.id))==k).length);
+  const barra=`<div class="vo-apr"><span class="n0">Por aprender: <b>${cuenta[0]}</b></span><span class="n1">Aprendiendo: <b>${cuenta[1]+cuenta[2]}</b></span><span class="n3">Dominadas: <b>${cuenta[3]}</b></span></div>`;
+  if(!pend.length){E.innerHTML=barra+`<div class="vo-fin"><p class="vo-msg ok">🏆 ¡Dominas todas las palabras de este tema!</p><button class="vo-btn" id="vo-cero">Empezar de cero</button></div>`;$("#vo-cero").onclick=()=>{SABE[t]={};guardaSabe();ronda()};return}
+  const minN=Math.min(...pend.map(p=>nivel(p.id)));const cand=pend.filter(p=>nivel(p.id)==minN);const p=cand[Math.floor(Math.random()*cand.length)];
+  const n=nivel(p.id),q=n==0?preguntaElegir(p,ps,"dib",fin):n==1?preguntaElegir(p,ps,"def",fin):preguntaEscribir(p,"escribir",fin);
+  function fin(ok){marca(t,p.id,ok);ronda()}
+  E.innerHTML=barra+q.html;q.engancha(fin)};ronda()}
+// 📝 Test
+function mTest(t,ps){const N=Math.min(10,ps.length*2);const tipos=["dib","def","vf","esc"];let qs=[];
+ for(let k=0;k<N;k++)qs.push({p:ps[Math.floor(Math.random()*ps.length)],tipo:tipos[k%4]});qs=shuffle(qs);let r=0,bien=0,fallos=[];
+ const ronda=()=>{const E=$("#vo-est");
+  if(r>=qs.length){const nota=Math.round(10*bien/qs.length*10)/10;E.innerHTML=`<div class="vo-fin"><p class="vo-nota">${nota.toString().replace(".",",")}<small> / 10</small></p><p class="vo-msg ok">${nota>=9?"🏆 ¡Excelente!":nota>=7?"🌟 ¡Muy bien!":nota>=5?"👍 ¡Aprobado! Sigue practicando.":"💪 ¡Repasa las tarjetas y vuelve a intentarlo!"}</p>${fallos.length?`<p>Para repasar: ${[...new Set(fallos)].map(p=>`<a href="#p=${p.id}">${esc(nombre(p))}</a>`).join(", ")}</p>`:""}<button class="vo-btn pri" id="vo-rep">Otro test</button></div>`;$("#vo-rep").onclick=()=>mTest(t,ps);return}
+  const {p,tipo}=qs[r];const sig=ok=>{if(ok)bien++;else fallos.push(p);marca(t,p.id,ok);r++;ronda()};
+  const cab=`<div class="vo-prog"><div class="b"><i style="width:${Math.round(100*r/qs.length)}%"></i></div><span>Pregunta ${r+1} de ${qs.length}</span></div>`;
+  if(tipo=="vf"){const otra=shuffle(ps.filter(x=>x.id!=p.id))[0];const verdad=Math.random()<.5,def=verdad?p:otra;
+   E.innerHTML=cab+`<div class="vo-gq"><img src="${p.d}" alt=""><p class="vo-gfr"><b>${esc(nombre(p))}:</b> ${fmt(txt(def,"f"))}</p></div><p class="vo-vfp">¿Es verdadero o falso?</p><div class="vo-ops"><button class="vo-op2" data-v="1">✔ Verdadero</button><button class="vo-op2" data-v="0">✘ Falso</button></div><div class="vo-msg" id="vo-msg"></div>`;
+   let hecho=false;document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{if(hecho)return;hecho=true;const ok=(b.dataset.v=="1")==verdad;b.classList.add(ok?"ok":"no");
+    $("#vo-msg").className="vo-msg "+(ok?"ok":"no");$("#vo-msg").innerHTML=ok?"✔ ¡Correcto!":verdad?"✘ Era verdadero.":`✘ Era falso: esa frase es de <b>${esc(nombre(otra))}</b>.`;setTimeout(()=>sig(ok),ok?1100:2300)});return}
+  const q=tipo=="esc"?preguntaEscribir(p,"escribir",sig):preguntaElegir(p,ps,tipo,sig);E.innerHTML=cab+q.html;q.engancha(sig)};ronda()}
+// 🔗 Unir
+function mUnir(t,ps){const sel=shuffle(unicos(ps)).slice(0,6);const izq=shuffle(sel.slice()),der=shuffle(sel.slice());let elegido=null,hechas=0,fallos=0;
+ const E=$("#vo-est");E.innerHTML=`<div class="vo-msg" id="vo-msg">Toca un dibujo y después su palabra.</div><div class="vo-unir"><div>${izq.map(p=>`<button class="vo-u d" data-id="${p.id}"><img src="${p.d}" alt="${esc(nombre(p))}"></button>`).join("")}</div><div>${der.map(p=>`<button class="vo-u p" data-id="${p.id}">${esc(nombre(p))}</button>`).join("")}</div></div><button class="vo-btn" id="vo-rep">↺ Otra partida</button>`;
+ $("#vo-rep").onclick=()=>mUnir(t,ps);
+ E.querySelectorAll(".vo-u").forEach(b=>b.onclick=()=>{if(b.classList.contains("ok"))return;
+  if(!elegido||elegido.classList.contains(b.classList.contains("d")?"d":"p")){E.querySelectorAll(".vo-u.sel").forEach(x=>x.classList.remove("sel"));elegido=b;b.classList.add("sel");return}
+  const a=elegido;elegido=null;a.classList.remove("sel");
+  if(a.dataset.id==b.dataset.id){a.classList.add("ok");b.classList.add("ok");hechas++;marca(t,a.dataset.id,true);if(VOZ)decir(nombre(D.P[a.dataset.id]));
+   $("#vo-msg").className="vo-msg ok";$("#vo-msg").textContent=hechas==sel.length?`🎉 ¡Todas unidas${fallos?` con ${fallos} ${fallos==1?"fallo":"fallos"}`:" sin ningún fallo"}!`:"✔ ¡Bien!"}
+  else{fallos++;[a,b].forEach(x=>{x.classList.add("no");setTimeout(()=>x.classList.remove("no"),700)});$("#vo-msg").className="vo-msg no";$("#vo-msg").textContent="✘ Esas no van juntas. ¡Prueba otra vez!"}})}
+
 // ---------- imprimir ----------
 function vImprimir(t){
  const listos=D.temas.filter(x=>x.n);const sel=new Set(t&&TEMA[t]?[t]:[listos[0].id]);
@@ -379,6 +520,7 @@ function ruta(){const h=decodeURIComponent(location.hash.slice(1)),q=new URLSear
  else if(q.get("l"))vLamina(q.has("rotular"));
  else if(q.get("j")=="parejas")vParejas(q.get("t"));
  else if(q.get("j")=="quees")vQueEs(q.get("t"));
+ else if(q.get("j")=="estudiar")vEstudiar(q.get("t"),q.get("m"));
  else if(h.startsWith("imprimir"))vImprimir(q.get("t"));
  else vInicio();
  aplicaLetra();if(h)window.scrollTo({top:Math.max(0,vo.getBoundingClientRect().top+scrollY-90)})}
