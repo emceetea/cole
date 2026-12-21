@@ -119,6 +119,7 @@ body.cb-grande #cb-juego{position:fixed;inset:0;z-index:200}
 #cb-juego:fullscreen .cb-mesa,body.cb-grande .cb-mesa{grid-template-columns:minmax(0,1fr) 360px}
 #cb-juego:fullscreen .cb-msg,body.cb-grande .cb-msg{font-size:22px}
 .cb-estrella{font-style:normal;margin-left:4px}.cb-accdib{display:block;margin-top:8px}.cb-accdib svg{width:240px;height:80px}
+.cb-doc{background:#f4efe6;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:15px}.cb-doc summary{cursor:pointer;font-weight:700}.cb-doc ul{margin:6px 0 0;padding-left:20px}
 .cb-mas{margin:0 0 14px}.cb-mas>summary{cursor:pointer;font:700 18px Texto,sans-serif;background:#fff;border-radius:14px;box-shadow:0 0 0 2px var(--ink);padding:12px 16px;list-style:none}.cb-mas>summary::-webkit-details-marker{display:none}
 .cb-mas>summary small{font-weight:400;font-size:14px;color:#3d4a50;margin-left:6px}.cb-mas>summary::before{content:"▸ ";}.cb-mas[open]>summary::before{content:"▾ "}.cb-mas[open]>summary{margin-bottom:12px}
 .cb-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
@@ -284,7 +285,7 @@ body.cb-grande #cb-juego{position:fixed;inset:0;z-index:200}
  <p class="ayuda" id="cb-compa" style="margin:0"></p><div id="cb-compq" style="text-align:center"></div></div></dialog>
 <div class="cb-pant" id="cb-niv">
  <div class="cb-barra"><button id="cb-nivvolver">← Menú</button></div>
- <div class="cb-sec"><h3>Las aventuras de Sancho Ruedas</h3><p id="cb-progreso" style="margin:0 0 8px;font-weight:700"></p><p style="margin:0 0 10px">Sancho Ruedas recorre las comunidades autónomas. Cada unidad tiene un tablero con palabras, signos y dibujos, cuatro actividades y un reto: programar a Sancho para llegar a su destino. El lago no se puede pisar.</p><div class="cb-nivlista" id="cb-nivlista"></div></div>
+ <div class="cb-sec"><h3 id="cb-nivtit">Las aventuras de Sancho Ruedas</h3><p id="cb-progreso" style="margin:0 0 8px;font-weight:700"></p><p id="cb-nivdesc" style="margin:0 0 10px">Sancho Ruedas recorre las comunidades autónomas. Cada unidad tiene un tablero con palabras, signos y dibujos, cuatro actividades y un reto: programar a Sancho para llegar a su destino. El lago no se puede pisar.</p><div class="cb-nivlista" id="cb-nivlista"></div></div>
 </div>
 <div class="cb-pant" id="cb-juego">
  <p class="cb-lvltit" id="cb-lvltit"></p>
@@ -365,8 +366,8 @@ const TEMAS={
  sancho:{n:"Sancho Ruedas",quien:"Sancho Ruedas",rob:"sancho",meta:"u12_33",obj:"u14_10",obs:"olivo",tile:["#f2e2bd","#e8d4a8"],borde:"#c9a66b",txt:{meta:"la ciudad",obj:"anillos",obs:"olivos",uno:"un olivo",obj1:"anillo",todos:"todos los anillos",obsA:"los olivos"}},
  robots:{n:"Robots",rob:"robot",meta:"bateria",obj:"engranaje",obs:"caja",tile:["#e3ebf1","#d3dee7"],borde:"#9db1c0",txt:{meta:"la batería",obj:"engranajes",obs:"cajas",uno:"una caja",obj1:"engranaje",todos:"todos los engranajes",obsA:"las cajas"}},
  jardin:{n:"El jardín",rob:"abeja",meta:"colmena",obj:"flor",obs:"piedra",tile:["#c4e6a6","#b2dc93"],borde:"#7fb560",txt:{meta:"la colmena",obj:"flores",obs:"piedras",uno:"una piedra",obj1:"flor",todos:"todas las flores",obsA:"las piedras"}},};
-const PRONTO=[["conejo","El huerto","Conejo Alejo · 1.º"],["dadice","Un mundo maravilloso","Dadice"],["oso","La montaña","Oso Cresposo"]];
-const CURSO={sancho:"2.º · La península ibérica",robots:"Juego libre",jardin:"Juego libre"};
+const PRONTO=[["moci","Las emociones","Moci"],["dadice","Un mundo maravilloso","Dadice"],["oso","La montaña","Oso Cresposo"]];
+const CURSO={sancho:"2.º · La península ibérica",huerto:"1.º · El huerto de Alejo",robots:"Juego libre",jardin:"Juego libre"};
 // ================= iconos de los botones =================
 const flecha=r=>`<svg viewBox="0 0 100 100"><path d="M50 10L86 50H63V90H37V50H14Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round" transform="rotate(${r} 50 50)"/></svg>`;
 const giro=s=>`<svg viewBox="0 0 100 100"><g transform="${s<0?"translate(100 0) scale(-1 1)":""}"><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M60 4L90 24L60 44Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g></svg>`;
@@ -458,7 +459,7 @@ const NIVELES_MAS=[
   {p:"Con las sílabas del tablero, completa las palabras: ___tarra · ___ño · espa___tis · ___rrero.",t:"e",sol:["gui gui gue gue"]},
   {p:"Completa con el sonido que harían estas imágenes del tablero: si gritase el caballero, haría ___. El león haría ___.",t:"e",sol:["aaarg groar"]}]},
 {n:8,tit:"Unos San Fermines sin basura",ca:"Navarra",
- c:[["d:sarten","lago","Güe","d:u8_30"],["d:u8_01","d:u8_11","Biblioteca","d:u8_31"],["sancho","Ejército","Planta","d:u8_32"],["Güi","d:u8_13","d:u8_23","d:u8_33"]],
+ c:[["d:sartenhuevos","lago","Güe","d:u8_30"],["d:u8_01","d:u8_11","Biblioteca","d:u8_31"],["sancho","Ejército","Planta","d:u8_32"],["Güi","d:u8_13","d:u8_23","d:u8_33"]],
  d:1,par:[{x:3,y:3,n:"el pez",lleva:"u8_33"},{x:2,y:3,n:"el pimiento",lleva:"u8_23"}],deja:true,
  reto:"Ayuda a Sancho Ruedas a preparar, en la sartén, trucha rellena de pimiento: recoge el pez y el pimiento y llévalos a la sartén.",fin:[0,0],nfin:"a la sartén",
  act:[{p:"Escribe las palabras que signifiquen lo mismo (búscalas en el tablero): Tengo que regar la ___ de mi habitación. Mi papá sacó dinero del ___ para hacer la compra. Me siento en el ___ del parque cuando termino de jugar. El ascensor llega hasta la segunda ___ del edificio.",t:"e"},
@@ -524,6 +525,81 @@ const NIVELES_MAS=[
   {p:"Completa el cartel para nuestro festival de teatro del colegio, con las palabras del tablero (lugar, fecha e invitación).",t:"e"}]}
 ];
 NIVELES.push(...NIVELES_MAS);
+const NIV_HUERTO=[
+{n:1,tit:"¡Buenos días, huerto!",ca:"Seres vivos e inertes",
+ c:[["d:sol","","d:zanahoria",""],["","d:flor","","d:lechuga"],["d:piedra","","d:regadera",""],["rob","","i:1","d:mariquita"]],
+ reto:"Lleva a Alejo hasta la zanahoria.",fin:[2,0],nfin:"hasta la zanahoria",
+ cu:["Ciencias Naturales: seres vivos y objetos inertes.","Matemáticas: contar elementos.","Pensamiento computacional: secuencias cortas con flechas que mueven."],
+ act:[{p:"Toca las casillas que tienen seres vivos.",t:"c",ok:[[2,0],[1,1],[3,1],[3,3]]},
+  {p:"¿Cuántos seres vivos hay en el tablero? Escribe el número.",t:"e",sol:["4","cuatro"]}]},
+{n:2,tit:"Agua para las plantas",ca:"Lo que necesitan las plantas",
+ c:[["d:nube","","d:brote",""],["","d:lechuga","","i:sol"],["d:sol","","d:tomate",""],["rob","","","d:piedra"]],
+ carga:"regadera",reto:"Alejo lleva la regadera: riega la lechuga y el tomate, y después ve hasta la planta que está brotando.",fin:[2,0],nfin:"hasta la planta que está brotando",
+ par:[{x:1,y:1,n:"la lechuga"},{x:2,y:2,n:"el tomate"}],
+ cu:["Ciencias Naturales: las plantas necesitan agua, luz y tierra.","Lengua: relacionar el dibujo con la palabra escrita.","Pensamiento computacional: pasar por varios puntos antes de llegar a la meta."],
+ act:[{p:"Toca el dibujo del sol y la palabra «sol».",t:"c",ok:[[0,2],[3,1]]},
+  {p:"Las plantas necesitan agua y luz. ¿Qué cosa del tablero les da el agua?",t:"e",sol:["la nube","nube","la lluvia","lluvia"]}]},
+{n:3,tit:"Contamos zanahorias",ca:"Los números",
+ c:[["d:zanahoria","","x:charco","d:cesta"],["","x:charco","d:zanahoria",""],["d:zanahoria","","","i:3"],["rob","","i:5",""]],
+ reto:"Recoge las tres zanahorias y llévalas a la cesta. ¡Cuidado con los charcos!",fin:[3,0],nfin:"hasta la cesta",deja:true,
+ par:[{x:0,y:0,n:"una zanahoria",lleva:"zanahoria"},{x:2,y:1,n:"una zanahoria",lleva:"zanahoria"},{x:0,y:2,n:"una zanahoria",lleva:"zanahoria"}],
+ cu:["Matemáticas: contar y asociar la cantidad con su número.","Pensamiento computacional: esquivar obstáculos y planificar un recorrido con varias paradas."],
+ act:[{p:"¿Cuántas zanahorias hay en el tablero? Toca el número correcto.",t:"c",ok:[[3,2]]},
+  {p:"Escribe el número que va después del 3.",t:"e",sol:["4","cuatro"]}]},
+{n:4,tit:"Sílabas en el huerto",ca:"Las sílabas",
+ c:[["i:te","","x:piedra","d:tomate"],["","i:ma","",""],["x:charco","","i:pa",""],["rob","i:to","","i:la"]],
+ orden:true,reto:"Pasa, en orden, por las sílabas TO, MA y TE, y lleva a Alejo hasta el dibujo de la palabra que forman.",fin:[3,0],nfin:"hasta el tomate",
+ par:[{x:1,y:3,n:"TO"},{x:1,y:1,n:"MA"},{x:0,y:0,n:"TE"}],
+ cu:["Lengua: formar palabras uniendo sílabas.","Pensamiento computacional: seguir un orden (secuencia)."],
+ act:[{p:"Escribe la palabra que forman las sílabas por las que ha pasado Alejo.",t:"e",sol:["tomate"]},
+  {p:"Toca las sílabas que no ha usado Alejo.",t:"c",ok:[[2,2],[3,3]]}]},
+{n:5,tit:"Las partes de la planta",ca:"La planta",
+ c:[["i:flor","","","d:brote"],["","i:hoja","x:caracol",""],["i:tallo","","","i:fruto"],["rob","i:raíz","x:charco",""]],
+ orden:true,reto:"Haz crecer la planta: pasa en orden por la raíz, el tallo, la hoja y la flor, y termina en la planta.",fin:[3,0],nfin:"hasta la planta",
+ par:[{x:1,y:3,n:"la raíz"},{x:0,y:2,n:"el tallo"},{x:1,y:1,n:"la hoja"},{x:0,y:0,n:"la flor"}],
+ cu:["Ciencias Naturales: partes de la planta (raíz, tallo, hojas, flor y fruto).","Lengua: leer palabras."],
+ act:[{p:"¿Qué parte de la planta está debajo de la tierra?",t:"e",sol:["la raíz","raíz","raiz","la raiz"]},
+  {p:"Toca la parte de la planta que nos comemos cuando comemos una manzana.",t:"c",ok:[[3,2]]}]},
+{n:6,tit:"Bichos del huerto",ca:"Los animales pequeños",
+ c:[["d:abeja","","x:espantapajaros","d:caracol"],["","d:gusano","",""],["x:piedra","","d:mariquita",""],["rob","","","d:seta"]],
+ reto:"Saluda al gusano y a la mariquita, y después ve a ver a la abeja.",fin:[0,0],nfin:"hasta la abeja",
+ par:[{x:1,y:1,n:"el gusano"},{x:2,y:2,n:"la mariquita"}],
+ cu:["Ciencias Naturales: animales del entorno y sus características.","Lengua: escribir el nombre de un animal."],
+ act:[{p:"Toca los animales que pueden volar.",t:"c",ok:[[0,0],[2,2]]},
+  {p:"Escribe el nombre del animal que lleva su casa a cuestas.",t:"e",sol:["caracol","el caracol"]}]},
+{n:7,tit:"La cesta de frutas",ca:"Frutas y verduras",
+ c:[["d:fresa","","x:charco","d:cesta"],["","d:lechuga","","d:naranja"],["d:cerezas","x:charco","",""],["rob","","d:zanahoria",""]],
+ reto:"Recoge solo las frutas (la fresa, la naranja y las cerezas) y llévalas a la cesta.",fin:[3,0],nfin:"hasta la cesta",deja:true,
+ par:[{x:0,y:0,n:"la fresa",lleva:"fresa"},{x:3,y:1,n:"la naranja",lleva:"naranja"},{x:0,y:2,n:"las cerezas",lleva:"cerezas"}],
+ cu:["Ciencias Naturales: alimentación saludable; frutas y verduras.","Matemáticas: contar.","Pensamiento computacional: elegir el camino más corto."],
+ act:[{p:"Toca las verduras del tablero.",t:"c",ok:[[1,1],[2,3]]},
+  {p:"¿Cuántas frutas ha recogido Alejo? Escribe el número.",t:"e",sol:["3","tres"]}]},
+{n:8,tit:"Sumas en el huerto",ca:"La suma",
+ c:[["i:5","x:charco","i:4",""],["s:=","","","i:6"],["","i:3","x:piedra",""],["rob","i:2","s:+",""]],
+ orden:true,reto:"Pasa en orden por 2, +, 3 e = y lleva a Alejo hasta el resultado.",fin:[0,0],nfin:"hasta el resultado",
+ par:[{x:1,y:3,n:"el 2"},{x:2,y:3,n:"el signo +"},{x:1,y:2,n:"el 3"},{x:0,y:1,n:"el signo ="}],
+ cu:["Matemáticas: la suma; los signos + e =.","Pensamiento computacional: secuencia ordenada con vuelta atrás."],
+ act:[{p:"Escribe el resultado de la suma 2 + 3.",t:"e",sol:["5","cinco"]},
+  {p:"Toca el número que es uno más que 5.",t:"c",ok:[[3,1]]}]},
+{n:9,tit:"Alejo se convierte en zanahoria",ca:"El crecimiento de las plantas",
+ c:[["d:sol","","","d:zanahoria"],["","","x:espantapajaros",""],["d:regadera","x:charco","",""],["rob","d:brote","","x:piedra"]],
+ orden:true,reto:"Para que crezca la zanahoria, pasa en orden por la semilla, el agua y el sol. ¡Después, Alejo se convierte en zanahoria!",fin:[3,0],nfin:"hasta la zanahoria",
+ par:[{x:1,y:3,n:"la semilla"},{x:0,y:2,n:"el agua"},{x:0,y:0,n:"el sol"}],
+ cu:["Ciencias Naturales: del brote a la planta; qué necesita para crecer.","Pensamiento computacional: secuencia con vueltas atrás."],
+ act:[{p:"Toca lo que necesita la semilla para crecer.",t:"c",ok:[[0,2],[0,0]]},
+  {p:"Escribe cómo se llama el conejo que se convierte en zanahoria.",t:"e",sol:["alejo"]}]},
+{n:10,tit:"La fiesta del huerto",ca:"Repaso",
+ c:[["d:calabaza","x:charco","","d:cesta"],["","","x:charco","d:tomate"],["d:mazorca","x:piedra","",""],["rob","","d:lechuga","x:charco"]],
+ reto:"Recoge todas las verduras (calabaza, mazorca, lechuga y tomate) y llévalas a la cesta.",fin:[3,0],nfin:"hasta la cesta",deja:true,
+ par:[{x:0,y:0,n:"la calabaza",lleva:"calabaza"},{x:0,y:2,n:"la mazorca",lleva:"mazorca"},{x:2,y:3,n:"la lechuga",lleva:"lechuga"},{x:3,y:1,n:"el tomate",lleva:"tomate"}],
+ cu:["Ciencias Naturales: verduras del huerto.","Matemáticas: comparar tamaños y contar.","Lengua: escribir palabras con «ca».","Pensamiento computacional: planificar un recorrido largo con varias paradas."],
+ act:[{p:"Toca la verdura más grande del tablero.",t:"c",ok:[[0,0]]},
+  {p:"¿Cuántas verduras ha recogido Alejo? Escribe el número.",t:"e",sol:["4","cuatro"]},
+  {p:"Escribe una palabra del huerto que empiece por «ca».",t:"e"}]}];
+
+const SERIES={sancho:{tit:"Las aventuras de Sancho Ruedas",ud:"Unidad",fle:"",lista:NIVELES,desc:"Sancho Ruedas recorre las comunidades autónomas. Cada unidad tiene un tablero con palabras, signos y dibujos, actividades y un reto: programar a Sancho para llegar a su destino. El lago no se puede pisar."},
+ huerto:{tit:"El huerto de Alejo",ud:"Nivel",fle:"mueven",lista:NIV_HUERTO,desc:"Para 1.º. Alejo, el conejo, cuida el huerto: riega, recoge frutas y verduras, cuenta, forma palabras con sílabas y aprende cómo crecen las plantas. Diez niveles con flechas que mueven; las casillas con borde rojo no se pueden pisar."}};
+NIVELES.forEach(l=>l.tm="sancho");NIV_HUERTO.forEach(l=>l.tm="huerto");
 const PRONTO_NIV=[];
 let LVL=null,ACT=null,MARCAS={};
 // dibujos originales de Santiago, vectorizados
@@ -544,10 +620,14 @@ moneda:`<circle cx="50" cy="50" r="30" fill="#f2c230" stroke="${INK}" stroke-wid
 valla:`<g stroke="${INK}" stroke-width="3.5"><rect x="20" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="71" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="10" y="30" width="80" height="26" rx="3" fill="#fff"/></g><g fill="#e0533d">${[0,1,2,3].map(i=>`<path d="M${17+i*19} 32h10l-8 22h-10z"/>`).join("")}</g><rect x="10" y="30" width="80" height="26" rx="3" fill="none" stroke="${INK}" stroke-width="3.5"/>`,
 bache:`<path d="M16 56Q18 36 42 38Q60 26 76 42Q90 56 74 68Q54 82 32 74Q14 70 16 56Z" fill="#555c61" stroke="${INK}" stroke-width="3.5"/><path d="M14 40L22 46M84 32L76 40M86 76L78 70" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`});
 const VARS={sancho:{objs:["u14_10","libro","botella","camiseta"],obss:["olivo","lago","u13_22"]},robots:{objs:["engranaje","tuerca","tornillo"],obss:["caja","barril","aceite"]},jardin:{objs:["flor","seta","fresa"],obss:["piedra","charco","tronco"]}};
+TEMAS.huerto={n:"El huerto",quien:"Alejo",rob:"p:conejo",meta:"cesta",obj:"zanahoria",obs:"charco",tile:["#eef3d2","#dfe9b8"],borde:"#9cba6a",noRota:true,mira:"der",
+ txt:{meta:"la cesta",obj:"frutas y verduras",obs:"obstáculos",uno:"un obstáculo",obj1:"fruta o verdura",todos:"todas las frutas y verduras",obsA:"los obstáculos",objA:"las frutas y verduras"}};
+VARS.huerto={objs:["zanahoria","lechuga","tomate","fresa","calabaza","mazorca","naranja","cerezas"],obss:["charco","piedra","espantapajaros","caracol"]};
 for(const t in VARS)Object.assign(TEMAS[t],VARS[t]);
 TEMAS.sancho.txt.objA="los anillos";TEMAS.robots.txt.objA="los engranajes";TEMAS.jardin.txt.objA="las flores";
-const NOMS={u14_10:"un anillo",u13_22:"una señal de stop",u12_33:"la ciudad",anillo:"un anillo",libro:"un libro",botella:"una botella",camiseta:"una camiseta",olivo:"un olivo",lago:"el lago",cono:"un cono",engranaje:"un engranaje",tuerca:"una tuerca",tornillo:"un tornillo",caja:"una caja",barril:"un barril",aceite:"una mancha de aceite",flor:"una flor",seta:"una seta",fresa:"una fresa",piedra:"una piedra",charco:"un charco",tronco:"un tronco",paquete:"un paquete",carta:"una carta",moneda:"una moneda",valla:"una valla",bache:"un bache"};
-const FICH=["acueducto","botella","camiseta","cuadro","hombre","jirafa","lago","libro","mesa","mujer","nina","nino","pantalon","pez","pulpo","u10_00","u10_01","u10_03","u10_12","u10_20","u10_22","u10_23","u10_30","u10_33","u11_00","u11_01","u11_03","u11_12","u11_13","u11_22","u11_31","u12_00","u12_01","u12_12","u12_21","u12_22","u12_33","u13_02","u13_10","u13_11","u13_13","u13_22","u13_23","u13_30","u13_32","u14_02","u14_10","u15_02","u15_10","u15_22","u15_30","u15_32","u15_33","u4_01","u4_10","u4_12","u4_13","u4_23","u4_31","u4_32","u5_01","u5_03","u5_11","u5_13","u5_22","u5_30","u6_01","u6_03","u6_20","u6_30","u7_11","u7_12","u7_13","u7_20","u7_21","u7_32","u8_00","u8_01","u8_11","u8_13","u8_23","u8_30","u8_31","u8_32","u8_33","u9_02","u9_11","u9_13","u9_33"],PERS=["conejo","dadice","oso","zanahoria"];
+const NOMS={zanahoria:"una zanahoria",lechuga:"una lechuga",tomate:"un tomate",calabaza:"una calabaza",mazorca:"una mazorca",naranja:"una naranja",cerezas:"unas cerezas",espantapajaros:"el espantapájaros",caracol:"un caracol",gusano:"un gusano",mariquita:"una mariquita",regadera:"una regadera",cesta:"la cesta",brote:"una planta",nube:"una nube",pala:"una pala",carretilla:"una carretilla",u14_10:"un anillo",u13_22:"una señal de stop",u12_33:"la ciudad",anillo:"un anillo",libro:"un libro",botella:"una botella",camiseta:"una camiseta",olivo:"un olivo",lago:"el lago",cono:"un cono",engranaje:"un engranaje",tuerca:"una tuerca",tornillo:"un tornillo",caja:"una caja",barril:"un barril",aceite:"una mancha de aceite",flor:"una flor",seta:"una seta",fresa:"una fresa",piedra:"una piedra",charco:"un charco",tronco:"un tronco",paquete:"un paquete",carta:"una carta",moneda:"una moneda",valla:"una valla",bache:"un bache"};
+const FICH=["abeja","aceite","acueducto","anillo","bache","barril","bateria","botella","brote","caja","calabaza","camiseta","caracol","carretilla","carta","cerezas","cesta","charco","ciudad","cochemorado","colmena","cono","cuadro","engranaje","espantapajaros","flor","fresa","gusano","hombre","jirafa","lago","lechuga","libro","mariquita","mazorca","mesa","meta","moneda","mujer","naranja","nina","nino","nube","olivo","pala","pantalon","paquete","pez","piedra","pulpo","regadera","robot","sarten","sartenhuevos","seta","tomate","tornillo","tronco","tuerca","u10_00","u10_01","u10_03","u10_12","u10_20","u10_22","u10_23","u10_30","u10_33","u11_00","u11_01","u11_03","u11_12","u11_13","u11_22","u11_31","u12_00","u12_01","u12_12","u12_21","u12_22","u12_33","u13_02","u13_10","u13_11","u13_13","u13_22","u13_23","u13_30","u13_32","u14_02","u14_10","u15_02","u15_10","u15_22","u15_30","u15_32","u15_33","u4_01","u4_10","u4_12","u4_13","u4_23","u4_31","u4_32","u5_01","u5_03","u5_11","u5_13","u5_22","u5_30","u6_01","u6_03","u6_20","u6_30","u7_11","u7_12","u7_13","u7_20","u7_21","u7_32","u8_00","u8_01","u8_11","u8_13","u8_23","u8_30","u8_31","u8_32","u8_33","u9_02","u9_11","u9_13","u9_33","valla","zanahoria"],PERS=["conejo","dadice","moci","oso","zanahoria"];
+FICH.forEach(n=>DIBUJOS.add(n));
 let MIA={quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der",imgs:{}};
 try{const g=JSON.parse(localStorage.getItem("colebot-mitema")||"null");if(g)MIA=Object.assign(MIA,g)}catch(e){}
 function ico(n){
@@ -585,7 +665,8 @@ function casilla(x,y,S){const L=cfg.lin,g=[0,2,3.5,6][cfg.gro||2];
 function contar(l){return l.reduce((a,n)=>a+1+(n.cuerpo?contar(n.cuerpo):0),0)}
 function celdaSVG(v,x,y){
  const X=x*100,Y=y*100;
- if(v=="sancho")return "";
+ if(v=="sancho"||v=="rob"||v=="")return "";
+ if(v.startsWith("x:"))v="d:"+v.slice(2);
  if(v=="lago")v="d:lago";
  if(v.startsWith("d:")){const n=v.slice(2);
   if(DIBUJOS.has(n)||/^u\d+_/.test(n))return `<image href="dibujos/${n}.svg" x="${X+7}" y="${Y+7}" width="86" height="86" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`;
@@ -602,24 +683,27 @@ function celdaSVG(v,x,y){
  let {lin,fs}=mejor;const apretar=fs<27;if(apretar)fs=Math.min(27,88/(lin.length*1.08));
  const alto=fs*1.08,y0=Y+50-(lin.length-1)*alto/2+fs*.3;
  return `<text text-anchor="middle" font-family="${imp?"CImpB":"CLig"},sans-serif" font-size="${fs}" fill="${INK}" pointer-events="none">${lin.map((l,i)=>`<tspan x="${X+50}" y="${y0+i*alto}"${apretar&&l.length*fs*.55>86?` textLength="86" lengthAdjust="spacingAndGlyphs"`:""}>${l}</tspan>`).join("")}</text>`}
-function hechas(){try{return new Set(JSON.parse(localStorage.getItem("colebot-hechas")||"[]"))}catch(e){return new Set()}}
-function marcaHecha(n){const H=hechas();H.add(n);try{localStorage.setItem("colebot-hechas",JSON.stringify([...H]))}catch(e){}}
-document.addEventListener("click",e=>{if(e.target.id=="cb-borrap"){if(confirm("¿Borrar las estrellas de este navegador?")){try{localStorage.removeItem("colebot-hechas")}catch(err){}abrirNiveles()}}});
-function abrirNiveles(){
+function hechas(){try{return new Set(JSON.parse(localStorage.getItem("colebot-hechas")||"[]").map(x=>typeof x=="number"?"sancho:"+x:x))}catch(e){return new Set()}}
+function marcaHecha(n){const H=hechas();H.add(LVL.tm+":"+n);try{localStorage.setItem("colebot-hechas",JSON.stringify([...H]))}catch(e){}}
+document.addEventListener("click",e=>{if(e.target.id=="cb-borrap"){if(confirm("¿Borrar las estrellas de esta temática en este navegador?")){const H=[...hechas()].filter(x=>!x.startsWith(SER+":"));try{localStorage.setItem("colebot-hechas",JSON.stringify(H))}catch(err){}abrirNiveles()}}});
+let SER="sancho";
+function abrirNiveles(tm){if(tm&&SERIES[tm])SER=tm;const SS=SERIES[SER];$("cb-nivtit").textContent=SS.tit;$("cb-nivdesc").textContent=SS.desc;
  $("cb-menu").classList.remove("on");$("cb-juego").classList.remove("on");$("cb-niv").classList.add("on");
- const H=hechas();$("cb-progreso").innerHTML=H.size?`⭐ Has superado ${H.size} de ${NIVELES.length} unidades en este navegador. <button id="cb-borrap" style="font:14px Texto,sans-serif;border:0;background:none;text-decoration:underline;cursor:pointer;color:#3d4a50">Borrar el progreso</button>`:"Cada unidad superada se marca con una estrella ⭐.";
- $("cb-nivlista").innerHTML=NIVELES.map(l=>`<button class="cb-nivcard" data-n="${l.n}"><b>${l.n}${H.has(l.n)?'<i class="cb-estrella">⭐</i>':""}</b><span>${l.tit}</span><small>${l.ca}</small></button>`).join("")+PRONTO_NIV.map(([n,t,c])=>`<button class="cb-nivcard" disabled><b>${n}</b><span>${t}</span><small>${c} · pronto</small></button>`).join("");
+ const H0=hechas(),H=new Set([...H0].filter(x=>x.startsWith(SER+":")).map(x=>+x.split(":")[1]));$("cb-progreso").innerHTML=H.size?`⭐ Has superado ${H.size} de ${SS.lista.length} ${SS.ud=="Nivel"?"niveles":"unidades"} en este navegador. <button id="cb-borrap" style="font:14px Texto,sans-serif;border:0;background:none;text-decoration:underline;cursor:pointer;color:#3d4a50">Borrar el progreso</button>`:"Cada nivel superado se marca con una estrella ⭐.";
+ $("cb-nivlista").innerHTML=SS.lista.map(l=>`<button class="cb-nivcard" data-n="${l.n}"><b>${l.n}${H.has(l.n)?'<i class="cb-estrella">⭐</i>':""}</b><span>${l.tit}</span><small>${l.ca}</small></button>`).join("")+(SER=="sancho"?PRONTO_NIV:[]).map(([n,t,c])=>`<button class="cb-nivcard" disabled><b>${n}</b><span>${t}</span><small>${c} · pronto</small></button>`).join("");
  $("cb-niv").scrollIntoView({behavior:"smooth",block:"start"})}
 function empezarNivel(n){
- LVL=NIVELES.find(l=>l.n==n);cfg.cols=cfg.rows=4;T=TEMAS.sancho;
- const obs=new Set();let rob={x:0,y:0,d:LVL.d};
- LVL.c.forEach((fila,y)=>fila.forEach((v,x)=>{if(v=="lago"&&!LVL.lagoOk)obs.add(k(x,y));if(v=="sancho"){rob.x=x;rob.y=y}}));
+ const tm=arguments[1]||SER||"sancho",SS=SERIES[tm];SER=tm;
+ LVL=SS.lista.find(l=>l.n==n);cfg.rows=LVL.c.length;cfg.cols=LVL.c[0].length;T=TEMAS[tm];
+ if(SS.fle&&cfg.fle!=SS.fle){cfg.fle=SS.fle;marca("o-fle",SS.fle)}
+ const obs=new Set();let rob={x:0,y:0,d:LVL.d||0};
+ LVL.c.forEach((fila,y)=>fila.forEach((v,x)=>{if(v=="lago"&&!LVL.lagoOk)obs.add(k(x,y));if(v.startsWith("x:"))obs.add(k(x,y));if(v=="sancho"||v=="rob"){rob.x=x;rob.y=y}}));
  (LVL.obs||[]).forEach(([x,y])=>obs.add(k(x,y)));
  TAB={robot:rob,meta:null,objs:new Set(),obs,tipo:new Map()};
  SEQ=[];destino=null;ids=new Map();porId=new Map();ACT=null;MARCAS={};
  paleta();vista();editando=false;$("cb-herr").classList.remove("on");
  document.body.classList.add("cb-modoniv");
- $("cb-lvltit").innerHTML=`<b>Unidad ${LVL.n}:</b> ${LVL.tit} <small>· ${LVL.ca}</small>`;
+ $("cb-lvltit").innerHTML=`<b>${SS.ud} ${LVL.n}:</b> ${LVL.tit} <small>· ${LVL.ca}</small>`;
  actividades();
  $("cb-niv").classList.remove("on");$("cb-juego").classList.add("on");reiniciar();
  $("cb-juego").scrollIntoView({behavior:"smooth",block:"start"})}
@@ -627,7 +711,7 @@ function actividades(){
  const box=$("cb-acts");
  const hayE=LVL.act.some(a=>a.t=="e");
  box.className="cb-sec "+(MODOR=="arr"?"cb-arr":"cb-esc");
- box.innerHTML=`<h3>Actividades del tablero</h3>`+(hayE?`<div class="cb-modo"><b>Para responder:</b><button data-m="esc" aria-pressed="${MODOR=="esc"}">✍️ Escribir</button><button data-m="arr" aria-pressed="${MODOR=="arr"}">🧩 Arrastrar o tocar palabras</button></div>`:"")+LVL.act.map((a,i)=>`<div class="cb-act" data-i="${i}"><p><b>${i+1}.</b> ${a.p}</p>`+
+ box.innerHTML=(LVL.cu?`<details class="cb-doc"><summary>👩‍🏫 Para el docente: qué se trabaja en este nivel</summary><ul>${LVL.cu.map(x=>`<li>${x}</li>`).join("")}</ul><p class="ayuda" style="margin:4px 0 0">Ver la justificación curricular completa al final de la página.</p></details>`:"")+`<h3>Actividades del tablero</h3>`+(hayE?`<div class="cb-modo"><b>Para responder:</b><button data-m="esc" aria-pressed="${MODOR=="esc"}">✍️ Escribir</button><button data-m="arr" aria-pressed="${MODOR=="arr"}">🧩 Arrastrar o tocar palabras</button></div>`:"")+LVL.act.map((a,i)=>`<div class="cb-act" data-i="${i}"><p><b>${i+1}.</b> ${a.p}</p>`+
   (a.t=="c"?`<div class="cb-actb"><button data-a="marcar">👆 Marcar en el tablero</button><button data-a="comprobar">Comprobar</button><span class="cb-res"></span></div>`
   :`<div class="cb-actb"><input type="text" aria-label="Respuesta ${i+1}" placeholder="Escribe aquí tu respuesta"><span class="cb-huecos">${Array.from({length:huecos(a)},(_,j)=>`<span class="cb-h2" data-h="${j}" role="button" aria-label="Hueco ${j+1}"></span>`).join("")}</span>${a.sol?`<button data-a="comprobar">Comprobar</button>`:""}<span class="cb-res"></span></div><div class="cb-banco2">${bancoAct(a).map(w=>`<button class="cb-pal2" data-w="${w.replace(/"/g,"&quot;")}">${w}</button>`).join("")}</div>`)+`</div>`).join("");
 }
@@ -676,32 +760,32 @@ function ponerCarga(){const g=$("cb-carga");if(g)g.innerHTML=cargaSVG()}
 function llegadaNivel(){
  if(!LVL)return;const P=LVL.par||[];
  P.forEach((p,i)=>{if(EST.x==p.x&&EST.y==p.y&&!EST.vis.has(i)&&(!LVL.orden||P.slice(0,i).every((_,j)=>EST.vis.has(j)))){
-  EST.vis.add(i);if(p.deja)EST.carga=[];if(p.lleva)EST.carga.push(p.lleva);ponerCarga();SON.coger();chispas(p.x,p.y,["#f2c230","#fff3a8","#5bc489"],12);
-  msg(`✔ Sancho Ruedas ha pasado por ${p.n}.`,"bien")}});
+  EST.vis.add(i);document.querySelectorAll("#cb-tab .cb-mk").forEach(m=>{if(+m.getAttribute("x")==p.x*100+5&&+m.getAttribute("y")==p.y*100+5&&m.getAttribute("stroke")=="#2e9e44")m.remove()});if(p.deja)EST.carga=[];if(p.lleva)EST.carga.push(p.lleva);ponerCarga();SON.coger();chispas(p.x,p.y,["#f2c230","#fff3a8","#5bc489"],12);
+  msg(`✔ ${T.quien} ha pasado por ${p.n}.`,"bien")}});
  const [fx,fy]=LVL.fin;
  if(EST.x==fx&&EST.y==fy&&EST.vis.size==P.length){SON.coger();chispas(fx,fy,["#f2c230","#fff3a8","#ef9a55"],10)}}
 function resultadoNivel(){
  const [fx,fy]=LVL.fin,P=LVL.par||[],faltan=P.filter((_,i)=>!EST.vis.has(i)).map(p=>p.n);
  const enFin=EST.x==fx&&EST.y==fy;
  if(enFin&&!faltan.length){if(LVL.deja){EST.carga=[];ponerCarga()}SON.bien();fiesta();marcaHecha(LVL.n);
-  msg(`🎉 ¡Muy bien! Sancho Ruedas ha llegado ${LVL.nfin}. <small>Lo has hecho con ${aplanar(SEQ).length} órdenes. Ahora escribe en tu cuaderno las indicaciones que le has dado.</small>`,"bien");return}
+  msg(`🎉 ¡Muy bien! ${T.quien} ha llegado ${LVL.nfin}. <small>Lo has hecho con ${aplanar(SEQ).length} órdenes. Ahora escribe en tu cuaderno las indicaciones que le has dado.</small>`,"bien");return}
  const lista=faltan.length>1?faltan.slice(0,-1).join(", ")+" y "+faltan[faltan.length-1]:faltan[0];
- if(enFin)msg(`Sancho Ruedas ha llegado ${LVL.nfin}, pero antes tenía que pasar por ${lista}${LVL.orden?" (y en orden)":""}.`,"mal");
- else msg(`Sancho Ruedas no ha llegado ${LVL.nfin}${faltan.length?`, y le falta pasar por ${lista}`:""}. Revisa las órdenes o prueba el paso a paso.`,"mal")}
+ if(enFin)msg(`${T.quien} ha llegado ${LVL.nfin}, pero antes tenía que pasar por ${lista}${LVL.orden?" (y en orden)":""}.`,"mal");
+ else msg(`${T.quien} no ha llegado ${LVL.nfin}${faltan.length?`, y le falta pasar por ${lista}`:""}. Revisa las órdenes o prueba el paso a paso.`,"mal")}
 
 // ================= menú =================
 const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false,obj:"auto",cond:{},max:8,col2:"tema",cas:"ajedrez",marc:true,lin:"blanca",gro:2,plin:"#1e6fd9",pc1:"#cfe8f5",pc2:"#f3e3bf",pmar:"#6fa9c9"};
 function grupo(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
 function pintarTemas(){
  const niv=cfg.modo=="niveles";
- $("o-tema").innerHTML=Object.entries(TEMAS).map(([k,t])=>{const off=niv&&k!="sancho";return `<button data-v="${k}" aria-pressed="${k==cfg.tema}" ${off?"disabled":""}><svg viewBox="0 0 100 100">${D[t.rob]}</svg>${t.n}${niv&&CURSO[k]?`<small>${CURSO[k]}</small>`:""}</button>`}).join("")+
+ $("o-tema").innerHTML=Object.entries(TEMAS).map(([k,t])=>{const off=niv&&!SERIES[k];return `<button data-v="${k}" aria-pressed="${k==cfg.tema}" ${off?"disabled":""}><svg viewBox="0 0 100 100">${ico(t.rob)}</svg>${t.n}${niv&&CURSO[k]?`<small>${CURSO[k]}</small>`:""}</button>`}).join("")+
   `<button data-v="mia" aria-pressed="${cfg.tema=="mia"}" ${niv?"disabled":""}>${MIA.rob?`<svg viewBox="0 0 100 100">${ico(MIA.rob)}</svg>`:`<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="14" fill="#fff" stroke="${INK}" stroke-width="4" stroke-dasharray="9 7"/><path d="M50 32V68M32 50H68" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></svg>`}Mi temática<small>Con tus imágenes</small></button>`+
   PRONTO.map(([f,n,c])=>`<button disabled><img src="personajes/${f}.svg" alt="" style="width:64px;height:64px;object-fit:contain">${n}<small>${niv?c:c.replace(/ · \d\.º/,"")} · pronto</small></button>`).join("")}
 pintarTemas();
 grupo("o-tema",v=>{cfg.tema=v;$("o-mia").hidden=v!="mia";if(v=="mia")pintarMia();prevTab()});
 cfg.modo="libre";
-grupo("o-modo",v=>{cfg.modo=v;if(v=="niveles"){cfg.tema="sancho";$("o-mia").hidden=true}pintarTemas();document.querySelectorAll(".cb-tamlibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"){cfg.fle="giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v=="giran"));$("o-fle-ayuda").textContent=AYF.giran}
- $("o-modo-ayuda").textContent=v=="niveles"?"Cada temática tiene sus niveles para un curso. Ya está lista «La península ibérica» con Sancho Ruedas (2.º): 15 unidades con tablero de contenidos, actividades y reto.":"En el juego libre montas tú el tablero o pides uno sorpresa."});
+grupo("o-modo",v=>{cfg.modo=v;if(v=="niveles"){if(!SERIES[cfg.tema])cfg.tema="sancho";$("o-mia").hidden=true}pintarTemas();document.querySelectorAll(".cb-tamlibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"){cfg.fle="giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v=="giran"));$("o-fle-ayuda").textContent=AYF.giran}
+ $("o-modo-ayuda").textContent=v=="niveles"?"Cada temática tiene sus niveles para un curso. Ya están «El huerto de Alejo» (1.º, 10 niveles) y «La península ibérica» con Sancho Ruedas (2.º, 15 unidades), con tablero de contenidos, actividades y reto.":"En el juego libre montas tú el tablero o pides uno sorpresa."});
 for(const s of ["o-col","o-fil"])$(s).innerHTML=[2,3,4,5,6,7,8].map(n=>`<option ${n==5?"selected":""}>${n}</option>`).join("");
 grupo("o-tam",v=>{$("o-otro").hidden=v!="otro";if(v!="otro"){const [c,r]=v.split("x");cfg.cols=+c;cfg.rows=+r}else leerOtro()});
 function leerOtro(){cfg.cols=+$("o-col").value;cfg.rows=+$("o-fil").value}
@@ -731,12 +815,16 @@ function dibujar(){
  s.push(`<rect x="-6" y="-6" width="${c*S+12}" height="${r*S+12}" rx="14" fill="${LVL?T.borde:estilo().b}"/>`);
  for(let y=0;y<r;y++)for(let x=0;x<c;x++)s.push(LVL?`<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="#fff" stroke="${INK}" stroke-width="4"/>`:casilla(x,y,S));
  if(LVL)LVL.c.forEach((f,y)=>f.forEach((v,x)=>s.push(celdaSVG(v,x,y))));
+ if(LVL&&cfg.marc){const r=(x,y,c,da)=>`<rect class="cb-mk" x="${x*S+5}" y="${y*S+5}" width="90" height="90" rx="14" fill="none" stroke="${c}" stroke-width="2.5" ${da?'stroke-dasharray="9 6"':""} pointer-events="none"/>`;
+  for(const o of EST.obs){const [x,y]=o.split(",").map(Number);s.push(r(x,y,"#d32f2f"))}
+  (LVL.par||[]).forEach((p,i)=>{if(!EST.vis.has(i))s.push(r(p.x,p.y,"#2e9e44",1))});
+  s.push(r(LVL.fin[0],LVL.fin[1],"#1e6fd9"))}
  const pon=(nom,x,y,extra,cl,mk)=>`<g ${extra||""} transform="translate(${x*S} ${y*S})" pointer-events="none">${mk||""}<g class="${cl||""}">${ico(nom)}</g></g>`;
  const MK=!LVL&&cfg.marc,mkR=MK?`<rect class="cb-mk" x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#d32f2f" stroke-width="2.5"/>`:"",mkV=MK?`<rect class="cb-mk" x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#2e9e44" stroke-width="2.5" stroke-dasharray="9 6"/>`:"",mkRd=MK?`<rect class="cb-mk" x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#d32f2f" stroke-width="2.5" stroke-dasharray="9 6"/>`:"",mkA=MK?`<rect class="cb-mk" x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#1e6fd9" stroke-width="2.5"/>`:"";
  if(TAB.meta)s.push(pon(T.meta,TAB.meta.x,TAB.meta.y,"","a-meta",["meta","evitar","ida"].includes(RR.obj)||LVL?mkA:""));
  for(const o of EST.objs){const [x,y]=o.split(",").map(Number);const tp=EST.tipo.get(o)||T.obj;const mko=LVL?"":RR.obj=="evitar"?(pedido(o)?mkRd:""):(RR.obj=="coger"||RR.obj=="meta"&&RR.con)&&pedido(o)?mkV:"";s.push(pon(tp,x,y,`data-o="${o}"`,tp=="engranaje"?"a-gira":"a-obj",mko))}
  if(!LVL)for(const o of EST.obs){const [x,y]=o.split(",").map(Number);s.push(pon(EST.tipo.get(o)||T.obs,x,y,`data-b="${o}"`,"",mkR))}
- if(T.noRota){const m=espejo();s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px)"><g class="cb-cuerpo"><g id="cb-flip" style="transform:scaleX(${m})"><g transform="translate(-50 -50)">${ico(T.rob)}</g></g></g><g transform="translate(30 30)"><g id="cb-flecha" style="transform:rotate(${EST.rot}deg)"><circle r="15" fill="#f2c230" stroke="${INK}" stroke-width="3"/><path d="M0 -9L8 3H3V9H-3V3H-8Z" fill="${INK}"/></g></g></g></svg>`)}
+ if(T.noRota){const m=espejo();s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px)"><g class="cb-cuerpo"><g id="cb-flip" style="transform:scaleX(${m})"><g transform="translate(-50 -50)">${ico(T.rob)}</g></g><g transform="translate(-50 -50)"><g id="cb-carga">${cargaSVG()}</g></g></g><g transform="translate(30 30)"><g id="cb-flecha" style="transform:rotate(${EST.rot}deg)"><circle r="15" fill="#f2c230" stroke="${INK}" stroke-width="3"/><path d="M0 -9L8 3H3V9H-3V3H-8Z" fill="${INK}"/></g></g></g></svg>`)}
  else s.push(`<g id="cb-rob" class="cb-robot" pointer-events="none" style="transform:translate(${EST.x*S+50}px,${EST.y*S+50}px) rotate(${EST.rot}deg)"><g class="cb-cuerpo"><g transform="translate(-50 -50)">${ico(T.rob)}<g id="cb-carga">${cargaSVG()}</g></g></g></g></svg>`);
  $("cb-tab").innerHTML=s.join("");if(LVL)dibujarMarcas();
 }
@@ -857,11 +945,11 @@ async function ejecutar(n){
  if(c=="fwd"||c=="back"||c=="saltar"||c=="empujar"){
   const sg=c=="back"?-1:1,pasos=c=="saltar"?2:1;
   const nx=EST.x+DX[EST.d]*sg*pasos,ny=EST.y+DY[EST.d]*sg*pasos;
-  if(!dentro(nx,ny)){await choque();return `¡Uy! ${LVL?"Sancho Ruedas":T.quien||"El robot"} se saldría del tablero.`}
+  if(!dentro(nx,ny)){await choque();return `¡Uy! ${T.quien||"El robot"} se saldría del tablero.`}
   if(c=="empujar"&&EST.obs.has(k(nx,ny))){const bx=nx+DX[EST.d],by=ny+DY[EST.d];
    if(!dentro(bx,by)||EST.obs.has(k(bx,by))){await choque();return "¡No se puede empujar! Detrás no hay sitio."}
    EST.obs.delete(k(nx,ny));EST.obs.add(k(bx,by));{const tp=EST.tipo.get(k(nx,ny));EST.tipo.delete(k(nx,ny));if(tp)EST.tipo.set(k(bx,by),tp)}const g=document.querySelector(`[data-b="${nx},${ny}"]`);if(g){g.setAttribute("data-b",k(bx,by));g.style.transition=`transform ${vel/1000}s`;g.setAttribute("transform",`translate(${bx*100} ${by*100})`)}}
-  else if(EST.obs.has(k(nx,ny))){await choque();return LVL?"¡Cuidado! El lago no se puede pisar.":`¡Choque! Hay ${NOMS[EST.tipo.get(k(nx,ny))]||TX().uno} en el camino.`}
+  else if(EST.obs.has(k(nx,ny))){await choque();return LVL?(()=>{const v=LVL.c[ny][nx];return v=="lago"?"¡Cuidado! El lago no se puede pisar.":`¡Cuidado! ${(NOMS[v.slice(2)]||"Eso").replace(/^./,c=>c.toUpperCase())} no se puede pisar.`})():`¡Choque! Hay ${NOMS[EST.tipo.get(k(nx,ny))]||TX().uno} en el camino.`}
   EST.x=nx;EST.y=ny;const dur=c=="saltar"?vel*1.3:vel;moverRobot(dur,c=="saltar"?"cubic-bezier(.45,0,.55,1)":curvaPaso());if(!FLUJO.a)SON.paso();
   if(c=="saltar"){const g=document.querySelector("#cb-rob .cb-cuerpo");if(g&&g.animate)g.animate([{transform:"scale(1)",filter:"none"},{transform:"scale(1.35)",filter:"drop-shadow(0 18px 6px rgba(0,0,0,.35))"},{transform:"scale(1)",filter:"none"}],{duration:dur,easing:"ease-in-out"})}
   await espera(FLUJO.b&&c!="saltar"?dur-25:dur);
@@ -1063,14 +1151,14 @@ function estadoCompartido(){
 function qrSVG(t){try{const q=new QRCode(-1,QRErrorCorrectLevel.L);q.addData(t);q.make();const n=q.getModuleCount();let p="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c+4} ${r+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${n+8} ${n+8}" style="width:min(300px,70vw);height:auto;background:#fff" role="img" aria-label="Código QR del enlace"><path d="${p}" fill="#000"/></svg>`}catch(e){return "<p>El enlace es demasiado largo para un código QR. Usa «Copiar».</p>"}}
 $("cb-compb").onclick=()=>{let url,aviso="";
- if(LVL){url=location.origin+location.pathname+"#u="+LVL.n;aviso="El enlace abre directamente esta unidad de Sancho Ruedas."}
+ if(LVL){url=location.origin+location.pathname+"#u="+(LVL.tm=="sancho"?LVL.n:LVL.tm+"-"+LVL.n);aviso="El enlace abre directamente este nivel."}
  else{const [o,av]=estadoCompartido();url=location.origin+location.pathname+"#r="+b64e(JSON.stringify(o));if(av)aviso="Ojo: las imágenes subidas desde tu dispositivo no viajan en el enlace; se cambian por dibujos de Colebot."}
  $("cb-compu").value=url;$("cb-compa").textContent=aviso;$("cb-compq").innerHTML=qrSVG(url);$("cb-compd").showModal()};
 $("cb-compx").onclick=()=>$("cb-compd").close();
 $("cb-compc").onclick=()=>{const i=$("cb-compu");i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(()=>{$("cb-compc").textContent="¡Copiado!"},()=>{document.execCommand&&document.execCommand("copy");$("cb-compc").textContent="¡Copiado!"});setTimeout(()=>$("cb-compc").textContent="Copiar",1800)};
 function abrirCompartido(){
  const h=location.hash;
- if(h.startsWith("#u=")){const n=+h.slice(3);if(NIVELES.find(l=>l.n==n)){cfg.modo="niveles";$("o-modo").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v=="niveles"));empezarNivel(n)}return}
+ if(h.startsWith("#u=")){const v=h.slice(3),[tm,nn]=v.includes("-")?v.split("-"):["sancho",v],n=+nn;if(SERIES[tm]&&SERIES[tm].lista.find(l=>l.n==n)){cfg.modo="niveles";$("o-modo").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v=="niveles"));empezarNivel(n,tm)}return}
  if(!h.startsWith("#r="))return;
  let o;try{o=JSON.parse(b64d(h.slice(3)))}catch(e){return}
  if(o.tm=="mia"&&o.mia){MIA=Object.assign({quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der"},o.mia,{imgs:{}});MIA_COMP=true}
@@ -1095,7 +1183,7 @@ $("cb-impb").onclick=()=>{if(corriendo)return;reiniciar();
  const cmds=comandos();let cartas="";for(const c of cmds)for(let i=0;i<(["bucle","coger","saltar","empujar"].includes(c)?2:5);i++)cartas+=`<div class="carta">${ICO[c]}</div>`;
  const acts=LVL?`<h2 style="font-family:Titular;font-weight:400;margin:10pt 0 4pt">Actividades</h2>`+LVL.act.map((a,i)=>`<div class="act"><b>${i+1}.</b> ${a.p}</div>${a.t=="e"?'<div class="renglon"></div><div class="renglon"></div>':""}`).join(""):"";
  let d=$("cb-imprimir");if(d)d.remove();d=document.createElement("div");d.id="cb-imprimir";
- d.innerHTML=`<div class="pag"><h1>${LVL?`Sancho Ruedas · Unidad ${LVL.n}: ${LVL.tit}`:"Colebot"}</h1><p class="reto"><b>Reto:</b> ${reto}</p><div class="tab">${sv.outerHTML}</div>
+ d.innerHTML=`<div class="pag"><h1>${LVL?`${SERIES[LVL.tm].tit} · ${SERIES[LVL.tm].ud} ${LVL.n}: ${LVL.tit}`:"Colebot"}</h1><p class="reto"><b>Reto:</b> ${reto}</p><div class="tab">${sv.outerHTML}</div>
   <p style="margin:10pt 0 2pt;font-weight:700">Línea de órdenes: coloca aquí las tarjetas en orden</p><div class="linea">${"<span></span>".repeat(8)}</div>${acts}</div>
   <div><h1 style="font-size:20pt">Tarjetas de órdenes</h1><p style="margin:2pt 0 8pt">Recórtalas por la línea de puntos.</p><div class="cartas">${cartas}</div></div>`;
  document.body.appendChild(d);setTimeout(()=>window.print(),120)};
@@ -1173,7 +1261,7 @@ $("mi-impfile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new 
 $("mi-borrar").onclick=()=>{if(!confirm("¿Borrar tu temática de este navegador?"))return;MIA={quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der",imgs:{}};try{localStorage.removeItem("colebot-mitema")}catch(e){}pintarMia()};
 // ================= cambiar de pantalla =================
 $("cb-jugar").onclick=()=>{
- if(cfg.modo=="niveles"){abrirNiveles();return}
+ if(cfg.modo=="niveles"){abrirNiveles(SERIES[cfg.tema]?cfg.tema:"sancho");return}
  LVL=null;FLE0=null;document.body.classList.remove("cb-modoniv");
  if($("o-tam").querySelector('[aria-pressed="true"]').dataset.v=="otro")leerOtro();
  T=cfg.tema=="mia"?temaMia():TEMAS[cfg.tema];if(!T.objs)T.objs=[T.obj];if(!T.obss)T.obss=[T.obs];SEQ=[];destino=null;ids=new Map();porId=new Map();
@@ -1181,9 +1269,9 @@ $("cb-jugar").onclick=()=>{
  paleta();vista();editando=false;$("cb-herr").classList.remove("on");$("cb-editar").setAttribute("aria-pressed",false);
  $("cb-menu").classList.remove("on");$("cb-juego").classList.add("on");reiniciar();
  $("cb-juego").scrollIntoView({behavior:"smooth",block:"start"})};
-$("cb-volver").onclick=()=>{corriendo=false;$("cb-juego").classList.remove("on");if(LVL){LVL=null;ACT=null;document.body.classList.remove("cb-modoniv");abrirNiveles()}else $("cb-menu").classList.add("on")};
+$("cb-volver").onclick=()=>{corriendo=false;$("cb-juego").classList.remove("on");if(LVL){const tm=LVL.tm;LVL=null;ACT=null;document.body.classList.remove("cb-modoniv");abrirNiveles(tm)}else $("cb-menu").classList.add("on")};
 $("cb-nivvolver").onclick=()=>{$("cb-niv").classList.remove("on");$("cb-menu").classList.add("on")};
-$("cb-nivlista").addEventListener("click",e=>{const b=e.target.closest(".cb-nivcard");if(b&&!b.disabled)empezarNivel(+b.dataset.n)});
+$("cb-nivlista").addEventListener("click",e=>{const b=e.target.closest(".cb-nivcard");if(b&&!b.disabled)empezarNivel(+b.dataset.n,SER)});
 addEventListener("keydown",e=>{if(!$("cb-juego").classList.contains("on")||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  const m={ArrowUp:cfg.fle=="mueven"?"up":"fwd",ArrowDown:cfg.fle=="mueven"?"down":"back",ArrowLeft:cfg.fle=="mueven"?"left":"tl",ArrowRight:cfg.fle=="mueven"?"right":"tr"};
  if(m[e.key]){e.preventDefault();anadir(m[e.key])}else if(e.key=="Enter"&&e.target==document.body){todo()}else if(e.key=="Backspace"&&e.target==document.body){e.preventDefault();$("cb-quitar").click()}});
