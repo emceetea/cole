@@ -622,7 +622,7 @@ moneda:`<circle cx="50" cy="50" r="30" fill="#f2c230" stroke="${INK}" stroke-wid
 valla:`<g stroke="${INK}" stroke-width="3.5"><rect x="20" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="71" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="10" y="30" width="80" height="26" rx="3" fill="#fff"/></g><g fill="#e0533d">${[0,1,2,3].map(i=>`<path d="M${17+i*19} 32h10l-8 22h-10z"/>`).join("")}</g><rect x="10" y="30" width="80" height="26" rx="3" fill="none" stroke="${INK}" stroke-width="3.5"/>`,
 bache:`<path d="M16 56Q18 36 42 38Q60 26 76 42Q90 56 74 68Q54 82 32 74Q14 70 16 56Z" fill="#555c61" stroke="${INK}" stroke-width="3.5"/><path d="M14 40L22 46M84 32L76 40M86 76L78 70" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`});
 const VARS={sancho:{objs:["u14_10","libro","botella","camiseta"],obss:["olivo","lago","u13_22"]},robots:{objs:["engranaje","tuerca","tornillo"],obss:["caja","barril","aceite"]},jardin:{objs:["flor","seta","fresa"],obss:["piedra","charco","tronco"]}};
-TEMAS.huerto={n:"El huerto",quien:"Alejo",rob:"p:conejo",meta:"cesta",obj:"zanahoria",obs:"charco",tile:["#eef3d2","#dfe9b8"],borde:"#9cba6a",noRota:true,mira:"der",
+TEMAS.huerto={n:"Alejo",quien:"Alejo",rob:"p:conejo",meta:"cesta",obj:"zanahoria",obs:"charco",tile:["#eef3d2","#dfe9b8"],borde:"#9cba6a",noRota:true,mira:"der",
  txt:{meta:"la cesta",obj:"frutas y verduras",obs:"obstáculos",uno:"un obstáculo",obj1:"fruta o verdura",todos:"todas las frutas y verduras",obsA:"los obstáculos",objA:"las frutas y verduras"}};
 VARS.huerto={objs:["zanahoria","lechuga","tomate","fresa","calabaza","mazorca","naranja","cerezas"],obss:["charco","piedra","espantapajaros","caracol"]};
 for(const t in VARS)Object.assign(TEMAS[t],VARS[t]);
