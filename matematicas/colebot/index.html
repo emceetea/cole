@@ -368,8 +368,8 @@ const TEMAS={
  sancho:{n:"Sancho Ruedas",quien:"Sancho Ruedas",rob:"sancho",meta:"u12_33",obj:"u14_10",obs:"olivo",tile:["#f2e2bd","#e8d4a8"],borde:"#c9a66b",txt:{meta:"la ciudad",obj:"anillos",obs:"olivos",uno:"un olivo",obj1:"anillo",todos:"todos los anillos",obsA:"los olivos"}},
  robots:{n:"Robots",rob:"robot",meta:"bateria",obj:"engranaje",obs:"caja",tile:["#e3ebf1","#d3dee7"],borde:"#9db1c0",txt:{meta:"la batería",obj:"engranajes",obs:"cajas",uno:"una caja",obj1:"engranaje",todos:"todos los engranajes",obsA:"las cajas"}},
  jardin:{n:"El jardín",rob:"abeja",meta:"colmena",obj:"flor",obs:"piedra",tile:["#c4e6a6","#b2dc93"],borde:"#7fb560",txt:{meta:"la colmena",obj:"flores",obs:"piedras",uno:"una piedra",obj1:"flor",todos:"todas las flores",obsA:"las piedras"}},};
-const PRONTO=[["oso","La montaña","Oso Cresposo · 5.º"],["dadice","Un mundo maravilloso","Dadice · 6.º"]];
-const CURSO={patio:"Infantil 5 años · El patio de las emociones",sancho:"2.º · La península ibérica",huerto:"1.º · El huerto de Alejo",robots:"Juego libre",jardin:"Juego libre"};
+const PRONTO=[["dadice","Un mundo maravilloso","Dadice · 6.º"]];
+const CURSO={montana:"5.º · La montaña",patio:"Infantil 5 años · El patio de las emociones",sancho:"2.º · La península ibérica",huerto:"1.º · El huerto de Alejo",robots:"Juego libre",jardin:"Juego libre"};
 // ================= iconos de los botones =================
 const flecha=r=>`<svg viewBox="0 0 100 100"><path d="M50 10L86 50H63V90H37V50H14Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round" transform="rotate(${r} 50 50)"/></svg>`;
 const giro=s=>`<svg viewBox="0 0 100 100"><g transform="${s<0?"translate(100 0) scale(-1 1)":""}"><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M60 4L90 24L60 44Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g></svg>`;
@@ -659,11 +659,92 @@ const NIV_PATIO=[
  par:[{x:0,y:0,n:"el regalo",lleva:"regalo"},{x:1,y:1,n:"el balón",lleva:"balon"},{x:2,y:2,n:"el corazón",lleva:"corazon"}],
  cu:["Crecimiento en armonía: disfrutar del juego compartido.","Descubrimiento del entorno: los juegos del patio.","Iniciación a la programación: un recorrido con varias paradas."],
  act:[{p:"Toca el juguete del patio donde termina Moci.",t:"c",ok:[[2,0]]},{p:"Toca lo que se usa para jugar al fútbol.",t:"c",ok:[[1,1]]}]}];
+const NIV_MONTANA=[
+{n:1,tit:"Cresposo sale de la cueva",ca:"Ciencias Naturales · Matemáticas",d:0,
+ c:[["d:pino","i:−5 °C","","d:sol","d:rio"],["","x:piedra","","x:piedra",""],["d:copo","","d:ardilla","",""],["","x:piedra","","","d:pino"],["rob","d:cueva","","i:12 °C",""]],
+ reto:"Llega la primavera y Cresposo se despierta. Llévalo hasta el río para beber agua.",fin:[4,0],nfin:"hasta el río",
+ cu:["Ciencias Naturales: adaptaciones de los animales al invierno (la hibernación).","Matemáticas: números negativos en la temperatura; diferencia entre temperaturas.","Pensamiento computacional: flechas que giran (orientación relativa)."],
+ act:[{p:"Toca la temperatura más fría del tablero.",t:"c",ok:[[1,0]]},
+  {p:"¿Cuántos grados de diferencia hay entre −5 °C y 12 °C?",t:"e",sol:["17","17 grados","diecisiete"]},
+  {p:"Escribe cómo se llama el sueño profundo que pasan algunos animales durante el invierno.",t:"e",sol:["hibernación","la hibernación"]}]},
+{n:2,tit:"Los picos más altos",ca:"Ciencias Sociales · Matemáticas",d:0,
+ c:[["d:meta","","","x:tormenta","i:Teide 3715 m"],["","x:tormenta","","",""],["i:Mulhacén 3479 m","","d:pico","",""],["","","x:tormenta","","i:Aneto 3404 m"],["rob","","","",""]],
+ orden:true,reto:"Visita los tres picos de menor a mayor altura y termina en la bandera.",fin:[0,0],nfin:"hasta la bandera",
+ par:[{x:4,y:3,n:"el Aneto"},{x:0,y:2,n:"el Mulhacén"},{x:4,y:0,n:"el Teide"}],
+ cu:["Ciencias Sociales: el relieve de España; los picos más altos y sus cordilleras.","Matemáticas: comparar y ordenar números de cuatro cifras; restas.","Pensamiento computacional: ordenar antes de programar."],
+ act:[{p:"¿Cuántos metros más alto es el Teide que el Aneto?",t:"e",sol:["311","311 m","311 metros"]},
+  {p:"Toca el pico que está en las islas Canarias.",t:"c",ok:[[4,0]]},
+  {p:"¿En qué cordillera está el Aneto?",t:"e",sol:["pirineos","los pirineos","en los pirineos"]}]},
+{n:3,tit:"El ciclo del agua",ca:"Ciencias Naturales",d:0,
+ c:[["d:nube","i:condensación","","x:piedra","d:sol"],["","","x:piedra","",""],["i:precipitación","","","i:evaporación","d:lago"],["x:piedra","","x:piedra","",""],["rob","","","","d:rio"]],
+ orden:true,reto:"Sigue el camino de una gota de agua: evaporación, condensación y precipitación. Termina en el río.",fin:[4,4],nfin:"hasta el río",
+ par:[{x:3,y:2,n:"la evaporación"},{x:1,y:0,n:"la condensación"},{x:0,y:2,n:"la precipitación"}],
+ cu:["Ciencias Naturales: el ciclo del agua y sus etapas.","Lengua: vocabulario científico.","Pensamiento computacional: secuencias largas en orden."],
+ act:[{p:"¿Cómo se llama el paso del agua de líquido a gas?",t:"e",sol:["evaporación","la evaporación"]},
+  {p:"Toca la etapa en la que el agua cae de las nubes.",t:"c",ok:[[0,2]]},
+  {p:"Toca lo que da la energía para que el agua se evapore.",t:"c",ok:[[4,0]]}]},
+{n:4,tit:"La cadena alimentaria",ca:"Ciencias Naturales",d:0,
+ c:[["d:aguila","","","x:piedra","d:seta"],["","x:piedra","","",""],["d:pina","","d:ardilla","",""],["","","x:hoguera","","d:lobo"],["rob","","","",""]],
+ orden:true,reto:"Recorre la cadena alimentaria: el productor, el herbívoro y el carnívoro. Termina en los descomponedores.",fin:[4,0],nfin:"hasta la seta",
+ par:[{x:0,y:2,n:"la piña (productor)"},{x:2,y:2,n:"la ardilla (herbívoro)"},{x:0,y:0,n:"el águila (carnívoro)"}],
+ cu:["Ciencias Naturales: cadenas alimentarias; productores, consumidores y descomponedores.","Pensamiento computacional: secuencia ordenada evitando obstáculos."],
+ act:[{p:"Toca el ser vivo productor.",t:"c",ok:[[0,2]]},
+  {p:"Toca los animales carnívoros.",t:"c",ok:[[0,0],[4,3]]},
+  {p:"¿Qué papel tienen las setas en la cadena alimentaria?",t:"e",sol:["descomponedores","descomponedor","son descomponedores","descomponedoras"]}]},
+{n:5,tit:"Rumbo norte",ca:"Matemáticas · Ciencias Sociales",d:0,
+ c:[["","","i:N","","d:refugio"],["","x:piedra","","x:piedra",""],["i:O","","d:brujula","","i:E"],["","x:piedra","","x:piedra",""],["rob","","i:S","",""]],
+ reto:"Cresposo mira al norte. Recoge la brújula y llévala hasta el refugio.",fin:[4,0],nfin:"hasta el refugio",
+ par:[{x:2,y:2,n:"la brújula",lleva:"brujula"}],
+ cu:["Matemáticas: ángulos de 90° y 180°; giros.","Ciencias Sociales: los puntos cardinales y la brújula.","Pensamiento computacional: orientación relativa al girar."],
+ act:[{p:"Si Cresposo mira al norte y gira 90° a la derecha, ¿hacia dónde mira?",t:"e",sol:["este","al este","hacia el este"]},
+  {p:"¿Cuántos grados gira con dos giros seguidos a la derecha?",t:"e",sol:["180","180°","180 grados","ciento ochenta"]},
+  {p:"Toca el punto cardinal opuesto al norte.",t:"c",ok:[[2,4]]}]},
+{n:6,tit:"La mochila de excursión",ca:"Matemáticas",d:0,
+ c:[["d:mochila","","x:piedra","","i:4,50 €"],["","","d:linterna","",""],["x:piedra","","","x:piedra","d:botella"],["d:mapa","","","","i:1,25 €"],["rob","","x:piedra","","i:2,75 €"]],
+ reto:"Prepara la excursión: recoge la linterna, la botella y el mapa, y guárdalos en la mochila.",fin:[0,0],nfin:"hasta la mochila",deja:true,
+ par:[{x:2,y:1,n:"la linterna",lleva:"linterna"},{x:4,y:2,n:"la botella",lleva:"botella"},{x:0,y:3,n:"el mapa",lleva:"mapa"}],
+ cu:["Matemáticas: números decimales y dinero; sumas con decimales.","Pensamiento computacional: elegir el orden de recogida más corto."],
+ act:[{p:"La linterna cuesta 4,50 €, la botella 1,25 € y el mapa 2,75 €. ¿Cuánto cuestan juntas la linterna y la botella?",t:"e",sol:["5,75","5,75 €","5.75"]},
+  {p:"¿Cuánto cuesta todo lo que ha recogido Cresposo?",t:"e",sol:["8,50","8,5","8,50 €","8,5 €","8.50","8.5"]},
+  {p:"Toca el precio más barato.",t:"c",ok:[[4,3]]}]},
+{n:7,tit:"Palabras en la cumbre",ca:"Lengua",d:0,
+ c:[["d:pico","i:cumbre","","x:piedra","i:bajar"],["","","x:piedra","",""],["i:senda","","i:cima","","i:subir"],["","x:piedra","","",""],["rob","","i:camino","","d:meta"]],
+ orden:true,reto:"Pasa por la palabra «cima» y luego por su sinónimo. Después, llega a la bandera.",fin:[4,4],nfin:"hasta la bandera",
+ par:[{x:2,y:2,n:"«cima»"},{x:1,y:0,n:"su sinónimo, «cumbre»"}],
+ cu:["Lengua: sinónimos y antónimos.","Pensamiento computacional: volver por el camino recorrido."],
+ act:[{p:"Escribe un sinónimo de «senda» que aparezca en el tablero.",t:"e",sol:["camino"]},
+  {p:"Toca el antónimo de «subir».",t:"c",ok:[[4,0]]},
+  {p:"Escribe otro sinónimo de «cima».",t:"e",sol:["cumbre","pico","la cumbre","el pico","cúspide"]}]},
+{n:8,tit:"La tormenta y el refugio",ca:"Ciencias Naturales · Matemáticas",d:0,
+ c:[["d:refugio","","x:tormenta","","d:termometro"],["","x:tormenta","","",""],["","","","x:tormenta","i:4 °C"],["x:tormenta","","d:linterna","",""],["rob","","","","i:−3 °C"]],
+ reto:"Se acerca una tormenta. Coge la linterna y refúgiate sin pasar por la tormenta.",fin:[0,0],nfin:"hasta el refugio",
+ par:[{x:2,y:3,n:"la linterna",lleva:"linterna"}],
+ cu:["Ciencias Naturales: el tiempo atmosférico; seguridad en la montaña.","Matemáticas: números negativos; variación de temperatura."],
+ act:[{p:"La temperatura baja de 4 °C a −3 °C. ¿Cuántos grados ha bajado?",t:"e",sol:["7","7 grados","siete"]},
+  {p:"Toca el aparato que mide la temperatura.",t:"c",ok:[[4,0]]},
+  {p:"¿Por qué es peligroso caminar por la montaña con tormenta?",t:"e"}]},
+{n:9,tit:"El Parque Nacional de Guadarrama",ca:"Ciencias Sociales · Ciencias Naturales",d:0,
+ c:[["i:Peñalara 2428 m","","x:piedra","","d:lago"],["","","","x:piedra",""],["d:pino","x:piedra","d:aguila","",""],["","","","","x:piedra"],["rob","","d:hoguera","",""]],
+ reto:"Observa el pino y el águila, sube a Peñalara y termina en su laguna.",fin:[4,0],nfin:"hasta la laguna",
+ par:[{x:0,y:2,n:"el pino"},{x:2,y:2,n:"el águila"},{x:0,y:0,n:"Peñalara"}],
+ cu:["Ciencias Sociales: el relieve de la Comunidad de Madrid; la sierra de Guadarrama.","Ciencias Naturales: espacios protegidos y su cuidado."],
+ act:[{p:"¿En qué dos comunidades autónomas está el Parque Nacional de la Sierra de Guadarrama?",t:"e",sol:["madrid y castilla y león","castilla y león y madrid","comunidad de madrid y castilla y león","madrid castilla y león"]},
+  {p:"Toca lo que NO debemos hacer en un parque natural.",t:"c",ok:[[2,4]]},
+  {p:"¿Cuál es el pico más alto de la sierra de Guadarrama?",t:"e",sol:["peñalara"]}]},
+{n:10,tit:"La gran ruta",ca:"Repaso · Matemáticas",d:0,
+ c:[["d:pina","","d:pina","","d:cueva"],["","x:piedra","","x:piedra",""],["","","","",""],["","x:piedra","","x:piedra",""],["rob","","","",""]],
+ reto:"Recoge las dos piñas y vuelve a la cueva. Pista: usa el bucle «Repetir» para avanzar varias casillas seguidas.",fin:[4,0],nfin:"hasta la cueva",deja:true,
+ par:[{x:0,y:0,n:"una piña",lleva:"pina"},{x:2,y:0,n:"otra piña",lleva:"pina"}],
+ cu:["Matemáticas: medidas de longitud (metros y kilómetros); multiplicación.","Pensamiento computacional: bucles para repetir órdenes."],
+ act:[{p:"Si cada casilla mide 250 m, ¿cuántos metros recorre Cresposo en 8 casillas?",t:"e",sol:["2000","2000 m","2.000","2 000","2 km","dos mil"]},
+  {p:"Toca la piña más cercana a la cueva.",t:"c",ok:[[2,0]]},
+  {p:"¿Cuántas órdenes has usado? ¿Cuántas te ahorras con el bucle?",t:"e"}]}];
 
 const SERIES={patio:{tit:"El patio de las emociones",ud:"Nivel",fle:"mueven",lista:NIV_PATIO,desc:"Para Infantil (5 años). Moci es un pompón de muchos colores, uno por cada emoción: su pelo cambia de color según lo que siente en cada momento. Diez niveles en el patio del cole para reconocer emociones, compartir, esperar el turno y calmarse. Las actividades se hacen tocando el tablero."},
+ montana:{tit:"La montaña del oso Cresposo",ud:"Nivel",fle:"giran",bucle:true,lista:NIV_MONTANA,desc:"Para 5.º. El oso Cresposo recorre la montaña: picos de España, el ciclo del agua, cadenas alimentarias, puntos cardinales, decimales, números negativos, sinónimos… Tableros de 5 × 5 con flechas que giran y bucle. Primeros 10 niveles de 40."},
  sancho:{tit:"Las aventuras de Sancho Ruedas",ud:"Unidad",fle:"",lista:NIVELES,desc:"Sancho Ruedas recorre las comunidades autónomas. Cada unidad tiene un tablero con palabras, signos y dibujos, actividades y un reto: programar a Sancho para llegar a su destino. El lago no se puede pisar."},
  huerto:{tit:"El huerto de Alejo",ud:"Nivel",fle:"mueven",lista:NIV_HUERTO,desc:"Para 1.º. Alejo, el conejo, cuida el huerto: riega, recoge frutas y verduras, cuenta, forma palabras con sílabas y aprende cómo crecen las plantas. Diez niveles con flechas que mueven; las casillas con borde rojo no se pueden pisar."}};
-NIVELES.forEach(l=>l.tm="sancho");NIV_PATIO.forEach(l=>l.tm="patio");NIV_HUERTO.forEach(l=>l.tm="huerto");
+NIVELES.forEach(l=>l.tm="sancho");NIV_PATIO.forEach(l=>l.tm="patio");NIV_MONTANA.forEach(l=>l.tm="montana");NIV_HUERTO.forEach(l=>l.tm="huerto");
 const PRONTO_NIV=[];
 let LVL=null,ACT=null,MARCAS={};
 // dibujos originales de Santiago, vectorizados
@@ -687,13 +768,16 @@ const VARS={sancho:{objs:["u14_10","libro","botella","camiseta"],obss:["olivo","
 TEMAS.patio={n:"Moci",quien:"Moci",rob:"p:moci",meta:"columpio",obj:"balon",obs:"charco",tile:["#fff3f6","#f1ebff"],borde:"#c9a9d9",noRota:true,mira:"der",
  txt:{meta:"el columpio",obj:"juguetes",obs:"obstáculos",uno:"un obstáculo",obj1:"juguete",todos:"todos los juguetes",obsA:"los obstáculos",objA:"los juguetes"}};
 VARS.patio={objs:["balon","regalo","corazon","tirita","cubo","bloques"],obss:["charco","piedra","banco","tormenta"]};
+TEMAS.montana={n:"Oso Cresposo",quien:"Cresposo",rob:"p:oso",meta:"refugio",obj:"pina",obs:"piedra",tile:["#eaf1e4","#d9e6d0"],borde:"#7c9a6a",noRota:true,mira:"der",
+ txt:{meta:"el refugio",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}};
+VARS.montana={objs:["pina","brujula","mapa","linterna","mochila","seta"],obss:["piedra","tormenta","hoguera","lobo"]};
 TEMAS.huerto={n:"Alejo",quien:"Alejo",rob:"p:conejo",meta:"cesta",obj:"zanahoria",obs:"charco",tile:["#eef3d2","#dfe9b8"],borde:"#9cba6a",noRota:true,mira:"der",
  txt:{meta:"la cesta",obj:"frutas y verduras",obs:"obstáculos",uno:"un obstáculo",obj1:"fruta o verdura",todos:"todas las frutas y verduras",obsA:"los obstáculos",objA:"las frutas y verduras"}};
 VARS.huerto={objs:["zanahoria","lechuga","tomate","fresa","calabaza","mazorca","naranja","cerezas"],obss:["charco","piedra","espantapajaros","caracol"]};
 for(const t in VARS)Object.assign(TEMAS[t],VARS[t]);
 TEMAS.sancho.txt.objA="los anillos";TEMAS.robots.txt.objA="los engranajes";TEMAS.jardin.txt.objA="las flores";
-const NOMS={balon:"un balón",regalo:"un regalo",corazon:"un corazón",tirita:"una tirita",cubo:"un cubo",bloques:"unos bloques",banco:"un banco",tormenta:"una tormenta",columpio:"el columpio",tobogan:"el tobogán",arbol:"un árbol",fila:"una fila",zanahoria:"una zanahoria",lechuga:"una lechuga",tomate:"un tomate",calabaza:"una calabaza",mazorca:"una mazorca",naranja:"una naranja",cerezas:"unas cerezas",espantapajaros:"el espantapájaros",caracol:"un caracol",gusano:"un gusano",mariquita:"una mariquita",regadera:"una regadera",cesta:"la cesta",brote:"una planta",nube:"una nube",pala:"una pala",carretilla:"una carretilla",u14_10:"un anillo",u13_22:"una señal de stop",u12_33:"la ciudad",anillo:"un anillo",libro:"un libro",botella:"una botella",camiseta:"una camiseta",olivo:"un olivo",lago:"el lago",cono:"un cono",engranaje:"un engranaje",tuerca:"una tuerca",tornillo:"un tornillo",caja:"una caja",barril:"un barril",aceite:"una mancha de aceite",flor:"una flor",seta:"una seta",fresa:"una fresa",piedra:"una piedra",charco:"un charco",tronco:"un tronco",paquete:"un paquete",carta:"una carta",moneda:"una moneda",valla:"una valla",bache:"un bache"};
-const FICH=["abeja","aceite","acueducto","anillo","arbol","asustado","bache","balon","banco","barril","bateria","bloques","botella","brote","caja","calabaza","camiseta","caracol","carretilla","carta","cerezas","cesta","charco","ciudad","cochemorado","colmena","columpio","cono","corazon","cuadro","cubo","enfadado","engranaje","espantapajaros","fila","flor","fresa","gusano","hombre","jirafa","lago","lechuga","libro","mariquita","mazorca","mesa","meta","moneda","mujer","naranja","nina","nino","nube","olivo","pala","pantalon","paquete","pez","piedra","pulpo","regadera","regalo","robot","sarten","sartenhuevos","seta","tirita","tobogan","tomate","tormenta","tornillo","tranquilo","tronco","tuerca","u10_00","u10_01","u10_03","u10_12","u10_20","u10_22","u10_23","u10_30","u10_33","u11_00","u11_01","u11_03","u11_12","u11_13","u11_22","u11_31","u12_00","u12_01","u12_12","u12_21","u12_22","u12_33","u13_02","u13_10","u13_11","u13_13","u13_22","u13_23","u13_30","u13_32","u14_02","u14_10","u15_02","u15_10","u15_22","u15_30","u15_32","u15_33","u4_01","u4_10","u4_12","u4_13","u4_23","u4_31","u4_32","u5_01","u5_03","u5_11","u5_13","u5_22","u5_30","u6_01","u6_03","u6_20","u6_30","u7_11","u7_12","u7_13","u7_20","u7_21","u7_32","u8_00","u8_01","u8_11","u8_13","u8_23","u8_30","u8_31","u8_32","u8_33","u9_02","u9_11","u9_13","u9_33","valla","zanahoria"],PERS=["conejo","dadice","moci","oso","zanahoria"];
+const NOMS={pino:"un pino",pico:"un pico",rio:"el río",cueva:"la cueva",copo:"la nieve",refugio:"el refugio",brujula:"una brújula",mapa:"un mapa",linterna:"una linterna",mochila:"una mochila",pina:"una piña",aguila:"un águila",termometro:"un termómetro",cascada:"una cascada",ardilla:"una ardilla",lobo:"el lobo",hoguera:"la hoguera",balon:"un balón",regalo:"un regalo",corazon:"un corazón",tirita:"una tirita",cubo:"un cubo",bloques:"unos bloques",banco:"un banco",tormenta:"una tormenta",columpio:"el columpio",tobogan:"el tobogán",arbol:"un árbol",fila:"una fila",zanahoria:"una zanahoria",lechuga:"una lechuga",tomate:"un tomate",calabaza:"una calabaza",mazorca:"una mazorca",naranja:"una naranja",cerezas:"unas cerezas",espantapajaros:"el espantapájaros",caracol:"un caracol",gusano:"un gusano",mariquita:"una mariquita",regadera:"una regadera",cesta:"la cesta",brote:"una planta",nube:"una nube",pala:"una pala",carretilla:"una carretilla",u14_10:"un anillo",u13_22:"una señal de stop",u12_33:"la ciudad",anillo:"un anillo",libro:"un libro",botella:"una botella",camiseta:"una camiseta",olivo:"un olivo",lago:"el lago",cono:"un cono",engranaje:"un engranaje",tuerca:"una tuerca",tornillo:"un tornillo",caja:"una caja",barril:"un barril",aceite:"una mancha de aceite",flor:"una flor",seta:"una seta",fresa:"una fresa",piedra:"una piedra",charco:"un charco",tronco:"un tronco",paquete:"un paquete",carta:"una carta",moneda:"una moneda",valla:"una valla",bache:"un bache"};
+const FICH=["abeja","aceite","acueducto","aguila","anillo","arbol","ardilla","asustado","bache","balon","banco","barril","bateria","bloques","botella","brote","brujula","caja","calabaza","camiseta","caracol","carretilla","carta","cascada","cerezas","cesta","charco","ciudad","cochemorado","colmena","columpio","cono","copo","corazon","cuadro","cubo","cueva","enfadado","engranaje","espantapajaros","fila","flor","fresa","gusano","hoguera","hombre","jirafa","lago","lechuga","libro","linterna","lobo","mapa","mariquita","mazorca","mesa","meta","mochila","moneda","mujer","naranja","nina","nino","nube","olivo","pala","pantalon","paquete","pez","pico","piedra","pina","pino","pulpo","refugio","regadera","regalo","rio","robot","sarten","sartenhuevos","seta","termometro","tirita","tobogan","tomate","tormenta","tornillo","tranquilo","tronco","tuerca","u10_00","u10_01","u10_03","u10_12","u10_20","u10_22","u10_23","u10_30","u10_33","u11_00","u11_01","u11_03","u11_12","u11_13","u11_22","u11_31","u12_00","u12_01","u12_12","u12_21","u12_22","u12_33","u13_02","u13_10","u13_11","u13_13","u13_22","u13_23","u13_30","u13_32","u14_02","u14_10","u15_02","u15_10","u15_22","u15_30","u15_32","u15_33","u4_01","u4_10","u4_12","u4_13","u4_23","u4_31","u4_32","u5_01","u5_03","u5_11","u5_13","u5_22","u5_30","u6_01","u6_03","u6_20","u6_30","u7_11","u7_12","u7_13","u7_20","u7_21","u7_32","u8_00","u8_01","u8_11","u8_13","u8_23","u8_30","u8_31","u8_32","u8_33","u9_02","u9_11","u9_13","u9_33","valla","zanahoria"],PERS=["conejo","dadice","moci","oso","zanahoria"];
 FICH.forEach(n=>DIBUJOS.add(n));
 let MIA={quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der",imgs:{}};
 try{const g=JSON.parse(localStorage.getItem("colebot-mitema")||"null");if(g)MIA=Object.assign(MIA,g)}catch(e){}
@@ -763,6 +847,7 @@ function empezarNivel(n){
  const tm=arguments[1]||SER||"sancho",SS=SERIES[tm];SER=tm;
  LVL=SS.lista.find(l=>l.n==n);cfg.rows=LVL.c.length;cfg.cols=LVL.c[0].length;T=TEMAS[tm];
  if(SS.fle&&cfg.fle!=SS.fle){cfg.fle=SS.fle;marca("o-fle",SS.fle)}
+ cfg.bucle=SS.bucle?true:($("o-bucle").querySelector('[aria-pressed="true"]')||{dataset:{}}).dataset.v=="si";
  const obs=new Set();let rob={x:0,y:0,d:LVL.d||0};
  LVL.c.forEach((fila,y)=>fila.forEach((v,x)=>{if(v=="lago"&&!LVL.lagoOk)obs.add(k(x,y));if(v.startsWith("x:"))obs.add(k(x,y));if(v=="sancho"||v=="rob"){rob.x=x;rob.y=y}}));
  (LVL.obs||[]).forEach(([x,y])=>obs.add(k(x,y)));
@@ -845,7 +930,7 @@ const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false,obj:"au
 function grupo(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
 function pintarTemas(){
  const niv=cfg.modo=="niveles";
- const CURSO_N={patio:0,huerto:1,sancho:2};const ent=Object.entries(TEMAS);const rk=k=>k in CURSO_N?CURSO_N[k]:99;ent.sort((a,b)=>rk(a[0])-rk(b[0]));
+ const CURSO_N={patio:0,huerto:1,sancho:2,montana:5};const ent=Object.entries(TEMAS);const rk=k=>k in CURSO_N?CURSO_N[k]:99;ent.sort((a,b)=>rk(a[0])-rk(b[0]));
  $("o-tema").innerHTML=ent.map(([k,t])=>{const off=niv&&!SERIES[k];return `<button data-v="${k}" aria-pressed="${k==cfg.tema}" ${off?"disabled":""}><svg viewBox="0 0 100 100">${ico(t.rob)}</svg>${t.n}${niv&&CURSO[k]?`<small>${CURSO[k]}</small>`:""}</button>`}).join("")+
   `<button data-v="mia" aria-pressed="${cfg.tema=="mia"}" ${niv?"disabled":""}>${MIA.rob?`<svg viewBox="0 0 100 100">${ico(MIA.rob)}</svg>`:`<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="14" fill="#fff" stroke="${INK}" stroke-width="4" stroke-dasharray="9 7"/><path d="M50 32V68M32 50H68" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></svg>`}Mi temática<small>Con tus imágenes</small></button>`+
   PRONTO.map(([f,n,c])=>`<button disabled><img src="personajes/${f}.svg" alt="" style="width:64px;height:64px;object-fit:contain">${n}<small>${niv?c:c.replace(/ · \d\.º/,"")} · pronto</small></button>`).join("")}
