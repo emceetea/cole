@@ -1219,7 +1219,7 @@ function actividades(){
 }
 let MODOR="esc";try{MODOR=localStorage.getItem("colebot-resp")||"esc"}catch(e){}
 function huecos(a){const b=(a.p.match(/___/g)||[]).length;if(b)return b;if(a.sol)return Math.max(1,norm(a.sol[0]).split(" ").length);return a.n||3}
-function palabrasTablero(){const out=[];for(const f of LVL.c)for(const v of f){if(!v||typeof v!="string"||v.startsWith("d:")||v=="lago"||v=="sancho"||v=="."||v=="")continue;out.push(v.replace(/^[si]:/,""))}return out}
+function palabrasTablero(){const out=[];for(const f of LVL.c)for(const v of f){if(!v||typeof v!="string"||/^[dxpm]:/.test(v)||v=="rob"||v=="lago"||v=="sancho"||v=="."||v=="")continue;out.push(v.replace(/^[si]:/,""))}return out}
 function despistes(w){const R=[["c","k"],["ca","ka"],["c","s"],["s","c"],["s","z"],["z","s"],["b","v"],["v","b"],["ll","y"],["y","ll"],["ge","je"],["gi","ji"],["j","g"],["h",""],["qu","k"],["rr","r"],["r","rr"],["mp","np"],["mb","nb"],["ñ","n"],["x","s"]];
  const out=new Set(),l=w.toLowerCase();for(const [a,b] of R){const i=l.indexOf(a);if(i<0)continue;const v=l.slice(0,i)+b+l.slice(i+a.length);if(norm(v)!=norm(l)&&v.length>1)out.add(v)}
  for(let i=1;i<l.length-1;i++){if("lnstrcp".includes(l[i])&&l[i]!=l[i+1]&&l[i]!=l[i-1]){out.add(l.slice(0,i+1)+l[i]+l.slice(i+1));break}}
