@@ -85,7 +85,10 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .cb-opc button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .cb-opc button:disabled{opacity:.45;cursor:default}
 .cb-h1{margin:0 0 6px}
-.cb-prev{margin-top:12px}.cb-prev svg{width:190px;height:190px}
+.cb-estilo{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start}
+.cb-prevcol{align-self:stretch}.cb-prevfijo{position:sticky;top:70px;text-align:center;background:#fff;border-radius:14px;padding:8px 6px}
+.cb-prev{margin-top:6px}.cb-prev svg{width:200px;height:200px}
+@media(max-width:760px){.cb-estilo{grid-template-columns:minmax(0,1fr)}.cb-prevcol{display:contents}.cb-prevfijo{order:-1;top:52px;z-index:5;box-shadow:0 4px 12px rgba(31,42,48,.15);display:flex;align-items:center;gap:10px;justify-content:center}.cb-prev{margin:0}.cb-prev svg{width:120px;height:120px}}
 .cb-pers{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-weight:700}.cb-pers label{display:inline-flex;align-items:center;gap:6px}.cb-pers input{width:44px;height:32px;border:2px solid var(--ink);border-radius:8px;padding:1px;background:#fff}.cb-pers[hidden]{display:none}
 .cb-leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 16px;font-size:15px}.cb-leyenda span{display:flex;align-items:center;gap:8px}.cb-leyenda svg{width:30px;height:30px;flex:none}
 .cb-mia{display:grid;gap:10px}.cb-mia .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cb-mia .fila b{min-width:120px}
@@ -222,6 +225,7 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
   <p class="ayuda" id="o-fle-ayuda"></p></div>
 
  <div class="cb-sec cb-tamlibre"><h3>Estilo del tablero</h3>
+  <div class="cb-estilo"><div class="cb-estopc">
   <p style="margin:0 0 6px;font-weight:700">Colores</p>
   <div class="cb-opc" id="o-col2"><button data-v="tema" aria-pressed="true">Los de la temática</button><button data-v="pastel">Pastel</button><button data-v="hierba">Hierba</button><button data-v="bosque">Bosque</button><button data-v="arena">Arena</button><button data-v="playa">Playa</button><button data-v="mar">Mar</button><button data-v="ciudad">Ciudad</button><button data-v="noche">Noche</button><button data-v="otono">Otoño</button><button data-v="nieve">Nieve</button><button data-v="caramelo">Caramelo</button><button data-v="gris">Gris</button><button data-v="bn">Blanco y negro</button><button data-v="pers">🎨 Personalizado</button></div>
   <div class="cb-pers" id="o-pers" hidden><label>Color 1 <input type="color" id="p-c1" value="#cfe8f5"></label><label>Color 2 <input type="color" id="p-c2" value="#f3e3bf"></label><label>Marco <input type="color" id="p-mar" value="#6fa9c9"></label></div>
@@ -240,7 +244,7 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
   </div>
   <div class="cb-opc" id="o-marc" style="margin-top:8px"><button data-v="si" aria-pressed="true">Sí, marcar</button><button data-v="no">No marcar</button></div>
   <p class="ayuda" style="margin:6px 0 0">Las líneas a trazos o continuas ayudan también a quien confunde el rojo y el verde.</p>
-  <div class="cb-prev" id="o-prev"></div></div>
+  </div><div class="cb-prevcol"><div class="cb-prevfijo"><b>Vista previa</b><div class="cb-prev" id="o-prev"></div></div></div></div></div>
  <div class="cb-sec"><h3>Efectos de sonido</h3><div class="cb-opc" id="o-son"><button data-v="si" aria-pressed="true">🔊 Con sonido</button><button data-v="no">🔇 Sin sonido</button></div></div>
  <div class="cb-sec"><h3>Botones avanzados</h3>
   <p style="margin:0 0 6px;font-weight:700">Botón de acción</p>
