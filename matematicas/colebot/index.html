@@ -368,8 +368,8 @@ const TEMAS={
  sancho:{n:"Sancho Ruedas",quien:"Sancho Ruedas",rob:"sancho",meta:"u12_33",obj:"u14_10",obs:"olivo",tile:["#f2e2bd","#e8d4a8"],borde:"#c9a66b",txt:{meta:"la ciudad",obj:"anillos",obs:"olivos",uno:"un olivo",obj1:"anillo",todos:"todos los anillos",obsA:"los olivos"}},
  robots:{n:"Robots",rob:"robot",meta:"bateria",obj:"engranaje",obs:"caja",tile:["#e3ebf1","#d3dee7"],borde:"#9db1c0",txt:{meta:"la batería",obj:"engranajes",obs:"cajas",uno:"una caja",obj1:"engranaje",todos:"todos los engranajes",obsA:"las cajas"}},
  jardin:{n:"El jardín",rob:"abeja",meta:"colmena",obj:"flor",obs:"piedra",tile:["#c4e6a6","#b2dc93"],borde:"#7fb560",txt:{meta:"la colmena",obj:"flores",obs:"piedras",uno:"una piedra",obj1:"flor",todos:"todas las flores",obsA:"las piedras"}},};
-const PRONTO=[["bartolome","Duende Bartolomé","3.º · Duendilandia","bartolome"],["dadice","Un mundo maravilloso","Dadice · 6.º","dadice"]];
-const CURSO={montana:"5.º · La montaña",patio:"Infantil 5 años · El patio de las emociones",sancho:"2.º · La península ibérica",huerto:"1.º · El huerto de Alejo",robots:"Juego libre",jardin:"Juego libre"};
+const PRONTO=[["dadice","Un mundo maravilloso","Dadice · 6.º","dadice"]];
+const CURSO={bartolome:"3.º · Bartolomé y la escuela de magia",montana:"5.º · La montaña",patio:"Infantil 5 años · El patio de las emociones",sancho:"2.º · La península ibérica",huerto:"1.º · El huerto de Alejo",robots:"Juego libre",jardin:"Juego libre"};
 // ================= iconos de los botones =================
 const flecha=r=>`<svg viewBox="0 0 100 100"><path d="M50 10L86 50H63V90H37V50H14Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round" transform="rotate(${r} 50 50)"/></svg>`;
 const giro=s=>`<svg viewBox="0 0 100 100"><g transform="${s<0?"translate(100 0) scale(-1 1)":""}"><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M28 80V50Q28 24 56 24H64" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M60 4L90 24L60 44Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g></svg>`;
@@ -739,12 +739,89 @@ const NIV_MONTANA=[
  act:[{p:"Si cada casilla mide 250 m, ¿cuántos metros recorre Cresposo en 8 casillas?",t:"e",sol:["2000","2000 m","2.000","2 000","2 km","dos mil"]},
   {p:"Toca la piña más cercana a la cueva.",t:"c",ok:[[2,0]]},
   {p:"¿Cuántas órdenes has usado? ¿Cuántas te ahorras con el bucle?",t:"e"}]}];
+const NIV_BARTOLOME=[
+{n:1,tit:"Me llamo Bartolomé",ca:"Lengua",d:0,
+ c:[["i:moreno","","d:carta","d:buzon"],["","x:piedra","",""],["i:puntiagudas","","i:verde",""],["rob","","","x:piedra"]],
+ reto:"A Bartolomé le encanta escribir cartas a los niños. Coge la carta y déjala en el buzón de la clase.",fin:[3,0],nfin:"hasta el buzón",deja:true,
+ par:[{x:2,y:0,n:"la carta",lleva:"carta"}],
+ cu:["Lengua: la descripción de un personaje; la carta.","Pensamiento computacional: flechas que giran; recoger y dejar un objeto."],
+ act:[{p:"¿De qué color es el peto de Bartolomé?",t:"e",sol:["verde"]},
+  {p:"Toca la palabra que describe cómo son sus orejas.",t:"c",ok:[[0,2]]}]},
+{n:2,tit:"Duendilandia",ca:"Matemáticas · Ciencias Naturales",d:0,
+ c:[["d:arcoiris","","x:charco","d:casaseta"],["","d:casaseta","",""],["d:casaseta","","x:charco",""],["rob","","","d:casaseta"]],
+ reto:"Visita las cuatro casitas con forma de seta de Duendilandia y termina en el arcoíris.",fin:[0,0],nfin:"hasta el arcoíris",
+ par:[{x:3,y:0,n:"una casita seta"},{x:1,y:1,n:"otra casita seta"},{x:0,y:2,n:"otra casita seta"},{x:3,y:3,n:"la última casita seta"}],
+ cu:["Matemáticas: la multiplicación como suma repetida.","Ciencias Naturales: la luz y los colores del arcoíris.","Pensamiento computacional: elegir el mejor orden de visita."],
+ act:[{p:"En Duendilandia hay 4 filas de 6 casitas seta. ¿Cuántas casitas hay?",t:"e",sol:["24","veinticuatro"]},
+  {p:"¿Cuántos colores tiene el arcoíris?",t:"e",sol:["7","siete"]},
+  {p:"Toca el arcoíris.",t:"c",ok:[[0,0]]}]},
+{n:3,tit:"Jugando al escondite",ca:"Matemáticas",d:0,
+ c:[["i:9","i:10","x:piedra","d:arbolmagico"],["i:8","","i:12",""],["i:6","x:charco","i:4",""],["rob","i:3","",""]],
+ orden:true,reto:"Locky cuenta de 3 en 3. Pasa por los números de su serie en orden y escóndete en el árbol.",fin:[3,0],nfin:"hasta el árbol",
+ par:[{x:1,y:3,n:"el 3"},{x:0,y:2,n:"el 6"},{x:0,y:0,n:"el 9"},{x:2,y:1,n:"el 12"}],
+ cu:["Matemáticas: series numéricas y la tabla del 3.","Pensamiento computacional: secuencias ordenadas."],
+ act:[{p:"Locky cuenta de 3 en 3: 3, 6, 9, 12… ¿Qué número dice después?",t:"e",sol:["15","quince"]},
+  {p:"Toca los números que no son de la serie del 3.",t:"c",ok:[[1,0],[0,1],[2,2]]}]},
+{n:4,tit:"El árbol de las hojas de colores",ca:"Ciencias Naturales",d:0,
+ c:[["i:copa","","x:piedra","d:arbolmagico"],["","i:hojas","",""],["i:tronco","x:charco","",""],["rob","i:raíz","",""]],
+ orden:true,reto:"Sube por el árbol mágico: pasa por la raíz, el tronco, las hojas y la copa, y entra por la puerta.",fin:[3,0],nfin:"hasta la puerta del árbol",
+ par:[{x:1,y:3,n:"la raíz"},{x:0,y:2,n:"el tronco"},{x:1,y:1,n:"las hojas"},{x:0,y:0,n:"la copa"}],
+ cu:["Ciencias Naturales: partes del árbol; árboles de hoja caduca y perenne.","Pensamiento computacional: recorrido en zigzag."],
+ act:[{p:"¿Qué parte del árbol absorbe el agua de la tierra?",t:"e",sol:["la raíz","raíz","las raíces","raíces"]},
+  {p:"Los árboles que pierden las hojas en otoño son de hoja…",t:"e",sol:["caduca"]}]},
+{n:5,tit:"El pasadizo de la luciérnaga",ca:"Ciencias Naturales",d:0,
+ c:[["d:libro","x:piedra","","","x:piedra"],["","x:piedra","","x:piedra",""],["","","d:luciernaga","",""],["x:piedra","","x:piedra","x:piedra",""],["rob","","","",""]],
+ reto:"El pasadizo está oscuro. Recoge a la luciérnaga para que te ilumine y llega hasta la biblioteca.",fin:[0,0],nfin:"hasta la biblioteca",
+ par:[{x:2,y:2,n:"la luciérnaga",lleva:"luciernaga"}],
+ cu:["Ciencias Naturales: los insectos; seres vivos que producen luz.","Pensamiento computacional: caminos estrechos y giros."],
+ act:[{p:"¿Cuántas patas tienen los insectos?",t:"e",sol:["6","seis"]},
+  {p:"Toca el animal que da luz.",t:"c",ok:[[2,2]]}]},
+{n:6,tit:"La biblioteca",ca:"Lengua",d:0,
+ c:[["i:duende","","x:piedra","","d:libro"],["","x:piedra","","",""],["i:castaña","","i:bosque","x:piedra",""],["","","","",""],["rob","x:piedra","i:árbol","",""]],
+ orden:true,reto:"Bartolomé ordena los libros de la biblioteca. Pasa por las palabras en orden alfabético y llega al libro.",fin:[4,0],nfin:"hasta el libro",
+ par:[{x:2,y:4,n:"«árbol»"},{x:2,y:2,n:"«bosque»"},{x:0,y:2,n:"«castaña»"},{x:0,y:0,n:"«duende»"}],
+ cu:["Lengua: el orden alfabético; uso del diccionario.","Ciencias Sociales: la biblioteca como espacio de todos."],
+ act:[{p:"Ordena alfabéticamente estas palabras: tarta, nogal, poción.",t:"e",sol:["nogal poción tarta"]},
+  {p:"Toca la palabra que va primero en el diccionario.",t:"c",ok:[[2,4]]}]},
+{n:7,tit:"A las siete de la mañana",ca:"Matemáticas",d:0,
+ c:[["i:9:00","","x:piedra","d:reloj"],["","i:8:30","",""],["x:charco","","i:7:00",""],["rob","","","i:10:15"]],
+ orden:true,reto:"Bartolomé llega a la clase a las 7:00 y espera hasta las 9:00. Pasa por las dos horas en orden y termina en el reloj.",fin:[3,0],nfin:"hasta el reloj",
+ par:[{x:2,y:2,n:"las 7:00"},{x:0,y:0,n:"las 9:00"}],
+ cu:["Matemáticas: la hora (en punto, y media, y cuarto); duración en horas.","Pensamiento computacional: secuencia con orden temporal."],
+ act:[{p:"¿Cuántas horas espera Bartolomé desde las 7:00 hasta las 9:00?",t:"e",sol:["2","dos","2 horas","dos horas"]},
+  {p:"Toca la hora que son «las diez y cuarto».",t:"c",ok:[[3,3]]},
+  {p:"¿Qué hora es media hora después de las 8:30?",t:"e",sol:["9:00","9","las 9","las nueve","nueve","las 9:00"]}]},
+{n:8,tit:"El juego del olfato",ca:"Ciencias Naturales",d:0,
+ c:[["d:laureano","","x:piedra","","d:tarta"],["","x:piedra","","",""],["d:tomate","","","x:piedra","d:castanas"],["","","x:piedra","",""],["rob","","d:fresa","",""]],
+ orden:true,reto:"El profesor Laureano venda los ojos a sus alumnos. Saluda al profesor y encuentra por el olfato tu plato favorito: las castañas con mermelada.",fin:[4,2],nfin:"hasta las castañas",
+ par:[{x:0,y:0,n:"el profesor Laureano"}],
+ cu:["Ciencias Naturales: los sentidos; el olfato y la nariz.","Lengua: comprensión de la historia."],
+ act:[{p:"¿Con qué sentido encontraron su sitio los alumnos?",t:"e",sol:["olfato","el olfato","con el olfato"]},
+  {p:"Toca el plato favorito de Margarita (los tomates con nata).",t:"c",ok:[[0,2]]},
+  {p:"¿Qué órgano usamos para oler?",t:"e",sol:["nariz","la nariz"]}]},
+{n:9,tit:"Mi compañera Margarita",ca:"Lengua",d:0,
+ c:[["d:margarita","","i:pelirroja","","x:piedra"],["","x:piedra","","",""],["i:morado","","","x:piedra","d:tarta"],["","","x:piedra","",""],["rob","","i:simpática","",""]],
+ orden:true,reto:"Siéntate con Margarita y después prueba su tarta a la tomatesa.",fin:[4,2],nfin:"hasta la tarta",
+ par:[{x:0,y:0,n:"Margarita"}],
+ cu:["Lengua: los adjetivos; describir a una persona.","Valores: la amistad y probar cosas nuevas."],
+ act:[{p:"¿De qué color es el vestido de Margarita?",t:"e",sol:["morado","morada"]},
+  {p:"Toca el adjetivo que describe su pelo.",t:"c",ok:[[2,0]]},
+  {p:"Escribe dos adjetivos para describir a tu compañero o compañera de mesa.",t:"e"}]},
+{n:10,tit:"Pociones y varitas",ca:"Matemáticas · Ciencias Naturales",d:0,
+ c:[["d:laureano","x:piedra","","","d:varita"],["","","","x:piedra",""],["x:piedra","","d:pocion","",""],["","","x:piedra","","d:sombrero"],["rob","","","",""]],
+ reto:"Recoge la varita de nogal y la poción, y llévaselas al profesor Laureano.",fin:[0,0],nfin:"hasta el profesor Laureano",deja:true,
+ par:[{x:4,y:0,n:"la varita de nogal",lleva:"varita"},{x:2,y:2,n:"la poción",lleva:"pocion"}],
+ cu:["Matemáticas: medidas de capacidad (litro y mililitro).","Ciencias Naturales: las mezclas.","Pensamiento computacional: planificar un recorrido con dos recogidas."],
+ act:[{p:"Una poción lleva 250 ml de zumo y 250 ml de agua. ¿Cuántos mililitros tiene?",t:"e",sol:["500","500 ml","quinientos"]},
+  {p:"¿Cuántos mililitros tiene un litro?",t:"e",sol:["1000","1.000","1 000","mil"]},
+  {p:"Toca la varita.",t:"c",ok:[[4,0]]}]}];
 
 const SERIES={patio:{tit:"El patio de las emociones",ud:"Nivel",fle:"mueven",lista:NIV_PATIO,desc:"Para Infantil (5 años). Moci es un pompón de muchos colores, uno por cada emoción: su pelo cambia de color según lo que siente en cada momento. Diez niveles en el patio del cole para reconocer emociones, compartir, esperar el turno y calmarse. Las actividades se hacen tocando el tablero."},
+ bartolome:{tit:"Bartolomé y la escuela de magia",ud:"Nivel",fle:"giran",lista:NIV_BARTOLOME,desc:"Para 3.º. Basado en el libro «Bartolomé y la escuela de magia» (texto de Sonia Albert Ramírez, ilustraciones de Santiago Expósito Jiménez). Bartolomé viaja de Duendilandia a la biblioteca y a la escuela de magia del profesor Laureano: series, la hora, el orden alfabético, los sentidos, los árboles, adjetivos, medidas… Primeros 10 niveles de 25."},
  montana:{tit:"La montaña del oso Cresposo",ud:"Nivel",fle:"giran",bucle:true,lista:NIV_MONTANA,desc:"Para 5.º. El oso Cresposo recorre la montaña: picos de España, el ciclo del agua, cadenas alimentarias, puntos cardinales, decimales, números negativos, sinónimos… Tableros de 5 × 5 con flechas que giran y bucle. Primeros 10 niveles de 40."},
  sancho:{tit:"Las aventuras de Sancho Ruedas",ud:"Unidad",fle:"",lista:NIVELES,desc:"Sancho Ruedas recorre las comunidades autónomas. Cada unidad tiene un tablero con palabras, signos y dibujos, actividades y un reto: programar a Sancho para llegar a su destino. El lago no se puede pisar."},
  huerto:{tit:"El huerto de Alejo",ud:"Nivel",fle:"mueven",lista:NIV_HUERTO,desc:"Para 1.º. Alejo, el conejo, cuida el huerto: riega, recoge frutas y verduras, cuenta, forma palabras con sílabas y aprende cómo crecen las plantas. Diez niveles con flechas que mueven; las casillas con borde rojo no se pueden pisar."}};
-NIVELES.forEach(l=>l.tm="sancho");NIV_PATIO.forEach(l=>l.tm="patio");NIV_MONTANA.forEach(l=>l.tm="montana");NIV_HUERTO.forEach(l=>l.tm="huerto");
+NIVELES.forEach(l=>l.tm="sancho");NIV_PATIO.forEach(l=>l.tm="patio");NIV_MONTANA.forEach(l=>l.tm="montana");NIV_BARTOLOME.forEach(l=>l.tm="bartolome");NIV_HUERTO.forEach(l=>l.tm="huerto");
 const PRONTO_NIV=[];
 let LVL=null,ACT=null,MARCAS={};
 // dibujos originales de Santiago, vectorizados
@@ -771,13 +848,16 @@ VARS.patio={objs:["balon","regalo","corazon","tirita","cubo","bloques"],obss:["c
 TEMAS.montana={n:"Oso Cresposo",quien:"Cresposo",rob:"p:oso",meta:"refugio",obj:"pina",obs:"piedra",tile:["#eaf1e4","#d9e6d0"],borde:"#7c9a6a",noRota:true,mira:"der",
  txt:{meta:"el refugio",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}};
 VARS.montana={objs:["pina","brujula","mapa","linterna","mochila","seta"],obss:["piedra","tormenta","hoguera","lobo"]};
+TEMAS.bartolome={n:"Duende Bartolomé",quien:"Bartolomé",rob:"p:bartolome",meta:"buzon",obj:"carta",obs:"piedra",tile:["#eef6ea","#e2eef7"],borde:"#5c9e5a",noRota:true,mira:"der",
+ txt:{meta:"el buzón",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}};
+VARS.bartolome={objs:["carta","castanas","pocion","varita","libro","luciernaga","tarta"],obss:["piedra","charco","brujas"]};
 TEMAS.huerto={n:"Alejo",quien:"Alejo",rob:"p:conejo",meta:"cesta",obj:"zanahoria",obs:"charco",tile:["#eef3d2","#dfe9b8"],borde:"#9cba6a",noRota:true,mira:"der",
  txt:{meta:"la cesta",obj:"frutas y verduras",obs:"obstáculos",uno:"un obstáculo",obj1:"fruta o verdura",todos:"todas las frutas y verduras",obsA:"los obstáculos",objA:"las frutas y verduras"}};
 VARS.huerto={objs:["zanahoria","lechuga","tomate","fresa","calabaza","mazorca","naranja","cerezas"],obss:["charco","piedra","espantapajaros","caracol"]};
 for(const t in VARS)Object.assign(TEMAS[t],VARS[t]);
 TEMAS.sancho.txt.objA="los anillos";TEMAS.robots.txt.objA="los engranajes";TEMAS.jardin.txt.objA="las flores";
-const NOMS={pino:"un pino",pico:"un pico",rio:"el río",cueva:"la cueva",copo:"la nieve",refugio:"el refugio",brujula:"una brújula",mapa:"un mapa",linterna:"una linterna",mochila:"una mochila",pina:"una piña",aguila:"un águila",termometro:"un termómetro",cascada:"una cascada",ardilla:"una ardilla",lobo:"el lobo",hoguera:"la hoguera",balon:"un balón",regalo:"un regalo",corazon:"un corazón",tirita:"una tirita",cubo:"un cubo",bloques:"unos bloques",banco:"un banco",tormenta:"una tormenta",columpio:"el columpio",tobogan:"el tobogán",arbol:"un árbol",fila:"una fila",zanahoria:"una zanahoria",lechuga:"una lechuga",tomate:"un tomate",calabaza:"una calabaza",mazorca:"una mazorca",naranja:"una naranja",cerezas:"unas cerezas",espantapajaros:"el espantapájaros",caracol:"un caracol",gusano:"un gusano",mariquita:"una mariquita",regadera:"una regadera",cesta:"la cesta",brote:"una planta",nube:"una nube",pala:"una pala",carretilla:"una carretilla",u14_10:"un anillo",u13_22:"una señal de stop",u12_33:"la ciudad",anillo:"un anillo",libro:"un libro",botella:"una botella",camiseta:"una camiseta",olivo:"un olivo",lago:"el lago",cono:"un cono",engranaje:"un engranaje",tuerca:"una tuerca",tornillo:"un tornillo",caja:"una caja",barril:"un barril",aceite:"una mancha de aceite",flor:"una flor",seta:"una seta",fresa:"una fresa",piedra:"una piedra",charco:"un charco",tronco:"un tronco",paquete:"un paquete",carta:"una carta",moneda:"una moneda",valla:"una valla",bache:"un bache"};
-const FICH=["abeja","aceite","acueducto","aguila","anillo","arbol","ardilla","asustado","bache","balon","banco","barril","bateria","bloques","botella","brote","brujula","caja","calabaza","camiseta","caracol","carretilla","carta","cascada","cerezas","cesta","charco","ciudad","cochemorado","colmena","columpio","cono","copo","corazon","cuadro","cubo","cueva","enfadado","engranaje","espantapajaros","fila","flor","fresa","gusano","hoguera","hombre","jirafa","lago","lechuga","libro","linterna","lobo","mapa","mariquita","mazorca","mesa","meta","mochila","moneda","mujer","naranja","nina","nino","nube","olivo","pala","pantalon","paquete","pez","pico","piedra","pina","pino","pulpo","refugio","regadera","regalo","rio","robot","sarten","sartenhuevos","seta","termometro","tirita","tobogan","tomate","tormenta","tornillo","tranquilo","tronco","tuerca","u10_00","u10_01","u10_03","u10_12","u10_20","u10_22","u10_23","u10_30","u10_33","u11_00","u11_01","u11_03","u11_12","u11_13","u11_22","u11_31","u12_00","u12_01","u12_12","u12_21","u12_22","u12_33","u13_02","u13_10","u13_11","u13_13","u13_22","u13_23","u13_30","u13_32","u14_02","u14_10","u15_02","u15_10","u15_22","u15_30","u15_32","u15_33","u4_01","u4_10","u4_12","u4_13","u4_23","u4_31","u4_32","u5_01","u5_03","u5_11","u5_13","u5_22","u5_30","u6_01","u6_03","u6_20","u6_30","u7_11","u7_12","u7_13","u7_20","u7_21","u7_32","u8_00","u8_01","u8_11","u8_13","u8_23","u8_30","u8_31","u8_32","u8_33","u9_02","u9_11","u9_13","u9_33","valla","zanahoria"],PERS=["bartolome","conejo","dadice","moci","oso","zanahoria"];
+const NOMS={buzon:"el buzón",casaseta:"una casita seta",arcoiris:"el arcoíris",arbolmagico:"el árbol mágico",luciernaga:"una luciérnaga",reloj:"el reloj",pocion:"una poción",varita:"una varita",tarta:"una tarta",castanas:"unas castañas",sombrero:"un sombrero de mago",laureano:"el profesor Laureano",margarita:"Margarita",brujas:"las brujas",bartolome_pie:"Bartolomé",pino:"un pino",pico:"un pico",rio:"el río",cueva:"la cueva",copo:"la nieve",refugio:"el refugio",brujula:"una brújula",mapa:"un mapa",linterna:"una linterna",mochila:"una mochila",pina:"una piña",aguila:"un águila",termometro:"un termómetro",cascada:"una cascada",ardilla:"una ardilla",lobo:"el lobo",hoguera:"la hoguera",balon:"un balón",regalo:"un regalo",corazon:"un corazón",tirita:"una tirita",cubo:"un cubo",bloques:"unos bloques",banco:"un banco",tormenta:"una tormenta",columpio:"el columpio",tobogan:"el tobogán",arbol:"un árbol",fila:"una fila",zanahoria:"una zanahoria",lechuga:"una lechuga",tomate:"un tomate",calabaza:"una calabaza",mazorca:"una mazorca",naranja:"una naranja",cerezas:"unas cerezas",espantapajaros:"el espantapájaros",caracol:"un caracol",gusano:"un gusano",mariquita:"una mariquita",regadera:"una regadera",cesta:"la cesta",brote:"una planta",nube:"una nube",pala:"una pala",carretilla:"una carretilla",u14_10:"un anillo",u13_22:"una señal de stop",u12_33:"la ciudad",anillo:"un anillo",libro:"un libro",botella:"una botella",camiseta:"una camiseta",olivo:"un olivo",lago:"el lago",cono:"un cono",engranaje:"un engranaje",tuerca:"una tuerca",tornillo:"un tornillo",caja:"una caja",barril:"un barril",aceite:"una mancha de aceite",flor:"una flor",seta:"una seta",fresa:"una fresa",piedra:"una piedra",charco:"un charco",tronco:"un tronco",paquete:"un paquete",carta:"una carta",moneda:"una moneda",valla:"una valla",bache:"un bache"};
+const FICH=["abeja","aceite","acueducto","aguila","anillo","arbol","arbolmagico","arcoiris","ardilla","asustado","bache","balon","banco","barril","bartolome_pie","bateria","bloques","botella","brote","brujas","brujula","buzon","caja","calabaza","camiseta","caracol","carretilla","carta","casaseta","cascada","castanas","cerezas","cesta","charco","ciudad","cochemorado","colmena","columpio","cono","copo","corazon","cuadro","cubo","cueva","enfadado","engranaje","espantapajaros","fila","flor","fresa","gusano","hoguera","hombre","jirafa","lago","laureano","lechuga","libro","linterna","lobo","luciernaga","mapa","margarita","mariquita","mazorca","mesa","meta","mochila","moneda","mujer","naranja","nina","nino","nube","olivo","pala","pantalon","paquete","pez","pico","piedra","pina","pino","pocion","pulpo","refugio","regadera","regalo","reloj","rio","robot","sarten","sartenhuevos","seta","sombrero","tarta","termometro","tirita","tobogan","tomate","tormenta","tornillo","tranquilo","tronco","tuerca","u10_00","u10_01","u10_03","u10_12","u10_20","u10_22","u10_23","u10_30","u10_33","u11_00","u11_01","u11_03","u11_12","u11_13","u11_22","u11_31","u12_00","u12_01","u12_12","u12_21","u12_22","u12_33","u13_02","u13_10","u13_11","u13_13","u13_22","u13_23","u13_30","u13_32","u14_02","u14_10","u15_02","u15_10","u15_22","u15_30","u15_32","u15_33","u4_01","u4_10","u4_12","u4_13","u4_23","u4_31","u4_32","u5_01","u5_03","u5_11","u5_13","u5_22","u5_30","u6_01","u6_03","u6_20","u6_30","u7_11","u7_12","u7_13","u7_20","u7_21","u7_32","u8_00","u8_01","u8_11","u8_13","u8_23","u8_30","u8_31","u8_32","u8_33","u9_02","u9_11","u9_13","u9_33","valla","varita","zanahoria"],PERS=["bartolome","conejo","dadice","moci","oso","zanahoria"];
 FICH.forEach(n=>DIBUJOS.add(n));
 let MIA={quien:"",rob:"",meta:"",objs:[],obss:[],gira:"no",mira:"der",imgs:{}};
 try{const g=JSON.parse(localStorage.getItem("colebot-mitema")||"null");if(g)MIA=Object.assign(MIA,g)}catch(e){}
