@@ -190,7 +190,7 @@ mark.vo-k{background:linear-gradient(transparent 55%,#ffe27a 55%);color:inherit;
 .vo-unir{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:10px 0}.vo-unir>div{display:flex;flex-direction:column;gap:10px}
 .vo-u{border:2px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer;min-height:84px;font:700 22px Texto,sans-serif;display:flex;align-items:center;justify-content:center}.vo-u img{max-height:70px;max-width:90%}
 .vo-u.sel{background:#f2c230}.vo-u.ok{background:#cdeec3;opacity:.7;cursor:default}.vo-u.no{background:#fde3e0}
-@media(max-width:600px){.vo-gtj{height:320px}.vo-gtj .vo-imp{font-size:32px}.vo-gtj .vo-lig{font-size:34px}.vo-gfr{font-size:18px}.vo-op2{min-width:0;flex:1 1 40%;font-size:18px}.vo-u{font-size:18px}}
+@media(max-width:600px){.vo-gbot{flex-wrap:nowrap}.vo-gbot .vo-btn{flex:1 1 auto;justify-content:center;font-size:16px;padding:10px 6px}.vo-gbot #vo-ant{flex:0 0 auto}.vo-ayk{display:none}.vo-gtj{height:320px}.vo-gtj .vo-imp{font-size:32px}.vo-gtj .vo-lig{font-size:34px}.vo-gfr{font-size:18px}.vo-op2{min-width:0;flex:1 1 40%;font-size:18px}.vo-u{font-size:18px}}
 
 .vo-msg{font-size:18px;margin:8px 0;min-height:26px;font-weight:700}.vo-msg.ok{color:#2e7d32}.vo-msg.no{color:#c0392b}
 .vo-mesa{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px}
@@ -421,7 +421,7 @@ function mTarjetas(t,ps){let mazo=shuffle(ps.slice()),i=0,vuelta=false,cara="dib
   E.innerHTML=`<div class="vo-ops2"><span>Primero ver:</span>${[["dib","el dibujo"],["pal","la palabra"],["def","la definición"]].map(([k,n])=>`<button class="vo-btn${cara==k?" pri":""}" data-cara2="${k}">${n}</button>`).join("")}${VOZ?`<button class="vo-btn" id="vo-voz" aria-pressed="${voz}">🔊 Leer en voz alta: ${voz?"sí":"no"}</button>`:""}</div>
   <div class="vo-prog"><div class="b"><i style="width:${Math.round(100*i/mazo.length)}%"></i></div><span>Tarjeta ${i+1} de ${mazo.length}</span></div>
   <div class="vo-gtj${vuelta?" vuelta":""}" id="vo-gtj" role="button" tabindex="0" aria-label="Toca para dar la vuelta"><div class="in"><div class="c">${del}<small>Toca para dar la vuelta</small></div><div class="c d">${det}</div></div></div>
-  <div class="vo-gbot"><button class="vo-btn" id="vo-ant" ${i?"":"disabled"}>‹ Anterior</button><button class="vo-btn no" id="vo-rp">↻ Repasar</button><button class="vo-btn si" id="vo-ss">✔ Me la sé</button></div>
+  <div class="vo-gbot"><button class="vo-btn" id="vo-ant" ${i?"":"disabled"} aria-label="Anterior" title="Anterior">‹</button><button class="vo-btn no" id="vo-rp">↻ Repasar</button><button class="vo-btn si" id="vo-ss">✔ Me la sé</button></div>
   <p class="vo-ayk">Teclado: espacio = dar la vuelta · S = me la sé · R = repasar · ← anterior</p>`;
   const g=$("#vo-gtj");const gira=()=>{vuelta=!vuelta;g.classList.toggle("vuelta",vuelta);if(voz&&VOZ)decir(vuelta?nombre(p)+". "+txt(p,"f"):(cara=="def"?txt(p,"f"):nombre(p)))};
   g.onclick=gira;
