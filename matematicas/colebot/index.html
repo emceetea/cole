@@ -1196,7 +1196,7 @@ function abrirNiveles(tm){if(tm&&SERIES[tm])SER=tm;const SS=SERIES[SER];$("cb-ni
 function empezarNivel(n){
  const tm=arguments[1]||SER||"sancho",SS=SERIES[tm];SER=tm;
  LVL=SS.lista.find(l=>l.n==n);rellenar(LVL,tm);pintaSig(false);cfg.rows=LVL.c.length;cfg.cols=LVL.c[0].length;T=TEMAS[tm];
- if(SS.fle&&cfg.fle!=SS.fle){cfg.fle=SS.fle;marca("o-fle",SS.fle)}
+ if(SS.fle&&!cfg.fleUser&&cfg.fle!=SS.fle){cfg.fle=SS.fle;marca("o-fle",SS.fle)}
  cfg.bucle=SS.bucle?true:($("o-bucle").querySelector('[aria-pressed="true"]')||{dataset:{}}).dataset.v=="si";
  const obs=new Set();let rob={x:0,y:0,d:LVL.d||0};
  LVL.c.forEach((fila,y)=>fila.forEach((v,x)=>{if(v=="lago"&&!LVL.lagoOk)obs.add(k(x,y));if(v.startsWith("x:"))obs.add(k(x,y));if(v=="sancho"||v=="rob"){rob.x=x;rob.y=y}}));
@@ -1218,7 +1218,8 @@ function actividades(){
   :`<div class="cb-actb"><input type="text" aria-label="Respuesta ${i+1}" placeholder="Escribe aquí tu respuesta"><span class="cb-huecos">${Array.from({length:huecos(a)},(_,j)=>`<span class="cb-h2" data-h="${j}" role="button" aria-label="Hueco ${j+1}"></span>`).join("")}</span>${a.sol?`<button data-a="comprobar">Comprobar</button>`:""}<span class="cb-res"></span></div><div class="cb-banco2">${bancoAct(a).map(w=>`<button class="cb-pal2" data-w="${w.replace(/"/g,"&quot;")}">${w}</button>`).join("")}</div>`)+`</div>`).join("");
 }
 let MODOR="esc";try{MODOR=localStorage.getItem("colebot-resp")||"esc"}catch(e){}
-function huecos(a){const b=(a.p.match(/___/g)||[]).length;if(b)return b;if(a.sol)return Math.max(1,norm(a.sol[0]).split(" ").length);return a.n||3}
+function solCorta(a){return a.sol.slice().sort((x,y)=>norm(x).split(" ").length-norm(y).split(" ").length)[0]}
+function huecos(a){const b=(a.p.match(/___/g)||[]).length;if(b)return b;if(a.sol)return Math.max(1,norm(solCorta(a)).split(" ").length);return a.n||3}
 function palabrasTablero(){const out=[];for(const f of LVL.c)for(const v of f){if(!v||typeof v!="string"||/^[dxpm]:/.test(v)||v=="rob"||v=="lago"||v=="sancho"||v=="."||v=="")continue;out.push(v.replace(/^[si]:/,""))}return out}
 function despistes(w){const R=[["c","k"],["ca","ka"],["c","s"],["s","c"],["s","z"],["z","s"],["b","v"],["v","b"],["ll","y"],["y","ll"],["ge","je"],["gi","ji"],["j","g"],["h",""],["qu","k"],["rr","r"],["r","rr"],["mp","np"],["mb","nb"],["ñ","n"],["x","s"]];
  const out=new Set(),l=w.toLowerCase();for(const [a,b] of R){const i=l.indexOf(a);if(i<0)continue;const v=l.slice(0,i)+b+l.slice(i+a.length);if(norm(v)!=norm(l)&&v.length>1)out.add(v)}
@@ -1226,7 +1227,7 @@ function despistes(w){const R=[["c","k"],["ca","ka"],["c","s"],["s","c"],["s","z
  const a=[...out];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,2)}
 function bancoAct(a){const vis=new Map();const add=w=>{w=w.trim();if(!w)return;const n=norm(w)||w;if(!vis.has(n))vis.set(n,w)};
  palabrasTablero().forEach(add);const may=palabrasTablero().filter(w=>/^[A-ZÁÉÍÓÚÑ¿¡]/.test(w)).length>palabrasTablero().length/2,enTab=new Set(palabrasTablero().map(norm)),cap=w=>may?w[0].toUpperCase()+w.slice(1):w;
- if(a.sol)a.sol[0].split(/[\s,]+/).filter(w=>norm(w)!="").forEach(w=>{add(cap(w));if(w.length>=4&&!enTab.has(norm(w)))despistes(w).forEach(x=>add(cap(x)))});
+ if(a.sol)solCorta(a).split(/[\s,]+/).filter(w=>norm(w)!="").forEach(w=>{add(cap(w));if(w.length>=4&&!enTab.has(norm(w)))despistes(w).forEach(x=>add(cap(x)))});
  const l=[...vis.values()];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 function syncAct(caja){const hs=[...caja.querySelectorAll(".cb-h2")];caja.querySelector("input").value=hs.map(h=>h.dataset.w||"").filter(Boolean).join(" ");
  const us=new Set(hs.map(h=>h.dataset.w).filter(Boolean));caja.querySelectorAll(".cb-pal2").forEach(b=>b.classList.toggle("usada",us.has(b.dataset.w)));const r=caja.querySelector(".cb-res");if(r){r.textContent="";r.className="cb-res"}}
@@ -1286,16 +1287,16 @@ function pintarTemas(){
  PRONTO.forEach(([f,n,c,k])=>items.push([rk(k),`<button disabled><img src="personajes/${f}.svg" alt="" style="width:64px;height:64px;object-fit:contain">${n}<small>${niv?c:c.replace(/ · \d\.º/,"")} · pronto</small></button>`]));
  items.sort((a,b)=>a[0]-b[0]);$("o-tema").innerHTML=items.map(x=>x[1]).join("")}
 pintarTemas();
-grupo("o-tema",v=>{cfg.tema=v;$("o-mia").hidden=v!="mia";if(v=="mia")pintarMia();prevTab()});
+grupo("o-tema",v=>{cfg.tema=v;if(cfg.modo=="niveles"&&!cfg.fleUser&&SERIES[v]&&SERIES[v].fle){cfg.fle=SERIES[v].fle;$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==cfg.fle));$("o-fle-ayuda").textContent=AYF[cfg.fle]}$("o-mia").hidden=v!="mia";if(v=="mia")pintarMia();prevTab()});
 cfg.modo="libre";
-grupo("o-modo",v=>{cfg.modo=v;if(v=="niveles"){if(!SERIES[cfg.tema])cfg.tema="huerto";$("o-mia").hidden=true}pintarTemas();document.querySelectorAll(".cb-tamlibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"){cfg.fle="giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v=="giran"));$("o-fle-ayuda").textContent=AYF.giran}
+grupo("o-modo",v=>{cfg.modo=v;if(v=="niveles"){if(!SERIES[cfg.tema])cfg.tema="huerto";$("o-mia").hidden=true}pintarTemas();document.querySelectorAll(".cb-tamlibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"&&!cfg.fleUser){cfg.fle=(SERIES[cfg.tema]||{}).fle||"giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==cfg.fle));$("o-fle-ayuda").textContent=AYF[cfg.fle]}
  $("o-modo-ayuda").textContent=v=="niveles"?"Cada temática tiene sus niveles para un curso. Ya están «El huerto de Alejo» (1.º, 10 niveles) y «La península ibérica» con Sancho Ruedas (2.º, 15 unidades), con tablero de contenidos, actividades y reto.":"En el juego libre montas tú el tablero o pides uno sorpresa."});
 for(const s of ["o-col","o-fil"])$(s).innerHTML=[2,3,4,5,6,7,8].map(n=>`<option ${n==5?"selected":""}>${n}</option>`).join("");
 grupo("o-tam",v=>{$("o-otro").hidden=v!="otro";if(v!="otro"){const [c,r]=v.split("x");cfg.cols=+c;cfg.rows=+r}else leerOtro()});
 function leerOtro(){cfg.cols=+$("o-col").value;cfg.rows=+$("o-fil").value}
 $("o-col").onchange=$("o-fil").onchange=leerOtro;
 const AYF={mueven:"Cada flecha lleva al robot hacia ese lado de la pantalla. Lo más fácil para empezar.",giran:"«Adelante» y «atrás» avanzan hacia donde mira el robot; las flechas curvas lo giran sin avanzar. Hay que ponerse en su lugar."};
-grupo("o-fle",v=>{cfg.fle=v;$("o-fle-ayuda").textContent=AYF[v]});$("o-fle-ayuda").textContent=AYF.mueven;
+grupo("o-fle",v=>{cfg.fle=v;cfg.fleUser=true;$("o-fle-ayuda").textContent=AYF[v]});$("o-fle-ayuda").textContent=AYF.mueven;
 const AYA={no:"",coger:"Coger: los objetos solo se recogen si el robot pulsa el botón de acción encima de ellos.",saltar:"Saltar: el robot salta por encima de la casilla que tiene delante (aunque haya un obstáculo).",empujar:"Empujar: el robot empuja el obstáculo que tiene delante una casilla, si hay sitio."};
 function dibAcc(v){const cel=(i,c)=>`<rect x="${i*100+4}" y="4" width="92" height="92" rx="10" fill="#f4efe6" stroke="#c9c2b2" stroke-width="3"/>${c?`<g transform="translate(${i*100} 0)">${c}</g>`:""}`,rob=`<g transform="rotate(90 50 50)">${D.robot}</g>`,caja=D.caja,fl=(d)=>`<path d="${d}" fill="none" stroke="#e0533d" stroke-width="6" stroke-linecap="round" marker-end="url(#pf)"/>`,mk=`<defs><marker id="pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e0533d"/></marker></defs>`;
  if(v=="saltar")return `<span class="cb-accdib"><svg viewBox="0 0 300 100">${mk}${cel(0,rob)}${cel(1,caja)}${cel(2,"")}${fl("M55 20Q150 -40 245 30")}<g opacity=".35" transform="translate(200 0)">${rob}</g></svg></span>`;
@@ -1370,7 +1371,7 @@ let AC;function pitido(f,d,tipo){if(!sonido)return;try{AC=AC||new (window.AudioC
 const SON={paso:()=>pitido(660,.12),giro:()=>pitido(520,.1,"triangle"),choque:()=>{pitido(150,.3,"square")},coger:()=>{pitido(880,.1);setTimeout(()=>pitido(1180,.12),90)},bien:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>pitido(f,.18,"triangle"),i*120))};
 // ================= paleta =================
 function comandos(){
- let m=cfg.fle=="mueven"?["up","right","down","left"]:["fwd","back","tl","tr"];
+ let m=cfg.fle=="mueven"?["up","down","left","right"]:["fwd","back","tl","tr"];
  if(!LVL)m=m.filter(c=>!RR.proh.includes(c));
  if(cfg.acc!="no")m.push(cfg.acc);if(cfg.bucle||(!LVL&&RR.bucle))m.push("bucle");return m}
 function paleta(){
