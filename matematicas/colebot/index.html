@@ -845,7 +845,7 @@ const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false,obj:"au
 function grupo(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
 function pintarTemas(){
  const niv=cfg.modo=="niveles";
- const CURSO_N={patio:0,huerto:1,sancho:2};const ent=Object.entries(TEMAS);if(niv)ent.sort((a,b)=>(CURSO_N[a[0]]||99)-(CURSO_N[b[0]]||99));
+ const CURSO_N={patio:0,huerto:1,sancho:2};const ent=Object.entries(TEMAS);const rk=k=>k in CURSO_N?CURSO_N[k]:99;ent.sort((a,b)=>rk(a[0])-rk(b[0]));
  $("o-tema").innerHTML=ent.map(([k,t])=>{const off=niv&&!SERIES[k];return `<button data-v="${k}" aria-pressed="${k==cfg.tema}" ${off?"disabled":""}><svg viewBox="0 0 100 100">${ico(t.rob)}</svg>${t.n}${niv&&CURSO[k]?`<small>${CURSO[k]}</small>`:""}</button>`}).join("")+
   `<button data-v="mia" aria-pressed="${cfg.tema=="mia"}" ${niv?"disabled":""}>${MIA.rob?`<svg viewBox="0 0 100 100">${ico(MIA.rob)}</svg>`:`<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="14" fill="#fff" stroke="${INK}" stroke-width="4" stroke-dasharray="9 7"/><path d="M50 32V68M32 50H68" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></svg>`}Mi temática<small>Con tus imágenes</small></button>`+
   PRONTO.map(([f,n,c])=>`<button disabled><img src="personajes/${f}.svg" alt="" style="width:64px;height:64px;object-fit:contain">${n}<small>${niv?c:c.replace(/ · \d\.º/,"")} · pronto</small></button>`).join("")}
