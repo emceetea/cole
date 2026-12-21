@@ -85,7 +85,9 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .cb-opc button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .cb-opc button:disabled{opacity:.45;cursor:default}
 .cb-h1{margin:0 0 6px}
-.cb-prev{margin-top:12px}.cb-prev svg{width:150px;height:150px}
+.cb-prev{margin-top:12px}.cb-prev svg{width:190px;height:190px}
+.cb-pers{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-weight:700}.cb-pers label{display:inline-flex;align-items:center;gap:6px}.cb-pers input{width:44px;height:32px;border:2px solid var(--ink);border-radius:8px;padding:1px;background:#fff}.cb-pers[hidden]{display:none}
+.cb-leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 16px;font-size:15px}.cb-leyenda span{display:flex;align-items:center;gap:8px}.cb-leyenda svg{width:30px;height:30px;flex:none}
 .cb-mia{display:grid;gap:10px}.cb-mia .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cb-mia .fila b{min-width:120px}
 .cb-slot{width:70px;height:70px;border:2px dashed #8a979d;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;padding:0;font:700 26px Texto,sans-serif;color:#8a979d}
 .cb-slot.lleno{border-style:solid;border-color:var(--ink)}.cb-slot img,.cb-slot svg{width:60px;height:60px;object-fit:contain}
@@ -221,11 +223,23 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 
  <div class="cb-sec cb-tamlibre"><h3>Estilo del tablero</h3>
   <p style="margin:0 0 6px;font-weight:700">Colores</p>
-  <div class="cb-opc" id="o-col2"><button data-v="tema" aria-pressed="true">Los de la temática</button><button data-v="pastel">Pastel</button><button data-v="hierba">Hierba</button><button data-v="arena">Arena</button><button data-v="mar">Mar</button><button data-v="gris">Gris</button><button data-v="bn">Blanco y negro</button></div>
-  <p style="margin:12px 0 6px;font-weight:700">Casillas</p>
-  <div class="cb-opc" id="o-cas"><button data-v="ajedrez" aria-pressed="true">Alternas (ajedrez)</button><button data-v="lisas">Todas iguales</button><button data-v="rejilla">Con líneas negras</button><button data-v="sin">Sin líneas</button></div>
-  <p style="margin:12px 0 6px;font-weight:700">Marcar las casillas con colores</p>
-  <div class="cb-opc" id="o-marc"><button data-v="si" aria-pressed="true">Sí (meta azul, coger verde, no tocar rojo)</button><button data-v="no">No</button></div>
+  <div class="cb-opc" id="o-col2"><button data-v="tema" aria-pressed="true">Los de la temática</button><button data-v="pastel">Pastel</button><button data-v="hierba">Hierba</button><button data-v="bosque">Bosque</button><button data-v="arena">Arena</button><button data-v="playa">Playa</button><button data-v="mar">Mar</button><button data-v="ciudad">Ciudad</button><button data-v="noche">Noche</button><button data-v="otono">Otoño</button><button data-v="nieve">Nieve</button><button data-v="caramelo">Caramelo</button><button data-v="gris">Gris</button><button data-v="bn">Blanco y negro</button><button data-v="pers">🎨 Personalizado</button></div>
+  <div class="cb-pers" id="o-pers" hidden><label>Color 1 <input type="color" id="p-c1" value="#cfe8f5"></label><label>Color 2 <input type="color" id="p-c2" value="#f3e3bf"></label><label>Marco <input type="color" id="p-mar" value="#6fa9c9"></label></div>
+  <p style="margin:12px 0 6px;font-weight:700">Relleno de las casillas</p>
+  <div class="cb-opc" id="o-cas"><button data-v="ajedrez" aria-pressed="true">Alternas (ajedrez)</button><button data-v="lisas">Todas iguales</button><button data-v="contraste">Contraste (claro y oscuro)</button><button data-v="compl">Colores complementarios</button><button data-v="gama">Gama (de un color a otro)</button><button data-v="arcoiris">Arcoíris</button></div>
+  <p style="margin:12px 0 6px;font-weight:700">Líneas entre casillas</p>
+  <div class="cb-opc" id="o-lin"><button data-v="blanca" aria-pressed="true">Blancas</button><button data-v="negra">Negras</button><button data-v="color">De color <input type="color" id="p-lin" value="#1e6fd9" aria-label="Color de las líneas" style="width:30px;height:22px;border:0;padding:0;vertical-align:middle;background:none"></button><button data-v="no">Sin líneas</button></div>
+  <div class="cb-opc" id="o-gro" style="margin-top:8px"><button data-v="1">Finas</button><button data-v="2" aria-pressed="true">Medianas</button><button data-v="3">Gruesas</button></div>
+  <p style="margin:14px 0 4px;font-weight:700">Marcar las casillas importantes con un borde de color</p>
+  <p class="ayuda" style="margin:0 0 8px">Ayuda a ver de un vistazo qué pide el reto. Cada casilla importante lleva un borde fino alrededor:</p>
+  <div class="cb-leyenda">
+   <span><svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="7" fill="#fff" stroke="#1e6fd9" stroke-width="2.5"/></svg><em style="font-style:normal"><b style="color:#1e6fd9">Azul</b>: la meta, adonde hay que llegar.</em></span>
+   <span><svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="7" fill="#fff" stroke="#2e9e44" stroke-width="2.5" stroke-dasharray="6 4"/></svg><em style="font-style:normal"><b style="color:#2e9e44">Verde a trazos</b>: los objetos que hay que coger.</em></span>
+   <span><svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="7" fill="#fff" stroke="#d32f2f" stroke-width="2.5"/></svg><em style="font-style:normal"><b style="color:#d32f2f">Rojo</b>: los obstáculos, que no se pueden pisar.</em></span>
+   <span><svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="7" fill="#fff" stroke="#d32f2f" stroke-width="2.5" stroke-dasharray="6 4"/></svg><em style="font-style:normal"><b style="color:#d32f2f">Rojo a trazos</b>: objetos que el reto dice que no se pueden tocar.</em></span>
+  </div>
+  <div class="cb-opc" id="o-marc" style="margin-top:8px"><button data-v="si" aria-pressed="true">Sí, marcar</button><button data-v="no">No marcar</button></div>
+  <p class="ayuda" style="margin:6px 0 0">Las líneas a trazos o continuas ayudan también a quien confunde el rojo y el verde.</p>
   <div class="cb-prev" id="o-prev"></div></div>
  <div class="cb-sec"><h3>Efectos de sonido</h3><div class="cb-opc" id="o-son"><button data-v="si" aria-pressed="true">🔊 Con sonido</button><button data-v="no">🔇 Sin sonido</button></div></div>
  <div class="cb-sec"><h3>Botones avanzados</h3>
@@ -503,12 +517,23 @@ function TX(){
  const base=T.txt,tb=(EST&&EST.tipo)||(TAB&&TAB.tipo)||new Map(),os=(EST&&EST.objs)||(TAB&&TAB.objs)||[],bs=(EST&&EST.obs)||(TAB&&TAB.obs)||[];
  const om=TAB&&TAB.objs&&[...TAB.objs].some(o=>(tb.get(o)||T.obj)!=T.obj),bm=[...bs].some(o=>(tb.get(o)||T.obs)!=T.obs);
  return Object.assign({},base,om?{obj:"objetos",obj1:"objeto",todos:"todos los objetos",objA:"los objetos"}:{},bm?{obs:"obstáculos",uno:"un obstáculo",obsA:"los obstáculos"}:{})}
-const PALT={pastel:[["#fbe3e8","#e3f1ec"],"#c9a9b4"],hierba:[["#c4e6a6","#b2dc93"],"#7fb560"],arena:[["#f3e3bf","#e9d3a2"],"#c9a66b"],mar:[["#cfe8f5","#b9dcef"],"#6fa9c9"],gris:[["#e6e8ea","#d5d9dc"],"#9aa3a8"],bn:[["#ffffff","#ececec"],"#1f2a30"]};
-function estilo(){const p=PALT[cfg.col2];const t=p?p[0]:T.tile,b=p?p[1]:T.borde;return {t,b}}
-function casilla(x,y,S){const {t}=estilo(),c=cfg.cas;
- const f=c=="ajedrez"?t[(x+y)%2]:t[0];
- const st=c=="rejilla"?`stroke="${INK}" stroke-width="4"`:c=="sin"?`stroke="none"`:c=="lisas"?`stroke="#fff" stroke-opacity=".85" stroke-width="3"`:`stroke="#fff" stroke-opacity=".55" stroke-width="2"`;
- return `<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="${f}" ${st}/>`}
+const PALT={pastel:[["#fbe3e8","#e3f1ec"],"#c9a9b4"],hierba:[["#c4e6a6","#b2dc93"],"#7fb560"],bosque:[["#7fae6b","#5f8f52"],"#3e5f34"],arena:[["#f3e3bf","#e9d3a2"],"#c9a66b"],playa:[["#f6e7c1","#bfe6f0"],"#d9b97a"],mar:[["#cfe8f5","#b9dcef"],"#6fa9c9"],
+ ciudad:[["#c9ced2","#a9b0b5"],"#5f676c"],noche:[["#3b4a78","#2c3961"],"#1b2340"],otono:[["#f1c27d","#d98e4f"],"#9c5a2c"],nieve:[["#ffffff","#e3eef7"],"#9fb8cc"],caramelo:[["#ffd6e8","#d7f0ff"],"#e58fb8"],gris:[["#e6e8ea","#d5d9dc"],"#9aa3a8"],bn:[["#ffffff","#ececec"],"#1f2a30"]};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),xh=a=>"#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
+function hsl(h){let [r,g,b]=hx(h).map(v=>v/255);const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let H=0,S=0;if(M!=m){const d=M-m;S=l>.5?d/(2-M-m):d/(M+m);H=M==r?(g-b)/d+(g<b?6:0):M==g?(b-r)/d+2:(r-g)/d+4;H*=60}return [H,S,l]}
+function dehsl(H,S,l){const f=n=>{const k=(n+H/30)%12,a=S*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return xh([f(0)*255,f(8)*255,f(4)*255])}
+const mezcla=(a,b,t)=>xh(hx(a).map((v,i)=>v+(hx(b)[i]-v)*t));
+function estilo(){if(cfg.col2=="pers")return {t:[cfg.pc1,cfg.pc2],b:cfg.pmar};const p=PALT[cfg.col2];return {t:p?p[0]:T.tile,b:p?p[1]:T.borde}}
+function relleno(x,y){const {t}=estilo(),c=cfg.cas,C=cfg.cols,R=cfg.rows;
+ if(c=="lisas")return t[0];
+ if(c=="contraste"){const [H,S,l]=hsl(t[0]);return (x+y)%2?dehsl(H,S,Math.max(.18,l-.38)):dehsl(H,S,Math.min(.95,l+.05))}
+ if(c=="compl"){const [H,S,l]=hsl(t[0]);return (x+y)%2?dehsl((H+180)%360,Math.max(S,.45),l):t[0]}
+ if(c=="gama"){const n=Math.max(1,C+R-2);return mezcla(t[0],t[1]==t[0]?dehsl(...((a)=>[a[0],a[1],Math.max(.2,a[2]-.35)])(hsl(t[0]))):t[1],(x+y)/n)}
+ if(c=="arcoiris"){const [,S,l]=hsl(t[0]);return dehsl((x+y)*360/Math.max(1,C+R-1)%360,Math.max(.55,S),Math.min(.82,Math.max(.62,l)))}
+ return t[(x+y)%2]}
+function casilla(x,y,S){const L=cfg.lin,g=[0,2,3.5,6][cfg.gro||2];
+ const st=L=="no"?`stroke="none"`:L=="negra"?`stroke="${INK}" stroke-width="${g+1}"`:L=="color"?`stroke="${cfg.plin}" stroke-width="${g+1}"`:`stroke="#fff" stroke-opacity=".7" stroke-width="${g}"`;
+ return `<rect class="cb-tile" data-x="${x}" data-y="${y}" x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="${relleno(x,y)}" ${st}/>`}
 function contar(l){return l.reduce((a,n)=>a+1+(n.cuerpo?contar(n.cuerpo):0),0)}
 function celdaSVG(v,x,y){
  const X=x*100,Y=y*100;
@@ -613,7 +638,7 @@ function resultadoNivel(){
  else msg(`Sancho Ruedas no ha llegado ${LVL.nfin}${faltan.length?`, y le falta pasar por ${lista}`:""}. Revisa las órdenes o prueba el paso a paso.`,"mal")}
 
 // ================= menú =================
-const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false,obj:"auto",cond:{},max:8,col2:"tema",cas:"ajedrez",marc:true};
+const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false,obj:"auto",cond:{},max:8,col2:"tema",cas:"ajedrez",marc:true,lin:"blanca",gro:2,plin:"#1e6fd9",pc1:"#cfe8f5",pc2:"#f3e3bf",pmar:"#6fa9c9"};
 function grupo(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
 function pintarTemas(){
  const niv=cfg.modo=="niveles";
@@ -965,14 +990,23 @@ function alcance(x0,y0,d0,bloq){
 function celdas(vis){const s=new Set();for(const K of vis.keys())s.add(K.split(",").slice(0,2).join(","));return s}
 function minimoOrdenes(){if(!TAB.meta)return 8;const bloq=K=>TAB.obs.has(K);const v=alcance(TAB.robot.x,TAB.robot.y,TAB.robot.d,bloq);let m=99;for(const [K,n] of v){const [x,y]=K.split(",");if(+x==TAB.meta.x&&+y==TAB.meta.y)m=Math.min(m,n)}return m==99?8:m*(RR.obj=="ida"?2:1)+(TAB.objs.size&&RR.con&&RR.obj=="meta"?TAB.objs.size*2:0)}
 // ================= preferencias del menú =================
-function guardaPref(){try{localStorage.setItem("colebot-pref",JSON.stringify({son:sonido,col2:cfg.col2,cas:cfg.cas,marc:cfg.marc}))}catch(e){}}
+function guardaPref(){try{localStorage.setItem("colebot-pref",JSON.stringify({son:sonido,col2:cfg.col2,cas:cfg.cas,marc:cfg.marc,lin:cfg.lin,gro:cfg.gro,plin:cfg.plin,pc1:cfg.pc1,pc2:cfg.pc2,pmar:cfg.pmar}))}catch(e){}}
 function marca(id,v){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v))}
 grupo("o-son",v=>ponSonido(v=="si"));
-grupo("o-col2",v=>{cfg.col2=v;guardaPref();prevTab()});
+grupo("o-col2",v=>{cfg.col2=v;$("o-pers").hidden=v!="pers";guardaPref();prevTab()});
+grupo("o-lin",v=>{cfg.lin=v;guardaPref();prevTab()});
+grupo("o-gro",v=>{cfg.gro=+v;guardaPref();prevTab()});
+for(const [id,kk] of [["p-c1","pc1"],["p-c2","pc2"],["p-mar","pmar"],["p-lin","plin"]])$(id).addEventListener("input",()=>{cfg[kk]=$(id).value;if(id=="p-lin"&&cfg.lin!="color"){cfg.lin="color";marca("o-lin","color")}guardaPref();prevTab()});
 grupo("o-cas",v=>{cfg.cas=v;guardaPref();prevTab()});
-grupo("o-marc",v=>{cfg.marc=v=="si";guardaPref()});
-function prevTab(){const t=cfg.tema=="mia"?temaMia():TEMAS[cfg.tema]||TEMAS.robots;const T0=T;T=t;let h=`<svg viewBox="-6 -6 312 312" role="img" aria-label="Vista previa del tablero"><rect x="-6" y="-6" width="312" height="312" rx="14" fill="${estilo().b}"/>`;for(let y=0;y<3;y++)for(let x=0;x<3;x++)h+=casilla(x,y,100).replace('class="cb-tile" ',"");T=T0;$("o-prev").innerHTML=h+"</svg>"}
-try{const p=JSON.parse(localStorage.getItem("colebot-pref")||"null");if(p){if(p.col2&&(p.col2=="tema"||PALT[p.col2])){cfg.col2=p.col2;marca("o-col2",p.col2)}if(p.cas){cfg.cas=p.cas;marca("o-cas",p.cas)}if(p.son===false)ponSonido(false);if(p.marc===false){cfg.marc=false;marca("o-marc","no")}}}catch(e){}
+grupo("o-marc",v=>{cfg.marc=v=="si";guardaPref();prevTab()});
+function prevTab(){const t=cfg.tema=="mia"?temaMia():TEMAS[cfg.tema]||TEMAS.robots;const T0=T;T=t;let h=`<svg viewBox="-6 -6 312 312" role="img" aria-label="Vista previa del tablero"><rect x="-6" y="-6" width="312" height="312" rx="14" fill="${estilo().b}"/>`;const cc=cfg.cols,rr=cfg.rows;cfg.cols=3;cfg.rows=3;for(let y=0;y<3;y++)for(let x=0;x<3;x++)h+=casilla(x,y,100).replace('class="cb-tile" ',"");cfg.cols=cc;cfg.rows=rr;
+ const it=(n,x,y,mk)=>`<g transform="translate(${x*100} ${y*100})">${cfg.marc?mk:""}${ico(n)}</g>`;
+ h+=it(t.meta,2,0,`<rect x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#1e6fd9" stroke-width="2.5"/>`)+it(t.obj,0,1,`<rect x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#2e9e44" stroke-width="2.5" stroke-dasharray="9 6"/>`)+it(t.obs,1,1,`<rect x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="#d32f2f" stroke-width="2.5"/>`)+`<g transform="translate(0 200)">${ico(t.rob)}</g>`;
+ T=T0;$("o-prev").innerHTML=h+"</svg>"}
+try{const p=JSON.parse(localStorage.getItem("colebot-pref")||"null");if(p){for(const kk of ["plin","pc1","pc2","pmar"])if(p[kk]){cfg[kk]=p[kk];$({plin:"p-lin",pc1:"p-c1",pc2:"p-c2",pmar:"p-mar"}[kk]).value=p[kk]}
+ if(p.col2&&(p.col2=="tema"||p.col2=="pers"||PALT[p.col2])){cfg.col2=p.col2;marca("o-col2",p.col2);$("o-pers").hidden=p.col2!="pers"}
+ if(p.cas=="rejilla"){p.cas="lisas";p.lin=p.lin||"negra"}if(p.cas=="sin"){p.cas="lisas";p.lin=p.lin||"no"}
+ if(p.cas){cfg.cas=p.cas;marca("o-cas",p.cas)}if(p.lin){cfg.lin=p.lin;marca("o-lin",p.lin)}if(p.gro){cfg.gro=p.gro;marca("o-gro",String(p.gro))}if(p.son===false)ponSonido(false);if(p.marc===false){cfg.marc=false;marca("o-marc","no")}}}catch(e){}
 prevTab();
 // ================= mi temática =================
 const MIAF=[["rob","Personaje",false],["meta","Meta",false],["objs","Objetos",true],["obss","Obstáculos",true]];
