@@ -1106,19 +1106,19 @@ moneda:`<circle cx="50" cy="50" r="30" fill="#f2c230" stroke="${INK}" stroke-wid
 valla:`<g stroke="${INK}" stroke-width="3.5"><rect x="20" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="71" y="54" width="9" height="30" fill="#c9cfd3"/><rect x="10" y="30" width="80" height="26" rx="3" fill="#fff"/></g><g fill="#e0533d">${[0,1,2,3].map(i=>`<path d="M${17+i*19} 32h10l-8 22h-10z"/>`).join("")}</g><rect x="10" y="30" width="80" height="26" rx="3" fill="none" stroke="${INK}" stroke-width="3.5"/>`,
 bache:`<path d="M16 56Q18 36 42 38Q60 26 76 42Q90 56 74 68Q54 82 32 74Q14 70 16 56Z" fill="#555c61" stroke="${INK}" stroke-width="3.5"/><path d="M14 40L22 46M84 32L76 40M86 76L78 70" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`});
 const VARS={sancho:{objs:["u14_10","libro","botella","camiseta"],obss:["olivo","lago","u13_22"]},robots:{objs:["engranaje","tuerca","tornillo"],obss:["caja","barril","aceite"]},jardin:{objs:["flor","seta","fresa"],obss:["piedra","charco","tronco"]}};
-TEMAS.patio={n:"Moci",quien:"Moci",rob:"p:moci_lado",perfil:true,mano:[78,74,36],meta:"columpio",obj:"balon",obs:"charco",tile:["#fff3f6","#f1ebff"],borde:"#c9a9d9",noRota:true,mira:"der",
+TEMAS.patio={n:"Moci",quien:"Moci",rob:"p:moci_lado",perfil:true,mano:[77,73,44],meta:"columpio",obj:"balon",obs:"charco",tile:["#fff3f6","#f1ebff"],borde:"#c9a9d9",noRota:true,mira:"der",
  txt:{meta:"el columpio",obj:"juguetes",obs:"obstáculos",uno:"un obstáculo",obj1:"juguete",todos:"todos los juguetes",obsA:"los obstáculos",objA:"los juguetes"}};
 VARS.patio={objs:["balon","regalo","corazon","tirita","cubo","bloques"],obss:["charco","piedra","banco","tormenta"]};
-TEMAS.montana={n:"Oso Cresposo",quien:"Cresposo",rob:"p:oso",mano:[79,26,28],meta:"refugio",obj:"pina",obs:"piedra",tile:["#eaf1e4","#d9e6d0"],borde:"#7c9a6a",noRota:true,perfil:true,mira:"der",
+TEMAS.montana={n:"Oso Cresposo",quien:"Cresposo",rob:"p:oso",mano:[78,25,40],meta:"refugio",obj:"pina",obs:"piedra",tile:["#eaf1e4","#d9e6d0"],borde:"#7c9a6a",noRota:true,perfil:true,mira:"der",
  txt:{meta:"el refugio",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}};
 VARS.montana={objs:["pina","brujula","mapa","linterna","mochila","seta"],obss:["piedra","tormenta","hoguera","lobo"]};
-TEMAS.bartolome={n:"Duende Bartolomé",quien:"Bartolomé",rob:"p:bartolome",mano:[67,57,28],meta:"buzon",obj:"carta",obs:"piedra",tile:["#eef6ea","#e2eef7"],borde:"#5c9e5a",noRota:true,mira:"der",
+TEMAS.bartolome={n:"Duende Bartolomé",quien:"Bartolomé",rob:"p:bartolome",mano:[67,57,32],meta:"buzon",obj:"carta",obs:"piedra",tile:["#eef6ea","#e2eef7"],borde:"#5c9e5a",noRota:true,mira:"der",
  txt:{meta:"el buzón",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}};
 VARS.bartolome={objs:["carta","castanas","pocion","varita","libro","luciernaga","tarta"],obss:["piedra","charco","brujas"]};
-TEMAS.dadice={n:"Dadice",quien:"Dadice",rob:"p:dadice",mano:[62,16,30],meta:"globo",obj:"avion",obs:"piedra",tile:["#f3eefc","#e6eef9"],borde:"#8b7bc4",noRota:true,perfil:true,mira:"der",
+TEMAS.dadice={n:"Dadice",quien:"Dadice",rob:"p:dadice",mano:[60,19,42],meta:"globo",obj:"avion",obs:"piedra",tile:["#f3eefc","#e6eef9"],borde:"#8b7bc4",noRota:true,perfil:true,mira:"der",
  txt:{meta:"el globo",obj:"objetos",obs:"obstáculos",uno:"un obstáculo",obj1:"objeto",todos:"todos los objetos",obsA:"los obstáculos",objA:"los objetos"}};
 VARS.dadice={objs:["avion","piramide","coliseo","muralla","tajmahal","planeta","cohete"],obss:["piedra","tormenta"]};
-TEMAS.huerto={n:"Alejo",quien:"Alejo",rob:"p:alejo",perfil:true,mano:[70,70,30],transforma:"p:zanahoria",meta:"cesta",obj:"zanahoria",obs:"charco",tile:["#eef3d2","#dfe9b8"],borde:"#9cba6a",noRota:true,mira:"der",
+TEMAS.huerto={n:"Alejo",quien:"Alejo",rob:"p:alejo",perfil:true,mano:[70,70,34],transforma:"p:zanahoria",meta:"cesta",obj:"zanahoria",obs:"charco",tile:["#eef3d2","#dfe9b8"],borde:"#9cba6a",noRota:true,mira:"der",
  txt:{meta:"la cesta",obj:"frutas y verduras",obs:"obstáculos",uno:"un obstáculo",obj1:"fruta o verdura",todos:"todas las frutas y verduras",obsA:"los obstáculos",objA:"las frutas y verduras"}};
 VARS.huerto={objs:["zanahoria","lechuga","tomate","fresa","calabaza","mazorca","naranja","cerezas"],obss:["charco","piedra","espantapajaros","caracol"]};
 for(const t in VARS)Object.assign(TEMAS[t],VARS[t]);
@@ -1254,7 +1254,7 @@ function dibujarMarcas(){
  const svg=document.querySelector("#cb-tab svg");if(!svg)return;svg.querySelectorAll(".cb-marca").forEach(m=>m.remove());
  if(ACT===null)return;for(const o of (MARCAS[ACT]||[])){const [x,y]=o.split(",").map(Number);const c=document.createElementNS("http://www.w3.org/2000/svg","rect");
   c.setAttribute("class","cb-marca");c.setAttribute("x",x*100+5);c.setAttribute("y",y*100+5);c.setAttribute("width",90);c.setAttribute("height",90);c.setAttribute("rx",40);c.setAttribute("fill","none");c.setAttribute("stroke","#e05a5a");c.setAttribute("stroke-width",6);c.setAttribute("pointer-events","none");svg.appendChild(c)}}
-function cargaSVG(){const m=T&&T.mano,t=m?m[2]:44;return (EST.carga||[]).map((c,i)=>{const x=m?m[0]-t/2+i*6:24+i*18,y=m?m[1]-t/2-i*7:36;return (D[c]&&!DIBUJOS.has(c))?`<g transform="translate(${x} ${y}) scale(${t/105})">${D[c]}</g>`:`<image href="dibujos/${c}.svg" x="${x}" y="${y}" width="${t}" height="${t}" preserveAspectRatio="xMidYMid meet"/>`}).join("")}
+function cargaSVG(){const m=T&&T.mano,t=m?m[2]:44,fl=m?' filter="url(#cb-halo)"':'';return (m&&(EST.carga||[]).length?'<filter id="cb-halo" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="g0"/><feMorphology in="g0" operator="erode" radius="3.8" result="g"/><feFlood flood-color="#fff"/><feComposite in2="g" operator="in" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>':'')+(EST.carga||[]).map((c,i)=>{const x=m?m[0]-t/2+i*6:24+i*18,y=m?m[1]-t/2-i*7:36;return (D[c]&&!DIBUJOS.has(c))?`<g${fl} transform="translate(${x} ${y}) scale(${t/105})">${D[c]}</g>`:`<image${fl} href="dibujos/${c}.svg" x="${x}" y="${y}" width="${t}" height="${t}" preserveAspectRatio="xMidYMid meet"/>`}).join("")}
 function ponerCarga(){const g=$("cb-carga");if(g)g.innerHTML=cargaSVG()}
 function llegadaNivel(){
  if(!LVL)return;const P=LVL.par||[];
