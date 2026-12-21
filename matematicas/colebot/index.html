@@ -780,13 +780,14 @@ const cfg={tema:"sancho",cols:4,rows:4,fle:"mueven",acc:"no",bucle:false,obj:"au
 function grupo(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
 function pintarTemas(){
  const niv=cfg.modo=="niveles";
- $("o-tema").innerHTML=Object.entries(TEMAS).map(([k,t])=>{const off=niv&&!SERIES[k];return `<button data-v="${k}" aria-pressed="${k==cfg.tema}" ${off?"disabled":""}><svg viewBox="0 0 100 100">${ico(t.rob)}</svg>${t.n}${niv&&CURSO[k]?`<small>${CURSO[k]}</small>`:""}</button>`}).join("")+
+ const CURSO_N={huerto:1,sancho:2};const ent=Object.entries(TEMAS);if(niv)ent.sort((a,b)=>(CURSO_N[a[0]]||99)-(CURSO_N[b[0]]||99));
+ $("o-tema").innerHTML=ent.map(([k,t])=>{const off=niv&&!SERIES[k];return `<button data-v="${k}" aria-pressed="${k==cfg.tema}" ${off?"disabled":""}><svg viewBox="0 0 100 100">${ico(t.rob)}</svg>${t.n}${niv&&CURSO[k]?`<small>${CURSO[k]}</small>`:""}</button>`}).join("")+
   `<button data-v="mia" aria-pressed="${cfg.tema=="mia"}" ${niv?"disabled":""}>${MIA.rob?`<svg viewBox="0 0 100 100">${ico(MIA.rob)}</svg>`:`<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="14" fill="#fff" stroke="${INK}" stroke-width="4" stroke-dasharray="9 7"/><path d="M50 32V68M32 50H68" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></svg>`}Mi temática<small>Con tus imágenes</small></button>`+
   PRONTO.map(([f,n,c])=>`<button disabled><img src="personajes/${f}.svg" alt="" style="width:64px;height:64px;object-fit:contain">${n}<small>${niv?c:c.replace(/ · \d\.º/,"")} · pronto</small></button>`).join("")}
 pintarTemas();
 grupo("o-tema",v=>{cfg.tema=v;$("o-mia").hidden=v!="mia";if(v=="mia")pintarMia();prevTab()});
 cfg.modo="libre";
-grupo("o-modo",v=>{cfg.modo=v;if(v=="niveles"){if(!SERIES[cfg.tema])cfg.tema="sancho";$("o-mia").hidden=true}pintarTemas();document.querySelectorAll(".cb-tamlibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"){cfg.fle="giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v=="giran"));$("o-fle-ayuda").textContent=AYF.giran}
+grupo("o-modo",v=>{cfg.modo=v;if(v=="niveles"){if(!SERIES[cfg.tema])cfg.tema="huerto";$("o-mia").hidden=true}pintarTemas();document.querySelectorAll(".cb-tamlibre").forEach(e=>e.hidden=v=="niveles");if(v=="niveles"){cfg.fle="giran";$("o-fle").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v=="giran"));$("o-fle-ayuda").textContent=AYF.giran}
  $("o-modo-ayuda").textContent=v=="niveles"?"Cada temática tiene sus niveles para un curso. Ya están «El huerto de Alejo» (1.º, 10 niveles) y «La península ibérica» con Sancho Ruedas (2.º, 15 unidades), con tablero de contenidos, actividades y reto.":"En el juego libre montas tú el tablero o pides uno sorpresa."});
 for(const s of ["o-col","o-fil"])$(s).innerHTML=[2,3,4,5,6,7,8].map(n=>`<option ${n==5?"selected":""}>${n}</option>`).join("");
 grupo("o-tam",v=>{$("o-otro").hidden=v!="otro";if(v!="otro"){const [c,r]=v.split("x");cfg.cols=+c;cfg.rows=+r}else leerOtro()});
