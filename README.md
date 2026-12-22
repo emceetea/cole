@@ -30,7 +30,7 @@ El detalle está en [`LICENCIAS.md`](LICENCIAS.md).
 
 ## Errores y sugerencias
 
-Se agradecen: [escribe un aviso](https://github.com/emceetea/cole/issues/new) con la página, el número de dictado o el nombre de la fuente. Los avisos son públicos: no incluyas datos personales ni nombres de alumnos.
+Se agradecen: [escribe un aviso](https://emceetea.github.io/cole/escribeme/) con la página, el número de dictado o el nombre de la fuente. Los avisos son públicos: no incluyas datos personales ni nombres de alumnos.
 
 ## Autor
 
