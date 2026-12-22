@@ -1,4 +1,4 @@
-Copyright 2026 Santiago Expósito Jiménez, with Reserved Font Name "Cole".
+Copyright 2026 The Cole Project Authors (https://github.com/emceetea/cole)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -1,0 +1,18 @@
+# Licencias de Cole
+
+© 2026 Santiago Expósito Jiménez. Cada parte del proyecto tiene su licencia:
+
+| Parte | Dónde está | Licencia | Qué permite |
+|---|---|---|---|
+| Fuentes Cole | `fuentes/ttf`, `fuentes/prueba`, `assets/*.woff`, `descargas/Fuentes-Cole.zip` | [SIL Open Font License 1.1](OFL.txt) | Usarlas en cualquier documento, también en los que se vendan; incrustarlas, copiarlas, modificarlas y compartirlas con la misma licencia. No se pueden vender solas. |
+| Contenidos | Dictados, fichas, láminas, textos, ilustraciones y PDF de `lengua`, `matematicas`, `naturales`, `sociales`, `plastica`, `aula` y `descargas` | [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) | Imprimirlos, copiarlos, adaptarlos y compartirlos citando al autor, sin uso comercial y con la misma licencia. |
+| Lo que se crea con los generadores | Las fichas, sopas de letras, crucigramas y láminas que genera cada persona | De quien las crea | Usarlas libremente. |
+| Código de la web | Los programas incluidos en las páginas `index.html` | Sin licencia libre por ahora | Usar la web con normalidad. Para reutilizar el código, pregunta antes. |
+
+**Cómo citar los contenidos:** «Cole, de Santiago Expósito Jiménez (emceetea.github.io/cole), CC BY-NC-SA 4.0».
+
+## Material de otros autores
+
+- **Mapa de España:** contornos de [Natural Earth](https://www.naturalearthdata.com/), de dominio público.
+- **Códigos QR de Colebot** (`assets/qr.js`): *QRCode for JavaScript*, de Kazuhiko Arase, licencia MIT.
+- **Colebot, «Bartolomé y la escuela de magia»:** personajes del libro de Sonia Albert Ramírez (autora) y Santiago Expósito Jiménez (ilustrador).

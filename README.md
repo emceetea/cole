@@ -1,10 +1,37 @@
-# Cole · Recursos libres para el aula
+# Cole · Recursos libres para el aula de Primaria
 
-Materiales gratuitos para docentes de Educación Primaria, de Santiago Expósito Jiménez.
+Materiales gratuitos para docentes de Educación Primaria: se abren en el navegador, sin registro, y sirven para imprimir o para proyectar.
 
-Web: https://emceetea.github.io/cole/
+**Web:** https://emceetea.github.io/cole/
 
-- **Lengua** (`/lengua/`): Modelos de dictados (`/lengua/dictados/`), con 756 dictados graduados, buscador, generador con IA, versión proyectable y justificación curricular. Licencia CC BY-NC-SA 4.0. En preparación: caligrafía, sopas de letras y crucigramas, velocidad lectora.
-- **Matemáticas** (`/matematicas/`): generadores de fichas (en preparación).
-- **Aula y DUA** (`/aula/`): agendas visuales y herramientas para proyectar (en preparación).
-- **Fuentes Cole** (`/fuentes/`): 57 tipografías escolares. Licencia SIL Open Font License 1.1 (ver `OFL.txt`).
+## Qué hay
+
+| Área | Recursos |
+|---|---|
+| Lengua | 756 dictados graduados por normas ortográficas (buscador, versión proyectable, hojas con pauta y con huecos), generador de dictados a medida, sopas de letras y crucigramas |
+| Matemáticas | Fichas de sumas y restas con solucionario, explicación paso a paso para proyectar y Colebot, un robot programable de Infantil a 6.º |
+| Naturales | Vocabulario por ciclos: tarjetas, láminas, juegos y versión para imprimir |
+| Sociales | Mapa de España por comunidades y provincias, con juego y versión muda |
+| Plástica | Láminas al estilo de Mondrian, Miró y Vasarely y fichas de artistas |
+| Aula | Ruleta, grupos al azar y turnos |
+| Fuentes | 59 tipografías escolares: Cole Ligada y Cole Imprenta (con pauta, punteadas, con flechas…), para leer, para títulos y para Matemáticas |
+
+## Fuentes Cole
+
+Se descargan todas juntas en [`descargas/Fuentes-Cole.zip`](descargas/Fuentes-Cole.zip) o una a una en [`fuentes/ttf`](fuentes/ttf). En la web hay un [probador](https://emceetea.github.io/cole/fuentes/probador/), una página para [instalarlas](https://emceetea.github.io/cole/fuentes/instalar/) y una [guía de uso](https://emceetea.github.io/cole/fuentes/guia/).
+
+## Licencias
+
+- **Fuentes:** SIL Open Font License 1.1 ([`OFL.txt`](OFL.txt)).
+- **Contenidos** (dictados, fichas, láminas, textos y dibujos): Creative Commons BY-NC-SA 4.0.
+- **Código de la web:** sin licencia libre por ahora.
+
+El detalle está en [`LICENCIAS.md`](LICENCIAS.md).
+
+## Errores y sugerencias
+
+Se agradecen: [escribe un aviso](https://github.com/emceetea/cole/issues/new) con la página, el número de dictado o el nombre de la fuente. Los avisos son públicos: no incluyas datos personales ni nombres de alumnos.
+
+## Autor
+
+Santiago Expósito Jiménez, maestro de Educación Primaria.
