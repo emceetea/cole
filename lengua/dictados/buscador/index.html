@@ -221,5 +221,6 @@ function imprimir(d){const modo=document.querySelector("input[name=hm]:checked")
  hp.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="height:${H}mm">${g}</svg>`;
  const fin=()=>{document.body.classList.remove("imp");removeEventListener("afterprint",fin)};addEventListener("afterprint",fin);
  setTimeout(()=>window.print(),60)}
+{const p=new URLSearchParams(location.search).get("q");if(p){st.q=p;$("q").value=p}}
 render();
 </script></body></html>
