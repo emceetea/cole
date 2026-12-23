@@ -4,7 +4,7 @@
 
 | Parte | Dónde está | Licencia | Qué permite |
 |---|---|---|---|
-| Fuentes Cole | `fuentes/ttf`, `fuentes/prueba`, `assets/*.woff`, `descargas/Fuentes-Cole.zip` | [SIL Open Font License 1.1](fuentes/ttf/OFL.txt) | Usarlas en cualquier documento, también en los que se vendan; incrustarlas, copiarlas, modificarlas y compartirlas con la misma licencia. No se pueden vender solas. |
+| Fuentes Cole | `fuentes/ttf`, `fuentes/prueba`, `assets/*.woff2`, `descargas/Fuentes-Cole.zip` | [SIL Open Font License 1.1](fuentes/ttf/OFL.txt) | Usarlas en cualquier documento, también en los que se vendan; incrustarlas, copiarlas, modificarlas y compartirlas con la misma licencia. No se pueden vender solas. |
 | Contenidos | Dictados, fichas, láminas, textos, ilustraciones y PDF de `lengua`, `matematicas`, `naturales`, `sociales`, `plastica`, `aula` y `descargas` | [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) | Imprimirlos, copiarlos, adaptarlos y compartirlos citando al autor, sin uso comercial y con la misma licencia. |
 | Lo que se crea con los generadores | Las fichas, sopas de letras, crucigramas y láminas que genera cada persona | De quien las crea | Usarlas libremente. |
 | Código de la web | Los programas incluidos en las páginas `index.html` | Sin licencia libre por ahora | Usar la web con normalidad. Para reutilizar el código, pregunta antes. |
