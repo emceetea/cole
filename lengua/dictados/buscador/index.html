@@ -1,18 +1,26 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Buscador de dictados · Cole</title><link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon.png" sizes="96x96"><link rel="apple-touch-icon" href="../../../assets/icono-180.png"><link rel="canonical" href="https://emceetea.github.io/cole/lengua/dictados/buscador/"><meta name="description" content="Busca entre 756 dictados de Primaria por palabra, nivel, dificultad, norma ortográfica, tema o número de palabras; proyéctalos o imprime la hoja con pauta."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Buscador de dictados · Cole"><meta property="og:description" content="Busca entre 756 dictados de Primaria por norma, dificultad, tema o palabra; proyéctalos o imprime la hoja con pauta."><meta property="og:url" content="https://emceetea.github.io/cole/lengua/dictados/buscador/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<style>
+<link rel="preload" href="../../../assets/cole-texto.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="../../../assets/cole-texto-bold.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="../../../assets/cole-titular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="../../../assets/cole-ligada.woff" as="font" type="font/woff" crossorigin><style>
+@font-face{font-family:TextoR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:115.7%;ascent-override:87.6%;descent-override:25.6%;line-gap-override:0%}
+@font-face{font-family:TextoR;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");font-weight:700;size-adjust:115.1%;ascent-override:88.1%;descent-override:25.7%;line-gap-override:0%}
+@font-face{font-family:TitularR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:73.4%;ascent-override:146.1%;descent-override:41.2%;line-gap-override:0%}
+@font-face{font-family:LigadaR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:105.1%;ascent-override:95.2%;descent-override:44.7%;line-gap-override:0%}
+@font-face{font-family:TitTangramR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:97.5%;ascent-override:107.6%;descent-override:28.7%;line-gap-override:0%}
+@font-face{font-family:TitRotuladorR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:89.5%;ascent-override:117.6%;descent-override:36.2%;line-gap-override:0%}
+@font-face{font-family:TitPincelR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:133.7%;ascent-override:82.5%;descent-override:28.2%;line-gap-override:0%}
+@font-face{font-family:TitComicR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:108.9%;ascent-override:99.4%;descent-override:30.7%;line-gap-override:0%}
 @font-face{font-family:Titular;src:url(../../../assets/cole-titular.woff) format("woff");font-display:swap}
 @font-face{font-family:Texto;src:url(../../../assets/cole-texto.woff) format("woff");font-display:swap}
 @font-face{font-family:Texto;src:url(../../../assets/cole-texto-bold.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:Ligada;src:url(../../../assets/cole-ligada.woff) format("woff");font-display:swap}
-@font-face{font-family:Serif;src:url(../../../assets/cole-serif.woff) format("woff");font-display:swap}
+@font-face{font-family:ColeSerif;src:url(../../../assets/cole-serif.woff) format("woff");font-display:swap}
 :root{--ink:#1f2a30;--sulf:#f5ecc2;--sulf2:#fbf6e2;--turq:#b5decc;--lae:#ca92a8;--F:#dcefc6;--M:#fee6c2;--D:#fcd5cb}
 *{box-sizing:border-box}
-body{margin:0;font-family:Texto,system-ui,sans-serif;color:var(--ink);background:var(--sulf2);font-size:17px;line-height:1.5}
+body{margin:0;font-family:Texto,TextoR,system-ui,sans-serif;color:var(--ink);background:var(--sulf2);font-size:17px;line-height:1.5}
 body:before{content:"";position:fixed;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--lae);opacity:.9;z-index:-1}
 main{max-width:1040px;margin:0 auto;padding:30px 20px 40px}
-h1{font-family:Titular;font-weight:400;font-size:clamp(44px,8vw,76px);line-height:.95;margin:0;text-transform:uppercase}
-.sec-dict h1{font-family:Ligada;text-transform:none;line-height:1.15;font-size:clamp(46px,8vw,78px)}
+h1{font-family:Titular,TitularR;font-weight:400;font-size:clamp(44px,8vw,76px);line-height:.95;margin:0;text-transform:uppercase}
+.sec-dict h1{font-family:Ligada,LigadaR;text-transform:none;line-height:1.15;font-size:clamp(46px,8vw,78px)}
 .sec-dict .sub{font-family:Texto!important;font-size:22px!important;margin-top:8px}
 .sub{font-family:Ligada;font-size:28px;margin:4px 0 18px}
 .panel{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:16px 18px;display:grid;gap:12px}
@@ -45,7 +53,7 @@ summary{cursor:pointer;font-weight:700}
 .tag{font-size:13px;border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px}
 .tag.F{background:var(--F)}.tag.M{background:var(--M)}.tag.D{background:var(--D)}
 .tx{font-size:20px;line-height:1.6;white-space:pre-line}
-.tx.F{font-family:Ligada;font-size:27px;line-height:1.55}.tx.D{font-family:Serif;font-size:20px}
+.tx.F{font-family:Ligada;font-size:27px;line-height:1.55}.tx.D{font-family:ColeSerif;font-size:20px}
 .kw{font-size:14px;color:#4a555b;margin-top:6px}
 mark{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
 .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
@@ -56,11 +64,11 @@ mark{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
 #proy.on{display:flex}
 #proy .pt{display:flex;align-items:center;gap:2vw}
 #proy .pt h2{font-family:Titular;font-weight:400;font-size:4.2vh;margin:0;flex:1;text-transform:uppercase}
-#proy .pc{flex:1;margin-top:2vh;border:3px solid var(--ink);border-radius:2vh;padding:3vh 4vw;display:flex;flex-direction:column}
+#proy .pc{flex:1;min-height:0;margin-top:2vh;border:3px solid var(--ink);border-radius:2vh;padding:3vh 4vw;display:flex;flex-direction:column}
 #proy .pn{display:flex;align-items:center;gap:1.5vw;font-weight:700;font-size:3vh;text-transform:uppercase;border-bottom:2px dashed #555;padding-bottom:1.5vh}
 #proy .pn svg{width:7vh;height:7vh;flex:none}
 #proy .ptx{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;white-space:pre-line;font-size:4.6vh;line-height:1.6}
-#proy .ptx.F{font-family:Ligada;font-size:6.4vh;line-height:1.5}#proy .ptx.D{font-family:Serif;font-size:4.4vh}
+#proy .ptx.F{font-family:Ligada;font-size:6.4vh;line-height:1.5}#proy .ptx.D{font-family:ColeSerif;font-size:4.4vh}
 #proy .pf{display:flex;justify-content:space-between;align-items:center;margin-top:1.5vh;font-weight:700}
 #proy .pf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer}
 
@@ -71,7 +79,7 @@ dialog label{display:flex;gap:8px;padding:3px 0;cursor:pointer}
 @font-face{font-family:HL;src:url(../../../fuentes/prueba/Cole-Ligada.woff) format("woff")}@font-face{font-family:HLP;src:url(../../../fuentes/prueba/Cole-Ligada-Punteada.woff) format("woff")}@font-face{font-family:HI;src:url(../../../fuentes/prueba/Cole-Imprenta.woff) format("woff")}@font-face{font-family:HIP;src:url(../../../fuentes/prueba/Cole-Imprenta-Punteada.woff) format("woff")}
 #hoja{display:none}
 @page{size:A4;margin:12mm}
-@media print{#hoja *{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}body>*:not(#hoja){display:none!important}}
+@media print{#hoja *{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}body:before,.panel,.res button,.acc,#mas,.otros,.pie1{display:none!important}main{max-width:none;margin:0;padding:0}h1{font-size:34pt!important}.sub{margin:0 0 4mm!important}.card{break-inside:avoid;margin:5mm 0;box-shadow:none;border:1.5px solid #000}.ch .n{background:none;color:#000;border:1.5px solid #000}.res b{font-size:18pt}}
 body.imp>*:not(#hoja){display:none!important}
 body.imp #hoja{display:flex}
 #hoja{flex-direction:column;width:186mm;height:271mm;color:#000;background:#fff;font-family:Texto}
@@ -82,29 +90,29 @@ body.imp #hoja{display:flex}
 #hoja .ht b{font-family:Titular;font-weight:400;font-size:20pt;text-transform:uppercase;line-height:1}
 #hoja .hr{font-size:10pt;margin-bottom:3mm}
 #hoja .hm{border:.3mm solid #000;border-radius:3mm;padding:3mm 4mm;font-size:14pt;line-height:1.55;white-space:pre-line;margin-bottom:4mm}
-#hoja .hm.F{font-family:Ligada;font-size:19pt}#hoja .hm.D{font-family:Serif}
+#hoja .hm.F{font-family:Ligada;font-size:19pt}#hoja .hm.D{font-family:ColeSerif}
 #hoja .hp{flex:1;min-height:0;overflow:hidden}
 #hoja .hp svg{display:block;width:100%}
 #hoja .hf{font-size:9pt;display:flex;justify-content:space-between;border-top:.2mm solid #000;padding-top:1.5mm}
 .nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:8px 12px}
 .nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:6px 12px;border-radius:999px}
-.nav a:hover,.nav a[aria-current]{background:#fff;color:var(--ink)}
+.nav a:hover,.nav a[aria-current]{background:#fff;color:var(--ink)}.nav .lupa{display:grid;place-items:center;padding:6px 9px}
 .nav .marca{font-family:Titular;font-weight:400;font-size:20px;text-transform:uppercase;margin-right:auto}
 .subnav{background:var(--sulf);border-bottom:2px solid var(--ink);display:flex;justify-content:center;gap:4px 6px;padding:6px 12px;overflow-x:auto;scrollbar-width:none}
 .subnav::-webkit-scrollbar{display:none}
 .subnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;white-space:nowrap;flex:none}
 .subnav a:hover,.subnav a[aria-current]{background:var(--ink);color:#fff}
 .migas{font-size:14px;margin:0 0 10px;color:#3d4a50}.migas a{color:var(--ink)}.migas span{margin:0 6px}
-@media(max-width:400px){.nav a{font-size:13.5px!important;padding:5px 7px!important}}
-@media(max-width:900px){.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;flex:none}}
-@media(max-width:760px){.nav{gap:2px;padding:7px 6px}.nav a{font-size:14.5px;padding:5px 8px}.subnav{justify-content:flex-start}.subnav a{font-size:14px;padding:4px 10px}}
+@media(max-width:380px){.nav a{font-size:14px!important;padding:5px 7px!important}}
+@media(max-width:900px){.nav{position:static}.nav a{white-space:nowrap}}
+@media(max-width:760px){.nav{gap:2px 3px;padding:6px 4px}.nav a{font-size:15px;padding:5px 9px}.nav .lupa{padding:5px 9px}.subnav{justify-content:flex-start}.subnav a{font-size:14px;padding:4px 10px}}
 .saltar{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9}.saltar:focus{left:8px}footer p{margin:4px 0}
 @media print{.subnav,.migas,.saltar{display:none}}
 @media print{.nav{display:none}}
 footer{margin-top:40px;padding-top:12px;border-top:1.5px solid var(--ink);font-size:14px}
 a{color:var(--ink)}
 @media(max-width:700px){.fila>.et{min-width:100%}.tx.F{font-size:23px}}
-</style></head><body class="sec-dict"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../" aria-current="page">Lengua</a><a href="../../../matematicas/">Matemáticas</a><a href="../../../naturales/">Naturales</a><a href="../../../sociales/">Sociales</a><a href="../../../plastica/">Plástica</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a></nav><nav class="subnav" aria-label="Dictados"><a href="../">Portada</a><a href="./" aria-current="page">Buscador</a><a href="../generador/">Generador</a><a href="../como-usar/">Cómo usarlos</a><a href="../justificacion/">Justificación</a></nav><main id="contenido"><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../">Lengua</a><span>›</span><a href="../">Dictados</a><span>›</span>Buscador</p>
+</style></head><body class="sec-dict"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../../lengua/" aria-current="page">Lengua</a><a href="../../../matematicas/">Matemáticas</a><a href="../../../naturales/">Naturales</a><a href="../../../sociales/">Sociales</a><a href="../../../plastica/">Plástica</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a><a class="lupa" href="../../../recursos/?buscar" aria-label="Buscar en todos los recursos" title="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></g></svg></a></nav><nav class="subnav" aria-label="Dictados"><a href="../../../lengua/dictados/">Portada</a><a href="../../../lengua/dictados/buscador/" aria-current="page">Buscador</a><a href="../../../lengua/dictados/dinamicas/">Dinámicas</a><a href="../../../lengua/dictados/generador/">Generador</a><a href="../../../lengua/dictados/como-usar/">Cómo usarlos</a><a href="../../../lengua/dictados/justificacion/">Justificación</a></nav><main id="contenido"><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../../lengua/">Lengua</a><span>›</span><a href="../../../lengua/dictados/">Dictados</a><span>›</span>Buscador</p>
 <h1>Buscador<br>de dictados</h1><div class="sub">756 dictados para toda la Primaria</div>
 <section class="panel" aria-label="Filtros">
 <div class="fila"><span class="et">Buscar</span><input type="search" id="q" aria-label="Buscar una palabra" placeholder="Una palabra del dictado o de sus palabras clave (por ejemplo: bicicleta)"></div>
@@ -123,7 +131,7 @@ a{color:var(--ink)}
 <div class="res"><b id="cnt"></b><button class="btn" id="pall">Proyectar estos dictados</button><button class="btn sec" id="azar">Dictado al azar</button></div>
 <div id="out"></div><button class="btn sec" id="mas">Ver más</button>
 <p class="otros"><a href="../">← Modelos de dictados</a> · <a href="../generador/">Generador de dictados</a> · <a href="../como-usar/">Cómo usarlos</a></p>
-<footer><p><a href="../../../sobre-cole/">Sobre Cole</a> · <a href="../../../escribeme/">Escríbeme</a> · <a href="../../../licencias/">Licencias</a> · <a href="../../../privacidad/">Aviso legal y privacidad</a> · <a href="../../../novedades/">Novedades</a> · <a href="https://github.com/emceetea/cole">Repositorio</a></p><p>© 2026 Santiago Expósito Jiménez · Contenidos: Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1</p></footer>
+<footer><p class="pie1"><a href="../../../sobre-cole/">Sobre Cole</a> · <a href="../../../escribeme/">Escríbeme</a> · <a href="../../../licencias/">Licencias</a> · <a href="../../../privacidad/">Aviso legal y privacidad</a> · <a href="../../../novedades/">Novedades</a> · <a href="https://github.com/emceetea/cole">Repositorio</a></p><p>© 2026 Santiago Expósito Jiménez · Contenidos: Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1</p></footer>
 </main><script>document.querySelectorAll(".nav,.subnav").forEach(function(n){var a=n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script>
 <div id="proy" role="dialog" aria-label="Proyección"><div class="pt"><h2 id="ph"></h2><span id="pd" class="tag"></span></div>
 <div class="pc" id="pcard"><div class="pn" id="pn"></div><div class="ptx" id="ptx"></div></div>
@@ -192,16 +200,18 @@ function draw(){$("cnt").textContent=res.length==1?"1 dictado":res.length+" dict
  $("mas").style.display=res.length>shown?"":"none"}
 $("mas").onclick=()=>{shown+=30;draw()};
 let pi=0;
-function proy(i){pi=i;$("proy").classList.add("on");showP();if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
+const fondo=v=>{document.querySelector("main").inert=document.querySelector(".nav").inert=v};   // con la proyección abierta, el teclado no llega a lo de detrás
+function proy(i){pi=i;$("proy").classList.add("on");fondo(true);showP();if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
 function showP(){const d=res[pi];$("ph").textContent=(RN[d.r]||d.r);$("pd").textContent=NIV[d.l]+" · "+DIF[d.f];$("pd").className="tag "+d.f;
  $("pcard").style.background=COL[d.f];$("pn").innerHTML=(IC[d.tm]||"")+`<span>N.º ${d.n} · ${esc(d.t)}</span>`;$("ptx").className="ptx "+d.f;$("ptx").textContent=d.x;
  fitP();$("pi").textContent=`${pi+1} / ${res.length} · Cuaderno, p. ${d.p}`}
-function fitP(){const e=$("ptx");e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollHeight>e.clientHeight+2&&f>12){f*=.94;e.style.fontSize=f+"px"}}
+function fitP(){const e=$("ptx");let f=innerHeight*(e.classList.contains("F")?.125:.1);e.style.fontSize=f+"px";while((e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2)&&f>12){f*=.95;e.style.fontSize=f+"px"}}
+document.fonts&&document.fonts.addEventListener("loadingdone",()=>{if($("proy").classList.contains("on"))fitP()});
 window.addEventListener("resize",()=>{if($("proy").classList.contains("on"))fitP()});
-function cerrar(){$("proy").classList.remove("on");if(document.fullscreenElement)document.exitFullscreen()}
+function cerrar(){fondo(false);$("proy").classList.remove("on");if(document.fullscreenElement)document.exitFullscreen()}
 $("pall").onclick=()=>proy(0);$("azar").onclick=()=>proy(Math.floor(Math.random()*res.length));$("pnext").onclick=()=>{pi=(pi+1)%res.length;showP()};$("pprev").onclick=()=>{pi=(pi-1+res.length)%res.length;showP()};$("pcl").onclick=cerrar;$("pint").onclick=()=>{location.href="../dinamicas/?n="+res[pi].n+"&p=1"};
 document.addEventListener("keydown",e=>{if(!$("proy").classList.contains("on"))return;if(e.key=="ArrowRight"||e.key==" "){e.preventDefault();$("pnext").click()}else if(e.key=="ArrowLeft")$("pprev").click();else if(e.key=="Escape")cerrar()});
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)$("proy").classList.remove("on")});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){fondo(false);$("proy").classList.remove("on")}});
 async function copiar(i,b){const d=res[i];try{await navigator.clipboard.writeText(d.t+"\n\n"+d.x);b.textContent="Copiado"}catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.card').querySelector('.tx'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Texto seleccionado: Ctrl+C"}setTimeout(()=>b.textContent="Copiar texto",2500)}
 let hi=0;
 function abrirHoja(i){hi=i;$("dh").showModal()}

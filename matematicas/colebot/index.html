@@ -1,28 +1,36 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colebot · Matemáticas · Cole</title><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon.png" sizes="96x96"><link rel="apple-touch-icon" href="../../assets/icono-180.png"><link rel="canonical" href="https://emceetea.github.io/cole/matematicas/colebot/"><meta name="description" content="Colebot: robot programable en la web para trabajar el pensamiento computacional, de Infantil a 6.º. Tableros, flechas, botón de acción y bucles. Gratis y sin registro."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Colebot · Matemáticas · Cole"><meta property="og:description" content="Colebot: robot programable en la web para trabajar el pensamiento computacional, de Infantil a 6.º. Tableros, flechas, botón de acción y bucles. Gratis y sin registro."><meta property="og:url" content="https://emceetea.github.io/cole/matematicas/colebot/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:Titular;src:url(../../assets/cole-titular.woff) format("woff");font-display:swap}
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colebot · Matemáticas · Cole</title><link rel="preload" href="../../assets/cole-texto.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="../../assets/cole-texto-bold.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="../../assets/cole-titular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="../../assets/../fuentes/prueba/Cole-Tangram-Color.woff" as="font" type="font/woff" crossorigin><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon.png" sizes="96x96"><link rel="apple-touch-icon" href="../../assets/icono-180.png"><link rel="canonical" href="https://emceetea.github.io/cole/matematicas/colebot/"><meta name="description" content="Colebot: robot programable en la web para trabajar el pensamiento computacional, de Infantil a 6.º. Tableros, flechas, botón de acción y bucles. Gratis y sin registro."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Colebot · Matemáticas · Cole"><meta property="og:description" content="Colebot: robot programable en la web para trabajar el pensamiento computacional, de Infantil a 6.º. Tableros, flechas, botón de acción y bucles. Gratis y sin registro."><meta property="og:url" content="https://emceetea.github.io/cole/matematicas/colebot/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:TextoR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:115.7%;ascent-override:87.6%;descent-override:25.6%;line-gap-override:0%}
+@font-face{font-family:TextoR;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");font-weight:700;size-adjust:115.1%;ascent-override:88.1%;descent-override:25.7%;line-gap-override:0%}
+@font-face{font-family:TitularR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:73.4%;ascent-override:146.1%;descent-override:41.2%;line-gap-override:0%}
+@font-face{font-family:LigadaR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:105.1%;ascent-override:95.2%;descent-override:44.7%;line-gap-override:0%}
+@font-face{font-family:TitTangramR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:97.5%;ascent-override:107.6%;descent-override:28.7%;line-gap-override:0%}
+@font-face{font-family:TitRotuladorR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:89.5%;ascent-override:117.6%;descent-override:36.2%;line-gap-override:0%}
+@font-face{font-family:TitPincelR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:133.7%;ascent-override:82.5%;descent-override:28.2%;line-gap-override:0%}
+@font-face{font-family:TitComicR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:108.9%;ascent-override:99.4%;descent-override:30.7%;line-gap-override:0%}
+@font-face{font-family:Titular;src:url(../../assets/cole-titular.woff) format("woff");font-display:swap}
 @font-face{font-family:Texto;src:url(../../assets/cole-texto.woff) format("woff");font-display:swap}
 @font-face{font-family:Texto;src:url(../../assets/cole-texto-bold.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:Ligada;src:url(../../assets/cole-ligada.woff) format("woff");font-display:swap}
 @font-face{font-family:TitTangram;src:url(../../assets/../fuentes/prueba/Cole-Tangram-Color.woff) format("woff");font-display:swap}
 @font-face{font-family:TitRotulador;src:url(../../assets/../fuentes/prueba/Cole-Rotulador.woff) format("woff");font-display:swap}
-@font-face{font-family:TitPincel;src:url(../../assets/../fuentes/prueba/Cole-Pincel.woff) format("woff");font-display:swap}
+@font-face{font-family:TitPincel;src:url(../../assets/tit-plastica.woff) format("woff");font-display:swap}
 @font-face{font-family:TitComic;src:url(../../assets/../fuentes/prueba/Cole-Comic.woff) format("woff");font-display:swap}
 @font-face{font-family:TitPompas;src:url(../../assets/../fuentes/prueba/Cole-Pompas.woff) format("woff");font-display:swap}
-.sec-lengua main h1,.sec-dict main h1{font-family:Ligada!important;text-transform:none!important;font-weight:400!important;line-height:1.15!important}
+.sec-lengua main h1,.sec-dict main h1{font-family:Ligada,LigadaR!important;text-transform:none!important;font-weight:400!important;line-height:1.15!important}
 .sec-lengua .top h1,.sec-dict .top h1{font-size:clamp(50px,9vw,88px)}
 .sec-lengua main>h1,.sec-dict main>h1{font-size:clamp(46px,7.5vw,76px);margin:6px 0 10px}
-.sec-lengua .top .curso,.sec-dict .top .curso{font-family:Texto;font-size:24px;margin-top:10px}
-.sec-mates main h1{font-family:TitTangram!important;font-weight:400!important;text-transform:uppercase;font-size:clamp(30px,6.4vw,64px)!important;line-height:1.25!important;overflow-wrap:anywhere}
+.sec-lengua .top .curso,.sec-dict .top .curso{font-family:Texto,TextoR;font-size:24px;margin-top:10px}
+.sec-mates main h1{font-family:TitTangram,TitTangramR!important;font-weight:400!important;text-transform:uppercase;font-size:clamp(34px,11.2vw,80px)!important;line-height:1.25!important;overflow-wrap:anywhere}
 .duabox{background:#fffdf4;border:2px solid #1f2a30;border-radius:14px;padding:14px 18px;margin:12px 0 18px}.duabox p{margin:6px 0}.duabox ul{margin:4px 0 6px}
-.sec-aula main h1{font-family:TitRotulador!important;font-weight:400!important}
-.sec-plastica main h1{font-family:TitPincel!important;font-weight:400!important;text-transform:none!important;line-height:1.15!important}
+.sec-aula main h1{font-family:TitRotulador,TitRotuladorR!important;font-weight:400!important}
+.sec-plastica main h1{font-family:TitPincel,TitPincelR!important;font-weight:400!important;text-transform:none!important;line-height:1.15!important}
 .sec-plastica .top h1,.sec-ateduc .top h1{font-size:clamp(34px,10vw,80px);overflow-wrap:break-word}
-.sec-naturales main h1{font-family:TitComic!important;font-weight:400!important;text-transform:none!important;line-height:1.2!important}
-.sec-sociales main h1{font-family:Titular!important;font-weight:400!important;text-transform:uppercase!important;line-height:1.1!important}
+.sec-naturales main h1{font-family:TitComic,TitComicR!important;font-weight:400!important;text-transform:none!important;line-height:1.2!important}
+.sec-sociales main h1{font-family:Titular,TitularR!important;font-weight:400!important;text-transform:uppercase!important;line-height:1.1!important}
 .sec-naturales .top h1,.sec-sociales .top h1{font-size:clamp(46px,13vw,80px);overflow-wrap:break-word}
 .sec-ateduc main h1{font-family:TitPompas!important;font-weight:400!important;text-transform:none!important;line-height:1.15!important}
 :root{--ink:#1f2a30;--sulf:#f5ecc2;--sulf2:#fbf6e2;--turq:#b5decc;--lae:#ca92a8}
 *{box-sizing:border-box}html{scroll-padding-top:72px}
-body{margin:0;font-family:Texto,system-ui,sans-serif;color:var(--ink);background:var(--sulf2);font-size:18px;line-height:1.55;overflow-x:hidden;position:relative;min-height:100vh}
+body{margin:0;font-family:Texto,TextoR,system-ui,sans-serif;color:var(--ink);background:var(--sulf2);font-size:18px;line-height:1.55;overflow-x:hidden;position:relative;min-height:100vh}
 body:before{content:"";position:fixed;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--lae);opacity:.9;z-index:-1}
 body:after{content:"";position:fixed;left:-120px;bottom:-60px;width:420px;height:300px;background:var(--turq);transform:rotate(-38deg);z-index:-1;opacity:.75}
 main{max-width:980px;margin:0 auto;padding:40px 22px 30px}
@@ -30,8 +38,8 @@ main{max-width:980px;margin:0 auto;padding:40px 22px 30px}
 .hero h1{font-family:Ligada;font-weight:400;font-size:clamp(46px,7vw,78px);line-height:1.15;margin:0}
 .hero .sub{font-family:Ligada;font-size:clamp(26px,3.6vw,38px);margin:.1em 0 .5em}
 .autor{letter-spacing:.32em;font-size:14px;text-transform:uppercase;border-top:1.5px solid var(--ink);padding-top:10px;display:inline-block}
-.hero img{width:100%;border-radius:6px;box-shadow:0 10px 30px rgba(31,42,48,.25)}
-h2{font-family:Titular;font-weight:400;font-size:34px;letter-spacing:.02em;margin:46px 0 14px;text-transform:uppercase}
+.hero img{width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(31,42,48,.25)}
+h2{font-family:Titular,TitularR;font-weight:400;font-size:34px;letter-spacing:.02em;margin:46px 0 14px;text-transform:uppercase}
 .niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .nv{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:18px 16px 20px;text-align:center;text-decoration:none;color:var(--ink);transition:transform .15s}
 .nv:hover{transform:translateY(-3px)}
@@ -46,8 +54,8 @@ h2{font-family:Titular;font-weight:400;font-size:34px;letter-spacing:.02em;margi
 .peq{font-size:15px;color:#4a555b}
 footer{margin-top:44px;padding-top:14px;border-top:1.5px solid var(--ink);font-size:14.5px;color:#2f3a40}footer p{margin:4px 0}.camino{margin-top:18px}
 .top{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.top h1{font-family:Titular;font-weight:400;font-size:clamp(54px,10vw,96px);line-height:.95;margin:0;text-transform:uppercase}
-.top .curso{font-family:Ligada;font-size:32px;margin-top:6px}
+.top h1{font-family:Titular,TitularR;font-weight:400;font-size:clamp(54px,10vw,96px);line-height:1;padding-top:.1em;margin:0;text-transform:uppercase}
+.top .curso{font-family:Ligada,LigadaR;font-size:32px;margin-top:6px}
 .otros a{margin-right:14px}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.tres .card{margin:0;display:flex;flex-direction:column}.tres .card .btn{margin-top:auto;align-self:flex-start}.tres .card p{font-size:16px}
 .cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.tres{grid-template-columns:minmax(0,1fr)}}
@@ -64,9 +72,11 @@ a{color:var(--ink)}
 .subnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;white-space:nowrap;flex:none}
 .subnav a:hover,.subnav a[aria-current]{background:var(--ink);color:#fff}
 .migas{font-size:14px;margin:-18px 0 14px;color:#3d4a50}.migas a{color:var(--ink)}.migas span{margin:0 6px}
-@media(max-width:400px){.nav a{font-size:13.5px!important;padding:5px 7px!important}}
-@media(max-width:900px){.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;flex:none}}
-@media(max-width:760px){.nav{gap:2px;padding:7px 6px}.nav a{font-size:14.5px;padding:5px 8px}.subnav{justify-content:flex-start}.subnav a{font-size:14px;padding:4px 10px}.migas{margin-top:-24px}}
+@media(max-width:380px){.nav a{font-size:14px!important;padding:5px 7px!important}}
+@media(max-width:900px){.nav{position:static}.nav a{white-space:nowrap}}
+@media(max-width:760px){html{scroll-padding-top:14px}.nav{gap:2px 3px;padding:6px 4px}.nav a{font-size:15px;padding:5px 9px}.nav .lupa{padding:5px 9px}.subnav{justify-content:flex-start}.subnav a{font-size:14px;padding:4px 10px}.migas{margin-top:-24px}}
+@page{margin:14mm}
+@media print{body:before,body:after,.nav,.subnav,.migas,.saltar,.otros,.btn,.pie1,.grupos,.ind,.indice,.sellos{display:none!important}body{background:#fff;font-size:11.5pt;min-height:0;overflow:visible}main{max-width:none;margin:0;padding:0 2px}.card,.fuente,.prob,.paso,.nv,.gcard,.vo-tema,.op-panel,.pp-esq,.pp-paso{box-shadow:none!important;border:1.5px solid #000!important}.card,.fuente,.prob,.paso,.nv,.gcard,.tablausos,tr{break-inside:avoid}h2,h3{break-after:avoid}.top h1{font-size:40pt!important}.tablausos th,button[aria-pressed=true]{color:#000!important;background:none!important}.tablausos th{border-bottom:2px solid #000!important}footer{margin-top:20px}}
 @media(max-width:760px){body:before{width:150px;height:150px;right:-60px;top:-60px}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto;display:block}.niveles{grid-template-columns:1fr}body{font-size:17px}}.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:middle;font-family:Texto;text-transform:none;letter-spacing:0}
 .tag.prep{border:1.5px dashed var(--ink);background:var(--sulf)}.tag.ok{border:1.5px solid var(--ink);background:var(--turq)}
 .rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:14px 0}
@@ -106,7 +116,7 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .cb-var button{padding:3px!important}.cb-var svg,.cb-var img{width:34px;height:34px;object-fit:contain;display:block}
 #cb-flecha{transform-box:fill-box;transform-origin:center}
 #cb-imprimir{display:none}
-@media print{body>*:not(#cb-imprimir){display:none!important}#cb-imprimir{display:block;color:#000;font-family:Texto,sans-serif}
+@media print{body.cb-imp>*:not(#cb-imprimir){display:none!important}.cb-sec,.cb-mas,.cb-barra,.cb-jugar{display:none!important}body.cb-imp #cb-imprimir{display:block;color:#000;font-family:Texto,sans-serif}
  #cb-imprimir h1{font-family:Titular;font-weight:400;font-size:30pt;margin:0}#cb-imprimir .reto{font-size:14pt;margin:4pt 0 8pt}
  #cb-imprimir .tab svg{width:15cm;max-height:15cm;height:auto;display:block;margin:0 auto}
  #cb-imprimir .linea{display:flex;gap:0;margin-top:8pt}#cb-imprimir .linea span{width:2.1cm;height:2.1cm;border:1.5pt solid #000;margin-right:-1.5pt}
@@ -130,7 +140,7 @@ body.cb-grande #cb-juego{position:fixed;inset:0;z-index:200}
 .cb-temas small{font-weight:400;font-size:12px}
 .cb-otro{display:inline-flex;gap:6px;align-items:center;font-weight:700}.cb-otro[hidden]{display:none}
 .cb-otro select{font:16px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px 6px}
-.cb-jugar{font-size:22px!important;padding:14px 26px!important;border:0;cursor:pointer}
+.cb-jugar{font:700 22px/1.3 Texto,sans-serif!important;padding:14px 26px!important;border:0;cursor:pointer}.cb-rapido .cb-jugar{margin:0 0 0 auto}.cb-rapido .cb-opc{align-items:center}
 /* juego */
 .cb-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .cb-barra button,.cb-acc button,.cb-herr button{font:700 15px Texto,sans-serif;border:0;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);border-radius:12px;padding:7px 12px;cursor:pointer}
@@ -240,16 +250,17 @@ body.cb-grande #cb-juego{position:fixed;inset:0;z-index:200}
  <p>Colebot es un robot que obedece las órdenes que le das. Coloca las flechas en orden en la línea de abajo, pulsa «¡Adelante!» y comprueba si llega a la meta. Para la pizarra digital, el ordenador o el teléfono, desde Infantil hasta 6.º.</p>
  <div class="cb-sec cb-rapido"><h3 role="heading" aria-level="2">Empezar rápido</h3><p class="ayuda" style="margin:0 0 8px">Elige una edad y Colebot ajusta el tablero, las flechas y los botones. Después puedes cambiar lo que quieras.</p>
   <div class="cb-opc" id="o-edad"><button data-v="inf">👶 Infantil</button><button data-v="12">1.º y 2.º</button><button data-v="34">3.º y 4.º</button><button data-v="56">5.º y 6.º</button></div>
+  <p style="margin:12px 0 0"><button type="button" class="btn cb-jugar" id="cb-jugar1" style="margin:0">¡A jugar! →</button></p>
   <p class="ayuda" id="o-edad-ayuda" style="margin:8px 0 0"></p></div>
  <div class="cb-sec"><h3 role="heading" aria-level="2">Modo de juego</h3><div class="cb-opc" id="o-modo"><button aria-pressed="true" data-v="libre">Juego libre</button><button data-v="niveles">Niveles</button><button data-v="historia" disabled>Modo historia (pronto)</button></div>
   <p class="ayuda" id="o-modo-ayuda">En el juego libre montas tú el tablero o pides uno sorpresa. En «Niveles», cada temática tiene sus propios retos para un curso.</p></div>
  <div class="cb-sec"><h3 role="heading" aria-level="2">Temática</h3><div class="cb-opc cb-temas" id="o-tema"></div></div>
  <div class="cb-sec" id="o-mia" hidden><h3 role="heading" aria-level="2">Mi temática</h3>
   <p class="ayuda" style="margin-top:0">Elige las imágenes del banco de Cole o súbelas desde tu dispositivo (galería, fotos o carpetas). Se guarda en este navegador para la próxima vez; para llevarla a otro aparato, usa «Guardar en un archivo».</p>
-  <p style="margin:6px 0"><label style="font-weight:700">Nombre del personaje: <input id="mi-quien" maxlength="30" placeholder="Por ejemplo: Alejo" style="font:16px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:5px 8px"></label></p>
+  <p style="margin:6px 0"><label style="font-weight:700">Nombre del personaje: <input id="mi-quien" maxlength="30" placeholder="Por ejemplo: Alejo" style="font:16px Texto,TextoR,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:5px 8px"></label></p>
   <div class="cb-mia" id="mi-filas"></div>
-  <p style="margin:10px 0 0"><label style="font-weight:700">El personaje… <select id="mi-gira" style="font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px"><option value="no">no gira: se da la vuelta y lleva una flecha (personas, animales)</option><option value="si">gira con el tablero (vehículos vistos desde arriba)</option></select></label></p>
-  <p style="margin:8px 0 0"><label style="font-weight:700">En la imagen, el personaje mira hacia… <select id="mi-mira" style="font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px"><option value="der">la derecha</option><option value="izq">la izquierda</option></select></label></p>
+  <p style="margin:10px 0 0"><label style="font-weight:700">El personaje… <select id="mi-gira" style="font:15px Texto,TextoR,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px"><option value="no">no gira: se da la vuelta y lleva una flecha (personas, animales)</option><option value="si">gira con el tablero (vehículos vistos desde arriba)</option></select></label></p>
+  <p style="margin:8px 0 0"><label style="font-weight:700">En la imagen, el personaje mira hacia… <select id="mi-mira" style="font:15px Texto,TextoR,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:4px"><option value="der">la derecha</option><option value="izq">la izquierda</option></select></label></p>
   <div class="cb-opc" style="margin-top:12px"><button id="mi-export">💾 Guardar en un archivo</button><button id="mi-import">📂 Cargar un archivo</button><button id="mi-borrar">🗑 Empezar de cero</button><input type="file" id="mi-impfile" accept=".json,application/json" hidden></div>
   <p class="ayuda" id="mi-aviso"></p></div>
  <div class="cb-sec cb-tamlibre"><h3 role="heading" aria-level="2">Tamaño del tablero</h3><div class="cb-opc" id="o-tam"><button data-v="3x3">3 × 3</button><button data-v="4x4" aria-pressed="true">4 × 4</button><button data-v="5x5">5 × 5</button><button data-v="6x6">6 × 6</button><button data-v="otro">Otro</button>
@@ -293,7 +304,7 @@ body.cb-grande #cb-juego{position:fixed;inset:0;z-index:200}
 <dialog id="cb-docd" class="cb-dlg" style="width:min(560px,94vw)"><div class="cb-dlghead"><b>👩‍🏫 Para el docente</b><span class="esp"></span><button id="cb-docx" aria-label="Cerrar">✕</button></div><div id="cb-doct" style="padding:12px 18px 16px"></div></dialog>
 <dialog id="cb-compd" class="cb-dlg"><div class="cb-dlghead"><b>Compartir este reto</b><span class="esp"></span><button id="cb-compx" aria-label="Cerrar">✕</button></div>
  <div style="padding:14px 16px;display:grid;gap:10px"><p style="margin:0">Quien abra este enlace verá el mismo tablero, la misma temática y el mismo reto. Puedes proyectar el código QR para que lo abran desde sus pantallas.</p>
- <div style="display:flex;gap:8px"><input id="cb-compu" readonly style="flex:1;font:14px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:6px 8px"><button class="btn" id="cb-compc" style="margin:0;border:0;cursor:pointer">Copiar</button></div>
+ <div style="display:flex;gap:8px"><input id="cb-compu" readonly style="flex:1;font:14px Texto,TextoR,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:6px 8px"><button class="btn" id="cb-compc" style="margin:0;border:0;cursor:pointer">Copiar</button></div>
  <p class="ayuda" id="cb-compa" style="margin:0"></p><div id="cb-compq" style="text-align:center"></div></div></dialog>
 <div class="cb-pant" id="cb-niv">
  <div class="cb-barra"><button id="cb-nivvolver">← Menú</button></div>
@@ -302,7 +313,7 @@ body.cb-grande #cb-juego{position:fixed;inset:0;z-index:200}
 <div class="cb-pant" id="cb-juego">
  <p class="cb-lvltit" id="cb-lvltit"></p>
  <div class="cb-barra"><button id="cb-volver">← Menú</button><button id="cb-editar" aria-pressed="false" title="Editar tablero">✏️<span class="txt"> Editar tablero</span></button><button id="cb-sorpresa" title="Tablero sorpresa">🎲<span class="txt"> Tablero sorpresa</span></button><button id="cb-retob" class="cb-retol" aria-expanded="false">🎯 Reto</button><button id="cb-compb" title="Compartir">🔗<span class="txt"> Compartir</span></button><button id="cb-impb" title="Imprimir">🖨️<span class="txt"> Imprimir</span></button><button id="cb-fullb" title="Pantalla completa">⛶<span class="txt"> Pantalla completa</span></button><span class="esp"></span>
-  <label style="font-weight:700;font-size:15px" title="Velocidad"><span class="txt">Velocidad </span>🐢<select id="cb-vel" style="font:15px Texto,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:3px"><option value=".8">Lenta</option><option value=".45" selected>Normal</option><option value=".22">Rápida</option></select></label>
+  <label style="font-weight:700;font-size:15px" title="Velocidad"><span class="txt">Velocidad </span>🐢<select id="cb-vel" style="font:15px Texto,TextoR,sans-serif;border:2px solid var(--ink);border-radius:10px;padding:3px"><option value=".8">Lenta</option><option value=".45" selected>Normal</option><option value=".22">Rápida</option></select></label>
   <button id="cb-son" aria-pressed="true" title="Sonido">🔊</button></div>
  <div class="cb-reto" id="cb-retop" hidden>
   <div class="fila"><b>Objetivo</b><select id="r-obj"><option value="libre">Sin reto: mover libremente</option><option value="meta">Llegar a la meta</option><option value="coger">Coger objetos</option><option value="evitar">Llegar a la meta sin tocar objetos</option><option value="recorrer">Pasar por todas las casillas</option><option value="ida">Ir a la meta y volver a la salida</option></select>
@@ -1199,7 +1210,7 @@ let SER="sancho";
 function abrirNiveles(tm){if(tm&&SERIES[tm])SER=tm;const SS=SERIES[SER];$("cb-nivtit").textContent=SS.tit;$("cb-nivdesc").textContent=SS.desc;
  $("cb-menu").classList.remove("on");$("cb-juego").classList.remove("on");$("cb-niv").classList.add("on");
  const H0=hechas(),H=new Set([...H0].filter(x=>x.startsWith(SER+":")).map(x=>+x.split(":")[1])),C=new Set([...completas()].filter(x=>x.startsWith(SER+":")).map(x=>+x.split(":")[1]));const nC=[...H].filter(n=>C.has(n)).length,nM=H.size-nC,uds=SS.ud=="Nivel"?"niveles":"unidades";
- $("cb-progreso").innerHTML=(H.size?`En este navegador: ⭐ ${nC} ${nC==1?uds.replace(/es$/,"").replace(/s$/,""):uds} ${nC==1?(SS.ud=="Nivel"?"completo":"completa"):(SS.ud=="Nivel"?"completos":"completas")} y <svg class="cb-estv" viewBox="0 0 24 24" width="1.05em" height="1.05em" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8z" fill="#fff" stroke="#d9a400" stroke-width="2.2" stroke-linejoin="round"/></svg> ${nM} a medias, de ${SS.lista.length}. <button id="cb-borrap" style="font:14px Texto,sans-serif;border:0;background:none;text-decoration:underline;cursor:pointer;color:#3d4a50">Borrar el progreso</button>`:"")+`<small class="cb-estley"><svg class="cb-estv" viewBox="0 0 24 24" width="1.05em" height="1.05em" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8z" fill="#fff" stroke="#d9a400" stroke-width="2.2" stroke-linejoin="round"/></svg> recorrido hecho · ⭐ nivel completo: recorrido y actividades del tablero.</small>`;
+ $("cb-progreso").innerHTML=(H.size?`En este navegador: ⭐ ${nC} ${nC==1?uds.replace(/es$/,"").replace(/s$/,""):uds} ${nC==1?(SS.ud=="Nivel"?"completo":"completa"):(SS.ud=="Nivel"?"completos":"completas")} y <svg class="cb-estv" viewBox="0 0 24 24" width="1.05em" height="1.05em" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8z" fill="#fff" stroke="#d9a400" stroke-width="2.2" stroke-linejoin="round"/></svg> ${nM} a medias, de ${SS.lista.length}. <button id="cb-borrap" style="font:14px Texto,TextoR,sans-serif;border:0;background:none;text-decoration:underline;cursor:pointer;color:#3d4a50">Borrar el progreso</button>`:"")+`<small class="cb-estley"><svg class="cb-estv" viewBox="0 0 24 24" width="1.05em" height="1.05em" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8z" fill="#fff" stroke="#d9a400" stroke-width="2.2" stroke-linejoin="round"/></svg> recorrido hecho · ⭐ nivel completo: recorrido y actividades del tablero.</small>`;
  $("cb-nivlista").innerHTML=SS.lista.map(l=>`<button class="cb-nivcard" data-n="${l.n}"><b>${l.n}${H.has(l.n)?(C.has(l.n)?'<i class="cb-estrella" title="Nivel completo">⭐</i>':'<i class="cb-estrella" title="Falta completar las actividades"><svg class="cb-estv" viewBox="0 0 24 24" width="1.05em" height="1.05em" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8z" fill="#fff" stroke="#d9a400" stroke-width="2.2" stroke-linejoin="round"/></svg></i>'):""}</b><span>${l.tit}</span><small>${l.ca}</small></button>`).join("")+(SER=="sancho"?PRONTO_NIV:[]).map(([n,t,c])=>`<button class="cb-nivcard" disabled><b>${n}</b><span>${t}</span><small>${c} · pronto</small></button>`).join("");
  $("cb-niv").scrollIntoView({behavior:"smooth",block:"start"})}
 function empezarNivel(n){
@@ -1310,7 +1321,7 @@ const AYA={no:"",coger:"Coger: los objetos solo se recogen si el robot pulsa el 
 function dibAcc(v){const cel=(i,c)=>`<rect x="${i*100+4}" y="4" width="92" height="92" rx="10" fill="#f4efe6" stroke="#c9c2b2" stroke-width="3"/>${c?`<g transform="translate(${i*100} 0)">${c}</g>`:""}`,rob=`<g transform="rotate(90 50 50)">${D.robot}</g>`,caja=D.caja,fl=(d)=>`<path d="${d}" fill="none" stroke="#e0533d" stroke-width="6" stroke-linecap="round" marker-end="url(#pf)"/>`,mk=`<defs><marker id="pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e0533d"/></marker></defs>`;
  if(v=="saltar")return `<span class="cb-accdib"><svg viewBox="0 0 300 100">${mk}${cel(0,rob)}${cel(1,caja)}${cel(2,"")}${fl("M55 20Q150 -40 245 30")}<g opacity=".35" transform="translate(200 0)">${rob}</g></svg></span>`;
  if(v=="empujar")return `<span class="cb-accdib"><svg viewBox="0 0 300 100">${mk}${cel(0,rob)}${cel(1,caja)}${cel(2,"")}<g opacity=".35" transform="translate(200 0)">${caja}</g>${fl("M150 50H240")}</svg></span>`;
- if(v=="coger")return `<span class="cb-accdib"><svg viewBox="0 0 300 100">${mk}${cel(0,rob)}${cel(1,`<g transform="translate(20 20) scale(.6)">${D.engranaje}</g>`)}${cel(2,"")}${fl("M60 50H135")}<text x="210" y="60" font-size="22" text-anchor="middle" font-family="Texto,sans-serif" fill="#1f2a30">¡cogido!</text></svg></span>`;
+ if(v=="coger")return `<span class="cb-accdib"><svg viewBox="0 0 300 100">${mk}${cel(0,rob)}${cel(1,`<g transform="translate(20 20) scale(.6)">${D.engranaje}</g>`)}${cel(2,"")}${fl("M60 50H135")}<text x="210" y="60" font-size="22" text-anchor="middle" font-family="Texto,TextoR,sans-serif" fill="#1f2a30">¡cogido!</text></svg></span>`;
  return ""}
 grupo("o-acc",v=>{cfg.acc=v;$("o-acc-ayuda").innerHTML=(AYA[v]||"Para los mayores: el botón de acción cambia de significado según lo que elijas, y el bucle repite varias veces las flechas que tiene dentro.")+dibAcc(v)});
 grupo("o-bucle",v=>cfg.bucle=v=="si");
@@ -1704,7 +1715,7 @@ function abrirCompartido(){
  cfg.obj=RR.obj=="coger"?"coger":RR.obj=="evitar"?"evitar":RR.obj=="recorrer"?"recorrer":RR.obj=="meta"&&RR.con?"auto":"meta";
  paleta();vista();reiniciar();pintarReto();msg("🔗 Reto compartido. "+retoTexto())}
 // ================= imprimir (tablero, línea de órdenes y tarjetas) =================
-$("cb-impb").onclick=()=>{if(corriendo)return;reiniciar();
+const imprimeCb=()=>{if(corriendo)return;reiniciar();
  const sv=$("cb-tab").querySelector("svg").cloneNode(true);
  sv.querySelectorAll(".cb-tile").forEach(t=>{t.setAttribute("fill","#fff");t.setAttribute("stroke",INK);t.setAttribute("stroke-width","3");t.removeAttribute("stroke-opacity")});
  const marco=sv.querySelector("rect");if(marco){marco.setAttribute("fill","#fff");marco.setAttribute("stroke",INK);marco.setAttribute("stroke-width","4")}
@@ -1716,8 +1727,12 @@ $("cb-impb").onclick=()=>{if(corriendo)return;reiniciar();
  d.innerHTML=`<div class="pag"><h1>${LVL?`${SERIES[LVL.tm].tit} · ${SERIES[LVL.tm].ud} ${LVL.n}: ${LVL.tit}`:"Colebot"}</h1><p class="reto"><b>Reto:</b> ${reto}</p><div class="tab">${sv.outerHTML}</div>
   <p style="margin:10pt 0 2pt;font-weight:700">Línea de órdenes: coloca aquí las tarjetas en orden</p><div class="linea">${"<span></span>".repeat(8)}</div>${acts}</div>
   <div><h1 style="font-size:20pt">Tarjetas de órdenes</h1><p style="margin:2pt 0 8pt">Recórtalas por la línea de puntos.</p><div class="cartas">${cartas}</div></div>`;
- document.body.appendChild(d);setTimeout(()=>window.print(),120)};
-window.addEventListener("afterprint",()=>{const d=$("cb-imprimir");if(d)d.remove()});
+ document.body.appendChild(d);document.body.classList.add("cb-imp")};
+$("cb-impb").onclick=()=>{if(corriendo)return;imprimeCb();setTimeout(()=>window.print(),120)};
+// Ctrl + P, con un tablero delante, imprime lo mismo que el botón; en el menú, la página
+window.addEventListener("beforeprint",()=>{if(!$("cb-imprimir")&&$("cb-juego").classList.contains("on"))imprimeCb()});
+window.addEventListener("afterprint",()=>{const d=$("cb-imprimir");if(d)d.remove();document.body.classList.remove("cb-imp")});
+$("cb-jugar1").onclick=()=>$("cb-jugar").click();
 // ================= pantalla completa =================
 $("cb-fullb").onclick=()=>{const j=$("cb-juego");
  if(document.fullscreenElement){document.exitFullscreen();return}

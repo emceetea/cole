@@ -22,7 +22,7 @@ Se descargan todas juntas en [`descargas/Fuentes-Cole.zip`](descargas/Fuentes-Co
 
 ## Licencias
 
-- **Fuentes:** SIL Open Font License 1.1 ([`OFL.txt`](OFL.txt)).
+- **Fuentes:** SIL Open Font License 1.1 ([`OFL.txt`](fuentes/ttf/OFL.txt)).
 - **Contenidos** (dictados, fichas, láminas, textos y dibujos): Creative Commons BY-NC-SA 4.0.
 - **Código de la web:** sin licencia libre por ahora.
 
