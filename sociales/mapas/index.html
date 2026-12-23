@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapas · Sociales · Cole</title><link rel="preload" href="../../assets/cole-texto.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/cole-texto-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/cole-titular.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon.png" sizes="96x96"><link rel="apple-touch-icon" href="../../assets/icono-180.png"><link rel="canonical" href="https://emceetea.github.io/cole/sociales/mapas/"><meta name="description" content="Mapa interactivo de España por comunidades autónomas y provincias, con juego «¿Dónde está?» y versión para imprimir en blanco y negro. Gratis y sin registro."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Mapas · Sociales · Cole"><meta property="og:description" content="Mapa interactivo de España por comunidades autónomas y provincias, con juego «¿Dónde está?» y versión para imprimir en blanco y negro. Gratis y sin registro."><meta property="og:url" content="https://emceetea.github.io/cole/sociales/mapas/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:TextoR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:118.5%;ascent-override:85.5%;descent-override:25.0%;line-gap-override:0%}
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapas de España y de Europa · Sociales · Cole</title><link rel="preload" href="../../assets/cole-texto.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/cole-texto-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/cole-titular.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon.png" sizes="96x96"><link rel="apple-touch-icon" href="../../assets/icono-180.png"><link rel="canonical" href="https://emceetea.github.io/cole/sociales/mapas/"><meta name="description" content="Mapas interactivos de España (comunidades, provincias, ríos y relieve) y de Europa (países, capitales, ríos y montañas), con juego «¿Dónde está?» y versión muda para imprimir. Gratis y sin registro."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Mapas de España y de Europa · Sociales · Cole"><meta property="og:description" content="Mapas interactivos de España (comunidades, provincias, ríos y relieve) y de Europa (países, capitales, ríos y montañas), con juego «¿Dónde está?» y versión muda para imprimir. Gratis y sin registro."><meta property="og:url" content="https://emceetea.github.io/cole/sociales/mapas/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:TextoR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:118.5%;ascent-override:85.5%;descent-override:25.0%;line-gap-override:0%}
 @font-face{font-family:TextoR;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");font-weight:700;size-adjust:118.2%;ascent-override:85.8%;descent-override:25.0%;line-gap-override:0%}
 @font-face{font-family:TitularR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:76.0%;ascent-override:141.1%;descent-override:39.8%;line-gap-override:0%}
 @font-face{font-family:LigadaR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:105.1%;ascent-override:95.2%;descent-override:44.7%;line-gap-override:0%}
@@ -87,150 +87,339 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .rcard .tag{align-self:flex-start;margin-left:0}
 .ciclos{font-size:14px;color:#3d4a50}
 .incl li{margin:4px 0}
-.mp-ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 12px}
-.mp-grupo{display:inline-flex;border-radius:999px;box-shadow:0 0 0 2px var(--ink);overflow:hidden;background:#fff}
+.mp-mapas{display:grid;gap:8px;margin:12px 0 10px}.mp-fila{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.mp-fila b{font-family:Titular;font-weight:400;font-size:24px;min-width:82px}
+.mp-ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px}
+.mp-grupo{display:inline-flex;border-radius:999px;box-shadow:0 0 0 2px var(--ink);overflow:hidden;background:#fff}.mp-grupo[hidden]{display:none}
 .mp-grupo button{font:700 16px Texto,sans-serif;border:0;background:#fff;color:var(--ink);padding:7px 14px;cursor:pointer}
-.mp-grupo button+button{border-left:2px solid var(--ink)}
+.mp-grupo button{outline:1px solid var(--ink)}
 .mp-grupo button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.mp-barra{display:flex;align-items:center;gap:12px;min-height:58px;background:#fff;border-radius:14px;box-shadow:0 0 0 2px var(--ink);padding:8px 14px;margin-bottom:10px}
+.mp-grupo button:focus-visible{outline:3px solid #1f6feb;outline-offset:-4px}
+.mp-barra{display:flex;align-items:center;gap:12px;min-height:76px;box-sizing:border-box;background:#fff;border-radius:14px;box-shadow:0 0 0 2px var(--ink);padding:8px 14px;margin-bottom:10px;position:sticky;top:54px;z-index:3}
 .mp-barra .mp-txt{font:400 26px Texto,sans-serif;flex:1;line-height:1.2}
-.mp-barra .mp-txt small{display:block;font-size:16px;color:#3d4a50}
-.mp-barra .mp-pts{font:700 16px Texto,sans-serif;white-space:nowrap}
+.mp-barra .mp-txt small{display:block;font-size:17px;line-height:1.35;color:#3d4a50}
+.mp-barra .mp-pts{font:700 16px Texto,sans-serif;text-align:right}
+.mp-otra{font:700 17px Texto,sans-serif;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:7px 16px;cursor:pointer;margin-left:6px}
 .mp-voz{border:0;background:var(--sulf);border-radius:999px;box-shadow:0 0 0 2px var(--ink);width:44px;height:44px;font-size:20px;cursor:pointer;flex:none}
+.mp-cuerpo{position:relative}
 .mp-caja{background:#eaf4f7;border-radius:16px;box-shadow:0 0 0 2px var(--ink);overflow:hidden;touch-action:manipulation}
-.mp-caja svg{display:block;width:100%;height:auto}
+.mp-caja.mp-zum{overflow:auto;touch-action:pan-x pan-y;cursor:grab}
+.mp-caja svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.mp-bot{position:absolute;right:12px;top:12px;display:grid;gap:8px;z-index:2}
+.mp-bot button{width:46px;height:46px;border:0;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink);font:700 26px/1 Texto,sans-serif;cursor:pointer;padding:0}
+.mp-bot button:disabled{opacity:.4;cursor:default}.mp-bot button:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+.mp-marco:fullscreen,.mp-marco.mp-grande{background:#fbf6e2;padding:12px;display:flex;flex-direction:column}
+.mp-marco.mp-grande{position:fixed;inset:0;z-index:70}
+.mp-marco:fullscreen .mp-barra,.mp-grande .mp-barra{position:static}.mp-marco:fullscreen .mp-txt,.mp-grande .mp-txt{font-size:32px}.mp-marco:fullscreen .mp-txt small,.mp-grande .mp-txt small{font-size:21px}
+.mp-marco:fullscreen .mp-cuerpo,.mp-grande .mp-cuerpo{flex:1;min-height:0}.mp-marco:fullscreen .mp-caja,.mp-grande .mp-caja{height:100%}.mp-marco:fullscreen .mp-caja svg,.mp-grande .mp-caja svg{margin:0 auto}
+.mp-ley{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:10px 2px 0}.mp-ley[hidden]{display:none}.mp-ley span{display:inline-flex;align-items:center;gap:7px}
+.mp-ley i{width:22px;height:14px;border-radius:4px;box-shadow:0 0 0 1px rgba(31,42,48,.35)}.mp-ley .mp-l-can,.mp-ley .mp-l-atl,.mp-ley .mp-l-med{height:5px;box-shadow:none}
+.mp-l-can{background:#0f8a61}.mp-l-atl{background:#1e6fd9}.mp-l-med{background:#8a3fb0}.mp-l-mon{background:#b07a45}.mp-l-mes{background:#f3dfb0}.mp-l-dep{background:#b9d991}.mp-ley .mp-l-pic{width:0;height:0;border-radius:0;box-shadow:none;border:8px solid transparent;border-top:0;border-bottom:14px solid #c0392b}.mp-l-ue{background:#7fa8e8}.mp-l-no{background:#efe9d3}
 .mp-veci{fill:#dcdcd4;stroke:#b9b9b0;stroke-width:.6}
-.mp-r{stroke:#fff;stroke-width:.7;cursor:pointer;transition:filter .15s}
-.mp-r:hover{filter:brightness(.92)}
-.mp-r:focus{outline:none;filter:brightness(.85)}
-.mp-r.sel{fill:#f2c230!important}
-.mp-r.ok{fill:#7cc576!important}
-.mp-r.mal{fill:#e86a5c!important}
-.mp-r.pista{animation:mpp .6s ease-in-out 4 alternate}
-@keyframes mpp{to{fill:#f2c230}}
-.mp-lin{fill:none;stroke:#1f2a30;stroke-width:1.3;stroke-linejoin:round;pointer-events:none}
-.mp-prov .mp-lin{stroke-width:.9}
-.mp-eti{font:700 12px Texto,sans-serif;fill:#1f2a30;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
-.mp-prov .mp-eti{font-size:10px}
-.mp-sin .mp-eti{display:none}
-.mp-hit{fill:transparent;cursor:pointer}
-.mp-recu{fill:none;stroke:#1f2a30;stroke-width:1}
+.mp-tierra{fill:#fbf4dc;stroke:#c9bd97;stroke-width:.7}.mp-rel .mp-tierra{fill:#e6efcf}.mp-lim{fill:none;stroke:#b9ae88;stroke-width:.6;pointer-events:none}.mp-lago{fill:#a9d6ea;pointer-events:none}
+.mp-r,.mp-mon,.mp-zona,.mp-pico{cursor:pointer;transition:filter .15s}
+.mp-r{stroke:#fff;stroke-width:.7}.mp-eu .mp-r{stroke-width:1}.mp-mini{stroke:#1f2a30!important}.mp-ue{fill:#7fa8e8}.mp-noue{fill:#efe9d3;stroke:#cfc6a4}
+.mp-r:hover,.mp-mon:hover,.mp-zona:hover{filter:brightness(.92)}
+.mp-r:focus,.mp-mon:focus,.mp-zona:focus,.mp-pico:focus,.mp-rio:focus{outline:none}.mp-r:focus-visible,.mp-mon:focus-visible,.mp-zona:focus-visible,.mp-pico:focus-visible{filter:brightness(.8)}
+.mp-rio{fill:none;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round;cursor:pointer}.mp-afl{stroke-width:1.7}.mp-can{stroke:#0f8a61}.mp-atl{stroke:#1e6fd9}.mp-med{stroke:#8a3fb0}.mp-euf .mp-rio{stroke-width:2.1}.mp-fondo{opacity:.35;pointer-events:none}
+.mp-rio:focus-visible{stroke-width:5}
+.mp-zz{fill:#f3dfb0}.mp-zv{fill:#b9d991}.mp-euf .mp-zv{fill:#cfe3a8}
+.mp-area{fill:#d9b27c;opacity:.75}.mp-m1{fill:#b07a45;stroke:#5a3a1c;stroke-width:.6}.mp-m2{fill:#7d5029}.mp-m3{fill:#fff}
+.mp-pico{fill:#c0392b;stroke:#fff;stroke-width:1.2}
+.mp-r.sel,.mp-zona.sel{fill:#f2c230!important}.mp-mon.sel .mp-area{fill:#f2c230;opacity:1}.mp-mon.sel .mp-m1{fill:#e0a800}.mp-pico.sel{fill:#f2c230;stroke:#1f2a30}.mp-rio.sel{stroke:#e88a00;stroke-width:6}
+.mp-r.ok,.mp-zona.ok{fill:#7cc576!important}.mp-mon.ok .mp-area{fill:#7cc576;opacity:1}.mp-mon.ok .mp-m1{fill:#3f9b46}.mp-pico.ok{fill:#3f9b46;stroke:#1f2a30}.mp-rio.ok{stroke:#2f9e3a;stroke-width:6}
+.mp-r.mal,.mp-zona.mal{fill:#e86a5c!important}.mp-mon.mal .mp-area{fill:#e86a5c;opacity:1}.mp-pico.mal{fill:#000}.mp-rio.mal{stroke:#e0402f;stroke-width:6}
+.mp-r.pista,.mp-zona.pista{animation:mpp .6s ease-in-out 4 alternate}.mp-mon.pista .mp-area{animation:mpp .6s ease-in-out 4 alternate}.mp-pico.pista{animation:mpp .6s ease-in-out 4 alternate}.mp-rio.pista{animation:mpr .6s ease-in-out 4 alternate}
+@keyframes mpp{to{fill:#f2c230;opacity:1}}@keyframes mpr{to{stroke:#f2a900;stroke-width:8}}
+.mp-lin{fill:none;stroke:#1f2a30;stroke-width:1.3;stroke-linejoin:round;pointer-events:none}.mp-pr .mp-lin{stroke-width:.9}
+.mp-eti,.mp-mar{font:700 var(--f,12px) Texto,TextoR,sans-serif;fill:#1f2a30;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:.24em;stroke-linejoin:round}
+.mp-ch{font-size:calc(var(--f,12px)*.84)}.mp-agua{fill:#0f4a8f}
+.mp-mar{font-weight:400;font-size:calc(var(--f,12px)*.8);fill:#2a6f97;text-anchor:middle;letter-spacing:.06em;stroke:#eaf4f7;stroke-width:.2em}
+.mp-eti.no,.mp-sin .mp-eti,.mp-sin .mp-mar{visibility:hidden}.mp-sin .mp-eti.ver,.mp-eti.ver{visibility:visible}
+.mp-cap{fill:#c0392b;stroke:#fff;stroke-width:1;pointer-events:none}
+.mp-recu{fill:none;stroke:#1f2a30;stroke-width:1;pointer-events:none}
+.mp-nums,.mp-cab,.mp-lista{display:none}
 .mp-imp .btn{border:0;cursor:pointer;font:700 16px Texto,sans-serif;margin:0}
-.mp-imp{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.mp-imp{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}.mp-imp b{font-family:Titular;font-weight:400;font-size:24px}
 .mp-nota{font-size:14px;color:#3d4a50;margin-top:10px}
-@media(max-width:700px){.mp-eti{font-size:19px;stroke-width:4px}.mp-prov .mp-eti{font-size:14px}}
-@media(max-width:600px){.mp-barra .mp-txt{font-size:21px}.mp-grupo button{font-size:14px;padding:6px 10px}}
+@media(max-width:700px){.mp-barra{top:0}.mp-barra .mp-txt{font-size:21px}.mp-barra .mp-txt small{font-size:15px}.mp-barra .mp-pts{font-size:14px;max-width:96px}.mp-ctrl{gap:8px}.mp-grupo{flex-wrap:wrap;border-radius:18px}.mp-grupo button{font-size:14px;padding:9px 7px;flex:1 0 auto}.mp-fila b{min-width:100%;font-size:22px;margin-bottom:-4px}.mp-barra{min-height:112px}.mp-bot{position:static;display:flex;justify-content:flex-end;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.pista,.pista *{animation-duration:.01s!important;fill:#f2c230}}
 @media print{
- .mp-oculto{display:none!important}
+ .mp-oculto,.mp-barra,.mp-bot,.mp-ley{display:none!important}
  body,main{margin:0!important;padding:0!important;background:#fff!important}
  body::before,body::after{display:none!important}
- .mp-caja{width:100%;box-shadow:none;background:#fff;border-radius:0}
- .mp-caja svg{height:185mm;width:auto;margin:0 auto}
- .mp-r{fill:#fff!important;stroke:none}
- .mp-prov .mp-lin{stroke-width:.7}
- .mp-veci{fill:#f2f2f2;stroke:#999}
- .mp-lin{stroke:#000}
- .mp-eti{fill:#000}
+ .mp-cab{display:flex;gap:8mm;align-items:baseline;font:400 12pt Texto,sans-serif;height:9mm}.mp-cab b{font:400 17pt Titular;margin-left:auto}.mp-cab i{display:inline-block;width:72mm;border-bottom:.3mm solid #000}.mp-cab i.c{width:28mm}
+ .mp-cuerpo{display:flex;gap:6mm}
+ .mp-caja{height:auto!important;overflow:visible!important;box-shadow:none;background:#fff;border-radius:0;flex:none;margin:0 auto}
+ .mp-caja svg{height:176mm!important;width:auto!important;margin:0 auto}
+ .mp-r{fill:#fff!important;stroke:none!important}.mp-eu .mp-r{stroke:#000!important;stroke-width:.8}.mp-eu .mp-r.mp-ue{fill:#d9d9d9!important}
+ .mp-pr .mp-lin{stroke-width:.7}.mp-lin{stroke:#000}
+ .mp-veci{fill:#f2f2f2;stroke:#999}.mp-tierra,.mp-rel .mp-tierra{fill:#fff;stroke:#555;stroke-width:.9}.mp-lim{stroke:#c4c4c4;stroke-width:.5}.mp-lago{fill:#ddd}
+ .mp-rio,.mp-rio.sel{stroke:#000;stroke-width:1.9}.mp-afl{stroke-width:1.1}
+ .mp-zz,.mp-zv,.mp-euf .mp-zv{fill:#f1f1f1;stroke:#777;stroke-width:.8;stroke-dasharray:3 3}
+ .mp-area{fill:none}.mp-m1{fill:#fff;stroke:#000;stroke-width:.7}.mp-m2{fill:#bbb}.mp-m3{fill:#fff}.mp-pico{fill:#000}
+ .mp-cap{fill:#000}.mp-eti,.mp-agua{fill:#000}.mp-mar{fill:#444;stroke:#fff}
+ [data-imp=nom] .mp-eti:not(.no),[data-imp=nom] .mp-mar{visibility:visible}[data-imp=mudo] .mp-eti,[data-imp=num] .mp-eti,[data-imp=mudo] .mp-mar,[data-imp=num] .mp-mar{visibility:hidden!important}
+ [data-imp=num] .mp-nums{display:block}.mp-nums circle{fill:#fff;stroke:#000;stroke-width:1}.mp-nums text{font:700 11.5px Texto,sans-serif;text-anchor:middle}
+ [data-imp=num] .mp-lista{display:flex;flex-direction:column;justify-content:space-between;flex:1;font:700 11pt Texto,sans-serif}
+ .mp-lista span{display:flex;gap:2mm;align-items:flex-end;height:7.2mm}.mp-lista span::after{content:"";flex:1;border-bottom:.25mm solid #000;margin-bottom:.8mm}
+ [data-imp=num].mp-larga .mp-cuerpo{display:block}[data-imp=num].mp-larga .mp-lista{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;grid-template-rows:repeat(var(--n),auto);gap:1mm 10mm;break-before:page;padding-top:6mm}.mp-larga .mp-lista span{height:9mm}
  @page{size:A4 landscape;margin:10mm}
-}</style></head><body class="sec-sociales"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../">Inicio</a><a href="../../lengua/">Lengua</a><a href="../../matematicas/">Matemáticas</a><a href="../../naturales/">Naturales</a><a href="../../sociales/" aria-current="page">Sociales</a><a href="../../plastica/">Plástica</a><a href="../../aula/">Aula</a><a href="../../fuentes/">Fuentes</a><a class="lupa" href="../../recursos/?buscar" aria-label="Buscar en todos los recursos" title="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></g></svg></a></nav><nav class="subnav" aria-label="Sociales"><a href="../../sociales/">Portada</a><a href="../../sociales/mapas/" aria-current="page">Mapas</a></nav><main id="contenido"><p class="migas"><a href="../../">Cole</a><span>›</span><a href="../../sociales/">Sociales</a><span>›</span>Mapas</p><section class="top"><div><h1 aria-label="Mapas"><span aria-hidden="true"><span style="color:#a4492f">M</span><span style="color:#a97b12">a</span><span style="color:#4e7f48">p</span><span style="color:#2f6a96">a</span><span style="color:#a4492f">s</span></span></h1><div class="curso">España por comunidades y provincias</div></div></section>
-<p>Mapa interactivo de España por comunidades autónomas y provincias. Para la pizarra digital, el ordenador o el teléfono.</p>
-<div class="mp-ctrl" role="group" aria-label="Opciones del mapa">
- <div class="mp-grupo" id="mp-nivel"><button aria-pressed="true" data-v="ca">Comunidades</button><button aria-pressed="false" data-v="pr">Provincias</button></div>
- <div class="mp-grupo" id="mp-modo"><button aria-pressed="true" data-v="ver">Explorar</button><button aria-pressed="false" data-v="jugar">¿Dónde está?</button></div>
- <div class="mp-grupo" id="mp-nom"><button aria-pressed="true" data-v="si">Con nombres</button><button aria-pressed="false" data-v="no">Mudo</button></div>
+}</style></head><body class="sec-sociales"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../">Inicio</a><a href="../../lengua/">Lengua</a><a href="../../matematicas/">Matemáticas</a><a href="../../naturales/">Naturales</a><a href="../../sociales/" aria-current="page">Sociales</a><a href="../../plastica/">Plástica</a><a href="../../aula/">Aula</a><a href="../../fuentes/">Fuentes</a><a class="lupa" href="../../recursos/?buscar" aria-label="Buscar en todos los recursos" title="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></g></svg></a></nav><nav class="subnav" aria-label="Sociales"><a href="../../sociales/">Portada</a><a href="../../sociales/mapas/" aria-current="page">Mapas</a></nav><main id="contenido"><p class="migas"><a href="../../">Cole</a><span>›</span><a href="../../sociales/">Sociales</a><span>›</span>Mapas</p><section class="top"><div><h1 aria-label="Mapas"><span aria-hidden="true"><span style="color:#a4492f">M</span><span style="color:#a97b12">a</span><span style="color:#4e7f48">p</span><span style="color:#2f6a96">a</span><span style="color:#a4492f">s</span></span></h1><div class="curso">España y Europa</div></div></section>
+<p>Mapas interactivos de España y de Europa. Para la pizarra digital, el ordenador o el teléfono, y para imprimir en blanco y negro.</p>
+<div class="mp-mapas" id="mp-mapas" role="group" aria-label="Elige el mapa">
+ <div class="mp-fila"><b>España</b><div class="mp-grupo"><button type="button" aria-pressed="true" data-m="ca">Comunidades</button><button type="button" aria-pressed="false" data-m="pr">Provincias</button><button type="button" aria-pressed="false" data-m="rios">Ríos</button><button type="button" aria-pressed="false" data-m="rel">Relieve</button></div></div>
+ <div class="mp-fila"><b>Europa</b><div class="mp-grupo"><button type="button" aria-pressed="false" data-m="eu">Países</button><button type="button" aria-pressed="false" data-m="euf">Ríos y montañas</button></div></div>
 </div>
-<div class="mp-barra" aria-live="polite"><button class="mp-voz" id="mp-voz" title="Escuchar" aria-label="Escuchar">🔊</button><div class="mp-txt" id="mp-txt">Toca una comunidad para ver su nombre.</div><div class="mp-pts" id="mp-pts"></div></div>
-<div class="mp-caja" id="mp-caja"><svg id="mp-svg" viewBox="0 0 1000 880" role="group" aria-label="Mapa de España"></svg></div>
-<div class="mp-imp"><button class="btn" id="mp-imp-mudo">Imprimir mapa mudo</button><button class="btn" id="mp-imp-nom">Imprimir con nombres</button></div>
+<div class="mp-ctrl" role="group" aria-label="Opciones del mapa">
+ <div class="mp-grupo" id="mp-opc"><button type="button" aria-pressed="true" data-v="n">Comunidades</button><button type="button" aria-pressed="false" data-v="c">Capitales</button></div>
+ <div class="mp-grupo" id="mp-modo"><button type="button" aria-pressed="true" data-v="ver">Explorar</button><button type="button" aria-pressed="false" data-v="jugar">¿Dónde está?</button></div>
+ <div class="mp-grupo" id="mp-nom"><button type="button" aria-pressed="true" data-v="si">Con nombres</button><button type="button" aria-pressed="false" data-v="no">Mudo</button></div>
+</div>
+<div class="mp-marco" id="mp-marco">
+<div class="mp-cab"><span>Nombre: <i></i></span><span>Fecha: <i class="c"></i></span><b id="mp-titulo">Comunidades autónomas de España</b></div>
+<div class="mp-barra" aria-live="polite"><button type="button" class="mp-voz" id="mp-voz" title="Escuchar" aria-label="Escuchar">🔊</button><div class="mp-txt" id="mp-txt">Toca una comunidad para ver su nombre.</div><div class="mp-pts" id="mp-pts"></div></div>
+<div class="mp-cuerpo"><div class="mp-caja" id="mp-caja"><svg id="mp-svg" viewBox="0 0 1000 880" role="group" aria-label="Mapa de España"></svg></div>
+<div class="mp-bot"><button type="button" id="mp-mas" title="Ampliar" aria-label="Ampliar">+</button><button type="button" id="mp-menos" title="Reducir" aria-label="Reducir" disabled>−</button><button type="button" id="mp-full" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div>
+<div class="mp-lista" id="mp-lista"></div></div>
+</div>
+<div class="mp-ley" id="mp-ley" hidden></div>
+<div class="mp-imp"><b>Imprimir</b><button type="button" class="btn" id="mp-imp-mudo">Mudo</button><button type="button" class="btn" id="mp-imp-num">Con números, para completar</button><button type="button" class="btn" id="mp-imp-nom">Con nombres</button></div>
 <h2>Ideas para usarlo</h2>
 <ul>
-<li><b>Explorar:</b> el alumno toca una comunidad o provincia y escucha su nombre.</li>
-<li><b>¿Dónde está?:</b> el mapa pide un lugar y hay que encontrarlo. Al segundo fallo, el lugar parpadea para ayudar. Con «Mudo» es más difícil.</li>
-<li><b>En papel:</b> el mapa se imprime en blanco y negro, mudo para completar o con nombres para colorear y estudiar.</li>
+<li><b>Explorar:</b> se toca un lugar y sale su nombre, con un dato para recordarlo. Se puede escuchar.</li>
+<li><b>Mudo:</b> los nombres se esconden y van apareciendo al tocar cada lugar. Sirve para preguntar a toda la clase.</li>
+<li><b>¿Dónde está?:</b> el mapa pide un lugar y hay que encontrarlo. Al segundo fallo, el lugar parpadea para ayudar, y vuelve a salir al final.</li>
+<li><b>En papel:</b> mudo, con números para escribir los nombres al lado, o con los nombres para colorear y estudiar.</li>
 </ul>
-<p class="mp-nota">Mapa elaborado a partir de los datos de Natural Earth (dominio público). Las Islas Canarias se muestran en un recuadro y en otra posición, como es habitual en los mapas de España.</p>
+<p class="mp-nota">Mapas elaborados a partir de los datos de Natural Earth (dominio público); los ríos cortos y el relieve están dibujados de forma sencilla, para reconocerlos. Las Islas Canarias se muestran en un recuadro y en otra posición, como es habitual en los mapas de España; en ellas no hay ríos, sino barrancos que llevan agua cuando llueve. En el mapa de Europa salen los países que reconoce España.</p>
 <p class="otros"><a href="../">← Sociales</a> · <a href="../../">Inicio</a></p>
 <script>
 (function(){
-const ETI_CA={"Galicia": [105, 128], "Principado de Asturias": [245, 52], "Cantabria": [372, 78], "País Vasco": [466, 82], "Navarra": [530, 128], "La Rioja": [470, 148], "Aragón": [588, 240], "Cataluña": [760, 200], "Castilla y León": [330, 175], "Comunidad de Madrid": [385, 318], "Castilla-La Mancha": [452, 375], "Comunidad Valenciana": [600, 405], "Extremadura": [228, 405], "Andalucía": [335, 580], "Región de Murcia": [535, 525], "Illes Balears": [830, 425], "Canarias": [175, 846], "Ceuta": [282, 708], "Melilla": [440, 762]},ETI_PR={"Bizkaia": [446, 60], "Gipuzkoa": [490, 74], "Álava": [456, 104], "Illes Balears": [830, 385], "Santa Cruz de Tenerife": [112, 800], "Las Palmas": [262, 792], "Ceuta": [282, 708], "Melilla": [440, 762], "Castellón": [612, 324], "Madrid": [388, 300]};
+"use strict";
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
+const svg=$("mp-svg"),caja=$("mp-caja"),marco=$("mp-marco"),txt=$("mp-txt"),pts=$("mp-pts"),ley=$("mp-ley");
+const K={"num":{"Ceuta":[281,697],"Melilla":[440,748],"Navarra":[521,110],"Gipuzkoa":[485,74],"Huesca":[632,156],"Lleida":[712,161],"Girona":[821,171],"Badajoz":[214,467],"Cádiz":[246,636],"Ourense":[121,157],"Cáceres":[227,365],"Salamanca":[217,270],"Zamora":[249,191],"Pontevedra":[72,122],"Huelva":[175,548],"Barcelona":[758,208],"Tarragona":[672,253],"Castellón":[638,306],"Valencia":[586,410],"Alicante":[586,473],"Murcia":[536,522],"Almería":[486,583],"Granada":[404,591],"Málaga":[323,612],"Sevilla":[252,570],"A Coruña":[67,83],"Lugo":[144,94],"Asturias":[248,58],"Cantabria":[360,70],"Bizkaia":[453,67],"Santa Cruz de Tenerife":[109,804],"Las Palmas":[261,796],"Illes Balears":[834,380],"Zaragoza":[564,207],"La Rioja":[450,143],"Álava":[462,104],"Albacete":[500,447],"Teruel":[571,294],"Cuenca":[487,352],"Toledo":[346,354],"León":[232,120],"Soria":[466,204],"Burgos":[393,137],"Ávila":[315,293],"Palencia":[332,153],"Ciudad Real":[357,441],"Córdoba":[310,504],"Guadalajara":[444,272],"Jaén":[392,516],"Madrid":[384,300],"Segovia":[362,241],"Valladolid":[314,211]},"numca":{"Comunidad Valenciana":[582,386],"Illes Balears":[834,380],"Castilla y León":[317,188],"Extremadura":[238,415],"Principado de Asturias":[248,58],"Galicia":[115,108],"La Rioja":[450,143],"País Vasco":[463,80],"Región de Murcia":[536,522],"Navarra":[521,110],"Melilla":[440,748],"Cataluña":[728,188],"Andalucía":[322,554],"Canarias":[109,804],"Castilla-La Mancha":[463,400],"Aragón":[589,220],"Ceuta":[281,697],"Cantabria":[360,70],"Comunidad de Madrid":[384,300]},"etca":{"Galicia":[105,128],"Principado de Asturias":[245,52],"Cantabria":[372,78],"País Vasco":[466,82],"Navarra":[530,128],"La Rioja":[470,148],"Aragón":[588,240],"Cataluña":[760,200],"Castilla y León":[330,175],"Comunidad de Madrid":[385,318],"Castilla-La Mancha":[452,375],"Comunidad Valenciana":[600,405],"Extremadura":[228,405],"Andalucía":[335,580],"Región de Murcia":[535,525],"Illes Balears":[830,425],"Canarias":[175,846],"Ceuta":[315,706],"Melilla":[440,776]},"etpr":{"Bizkaia":[446,60],"Gipuzkoa":[490,74],"Álava":[456,104],"Illes Balears":[830,385],"Santa Cruz de Tenerife":[112,832],"Las Palmas":[262,792],"Ceuta":[315,706],"Melilla":[440,776],"Castellón":[612,324],"Madrid":[388,300]},"etri":{"Miño":[102,112],"Duero":[410,192],"Tajo":[300,377],"Guadiana":[178,431],"Guadalquivir":[288,508],"Ebro":[510,174],"Júcar":[466,392],"Turia":[588,362],"Mijares":[642,331],"Segura":[520,474],"Llobregat":[720,214],"Ter":[818,160],"Guadalhorce":[268,612],"Eo":[147,62],"Navia":[207,79],"Nalón":[268,50],"Sella":[324,62],"Nervión":[404,75],"Bidasoa":[484,62],"Tinto":[223,566],"Odiel":[158,546],"Sil":[186,151],"Esla":[249,152],"Pisuerga":[383,140],"Tormes":[245,262],"Adaja":[341,246],"Jarama":[382,262],"Manzanares":[340,286],"Henares":[480,262],"Alberche":[374,331],"Tiétar":[294,346],"Alagón":[195,330],"Zújar":[319,462],"Genil":[386,602],"Guadiana Menor":[470,568],"Aragón":[560,109],"Gállego":[607,172],"Cinca":[669,160],"Segre":[717,187],"Jalón":[524,247],"Cabriel":[513,379]},"capca":{"Galicia":{"n":"Santiago de Compostela","p":[[71.2,95.7]]},"Principado de Asturias":{"n":"Oviedo","p":[[248.5,54.4]]},"Cantabria":{"n":"Santander","p":[[382.9,46.7]]},"País Vasco":{"n":"Vitoria-Gasteiz","p":[[458.0,98.3]]},"Navarra":{"n":"Pamplona","p":[[525.8,100.9]]},"La Rioja":{"n":"Logroño","p":[[472.5,131.8]]},"Aragón":{"n":"Zaragoza","p":[[575.2,201.5]]},"Cataluña":{"n":"Barcelona","p":[[776.2,223.9]]},"Castilla y León":{"n":"Valladolid","p":[[322.9,201.5]]},"Comunidad de Madrid":{"n":"Madrid","p":[[390.1,307.3]]},"Castilla-La Mancha":{"n":"Toledo","p":[[369.0,355.4]]},"Comunidad Valenciana":{"n":"Valencia","p":[[608.8,389.0]]},"Extremadura":{"n":"Mérida","p":[[216.2,436.3]]},"Andalucía":{"n":"Sevilla","p":[[239.9,567.9]]},"Región de Murcia":{"n":"Murcia","p":[[559.4,516.3]]},"Illes Balears":{"n":"Palma","p":[[808.4,379.5]]},"Canarias":{"n":"Las Palmas de Gran Canaria y Santa Cruz de Tenerife","p":[[129.5,788.4],[178.6,811.9]]}},"cappr":{"Navarra":{"n":"Pamplona","p":[[525.8,100.9]]},"Gipuzkoa":{"n":"San Sebastián","p":[[503.4,58.7]]},"Huesca":{"n":"Huesca","p":[[606.8,159.4]]},"Lleida":{"n":"Lleida","p":[[674.7,204.1]]},"Girona":{"n":"Girona","p":[[819.6,173.1]]},"Badajoz":{"n":"Badajoz","p":[[174.7,439.7]]},"Cádiz":{"n":"Cádiz","p":[[221.5,642.7]]},"Ourense":{"n":"Ourense","p":[[116.0,142.2]]},"Cáceres":{"n":"Cáceres","p":[[214.2,388.1]]},"Salamanca":{"n":"Salamanca","p":[[261.0,260.0]]},"Zamora":{"n":"Zamora","p":[[255.0,214.4]]},"Pontevedra":{"n":"Pontevedra","p":[[64.7,134.4]]},"Huelva":{"n":"Huelva","p":[[176.7,578.2]]},"Barcelona":{"n":"Barcelona","p":[[776.2,223.9]]},"Tarragona":{"n":"Tarragona","p":[[715.5,246.2]]},"Castellón":{"n":"Castellón de la Plana","p":[[630.6,344.3]]},"Valencia":{"n":"Valencia","p":[[608.8,389.0]]},"Alicante":{"n":"Alicante","p":[[601.6,484.4]]},"Murcia":{"n":"Murcia","p":[[559.4,516.3]]},"Almería":{"n":"Almería","p":[[471.8,614.3]]},"Granada":{"n":"Granada","p":[[396.7,585.9]]},"Málaga":{"n":"Málaga","p":[[342.0,624.6]]},"Sevilla":{"n":"Sevilla","p":[[239.9,567.9]]},"A Coruña":{"n":"A Coruña","p":[[79.8,54.4]]},"Lugo":{"n":"Lugo","p":[[135.8,84.5]]},"Asturias":{"n":"Oviedo","p":[[248.5,54.4]]},"Cantabria":{"n":"Santander","p":[[382.9,46.7]]},"Bizkaia":{"n":"Bilbao","p":[[440.8,63.0]]},"Santa Cruz de Tenerife":{"n":"Santa Cruz de Tenerife","p":[[129.5,788.4]]},"Las Palmas":{"n":"Las Palmas de Gran Canaria","p":[[178.6,811.9]]},"Illes Balears":{"n":"Palma","p":[[808.4,379.5]]},"Zaragoza":{"n":"Zaragoza","p":[[575.2,201.5]]},"La Rioja":{"n":"Logroño","p":[[472.5,131.8]]},"Álava":{"n":"Vitoria-Gasteiz","p":[[458.0,98.3]]},"Albacete":{"n":"Albacete","p":[[511.3,430.3]]},"Teruel":{"n":"Teruel","p":[[560.7,314.2]]},"Cuenca":{"n":"Cuenca","p":[[493.5,337.4]]},"Toledo":{"n":"Toledo","p":[[369.0,355.4]]},"León":{"n":"León","p":[[266.9,119.8]]},"Soria":{"n":"Soria","p":[[471.1,192.0]]},"Burgos":{"n":"Burgos","p":[[390.1,142.2]]},"Ávila":{"n":"Ávila","p":[[324.2,286.6]]},"Palencia":{"n":"Palencia","p":[[335.4,170.5]]},"Ciudad Real":{"n":"Ciudad Real","p":[[375.0,430.3]]},"Córdoba":{"n":"Córdoba","p":[[319.0,525.7]]},"Guadalajara":{"n":"Guadalajara","p":[[425.7,289.2]]},"Jaén":{"n":"Jaén","p":[[384.2,535.2]]},"Madrid":{"n":"Madrid","p":[[390.1,307.3]]},"Segovia":{"n":"Segovia","p":[[362.4,261.7]]},"Valladolid":{"n":"Valladolid","p":[[322.9,201.5]]}},"txtca":{"Galicia":"Capital: Santiago de Compostela.","Principado de Asturias":"Capital: Oviedo.","Cantabria":"Capital: Santander.","País Vasco":"Su gobierno está en Vitoria-Gasteiz.","Navarra":"Capital: Pamplona.","La Rioja":"Capital: Logroño.","Aragón":"Capital: Zaragoza.","Cataluña":"Capital: Barcelona.","Castilla y León":"Su gobierno está en Valladolid.","Comunidad de Madrid":"Capital: Madrid.","Castilla-La Mancha":"Capital: Toledo.","Comunidad Valenciana":"Capital: Valencia.","Extremadura":"Capital: Mérida.","Andalucía":"Capital: Sevilla.","Región de Murcia":"Capital: Murcia.","Illes Balears":"Capital: Palma.","Canarias":"La capital es compartida: Las Palmas de Gran Canaria y Santa Cruz de Tenerife."},"txteu":{"Ciudad del Vaticano":"Es el país más pequeño del mundo. Está dentro de Roma, la capital de Italia.","Mónaco":"Es una ciudad que es también un país. No está en la Unión Europea.","Reino Unido":"Capital: Londres. Salió de la Unión Europea en 2020.","Rusia":"Capital: Moscú. Es el país más grande del mundo: una parte está en Europa y otra, en Asia. No está en la Unión Europea.","Turquía":"Capital: Ankara. Una parte pequeña está en Europa y el resto, en Asia. No está en la Unión Europea.","España":"Capital: Madrid. Está en la Unión Europea desde 1986.","Portugal":"Capital: Lisboa. Está en la Unión Europea desde 1986.","Croacia":"Capital: Zagreb. Fue el último país en entrar en la Unión Europea, en 2013.","Bélgica":"Capital: Bruselas, donde están las principales instituciones de la Unión Europea."},"hash":{"ca":"comunidades","pr":"provincias","rios":"rios","rel":"relieve","eu":"europa","euf":"europafisica"},"hopc":{"cac":"capitales","prc":"capitales","rios2":"afluentes","euc":"capitales","euu":"ue","eufr":"solorios","eufm":"solomontes"}};
 const COL={"Galicia":"#9fd8c0","Principado de Asturias":"#b7b5ea","Cantabria":"#f3c7a0","País Vasco":"#f1e19c","Navarra":"#e9c0dc",
  "La Rioja":"#a9d5ef","Aragón":"#d8e6a2","Cataluña":"#f5b9b0","Castilla y León":"#c9e4f5","Comunidad de Madrid":"#f6a8c4",
  "Castilla-La Mancha":"#f7dca2","Comunidad Valenciana":"#b5e3b0","Extremadura":"#d8c5ef","Andalucía":"#bfe5a9",
  "Región de Murcia":"#f6c48f","Illes Balears":"#a9e0e3","Canarias":"#f4d38a","Ceuta":"#e9b0b0","Melilla":"#e9b0b0"};
-const NS="http://www.w3.org/2000/svg",svg=document.getElementById("mp-svg"),txt=document.getElementById("mp-txt"),pts=document.getElementById("mp-pts");
-let D,nivel="ca",modo="ver",reto=null,cola=[],aciertos=0,hechas=0,fallos=0,ultimo="";
-const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const COEU=["#9fd8c0","#b7b5ea","#f3c7a0","#f1e19c","#e9c0dc","#a9d5ef","#d8e6a2","#f5b9b0"];
+const VER={"cantábrica":"can","atlántica":"atl","mediterránea":"med"};
+const MAPAS={
+ ca:{t:"Comunidades autónomas de España",w:["espana"],h:880,f:13,opc:[["n","Comunidades"],["c","Capitales"]],toca:{n:"Toca una comunidad para ver su nombre.",c:"Toca una comunidad para ver su capital."},cen:[.37,.36],pinta:politicoES},
+ pr:{t:"Provincias de España",w:["espana"],h:880,f:11,opc:[["n","Provincias"],["c","Capitales"]],toca:{n:"Toca una provincia para ver su nombre.",c:"Toca una provincia para ver su capital."},cen:[.37,.36],pinta:politicoES},
+ rios:{t:"Ríos de España",w:["espana","rios"],h:880,f:14,opc:[["1","Principales"],["2","Con afluentes"]],toca:"Toca un río para ver su nombre.",cen:[.37,.34],pinta:riosES},
+ rel:{t:"Relieve de España",w:["espana","relieve"],h:880,f:13,toca:"Toca una montaña, una llanura o una cumbre.",cen:[.37,.34],pinta:relieveES},
+ eu:{t:"Países de Europa",w:["europa"],f:12.5,opc:[["n","Países"],["c","Capitales"],["u","Unión Europea"]],toca:{n:"Toca un país para ver su nombre.",c:"Toca un país para ver su capital.",u:"Toca un país para saber si está en la Unión Europea."},cen:[.44,.6],pinta:politicoEU},
+ euf:{t:"Ríos y montañas de Europa",w:["eufis"],f:12,opc:[["t","Todo"],["r","Ríos"],["m","Montañas"]],toca:{t:"Toca un río, una montaña o una llanura.",r:"Toca un río para ver su nombre.",m:"Toca una montaña, una llanura o una cumbre."},cen:[.34,.6],pinta:fisicoEU}};
+let m="ca",o="n",modo="ver",mudo=false,datos=null,L=[],H=880,Z=1,k=1,reto=null,cola=[],aciertos=0,hechas=0,fallos=0,repaso=new Set(),ultimo="",turno=0;
+const ficheros={};
+const carga=f=>ficheros[f]||(ficheros[f]=fetch(f+".json").then(r=>{if(!r.ok)throw new Error(f);return r.json()}));
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const c in a)e.setAttribute(c,a[c]);if(p)p.appendChild(e);return e};
 function hablar(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-ES";speechSynthesis.speak(u)}catch(e){}}
-document.getElementById("mp-voz").onclick=()=>hablar(ultimo||txt.textContent);
+$("mp-voz").onclick=()=>hablar(ultimo||txt.textContent);
+
+/* ---------- dibujo ---------- */
+// cada lugar: n nombre · e rótulo · x explicación · xy sitio del rótulo · pt punto (cumbres, capitales, países muy pequeños) · li línea (ríos) · p prioridad del rótulo · j si entra en el juego
+function lugar(n,d,els,clase){els.forEach(e=>{e.dataset.n=n});const e=els[0];if(!d.mudo){e.setAttribute("tabindex","0");e.setAttribute("role","button");e.setAttribute("aria-label",d.e&&d.e!=n?n+": "+d.e:n)}
+ L.push(Object.assign({n,els,cl:clase||"",p:5,j:true},d));return e}
+function rect(){el("rect",{x:6,y:712,width:300,height:150,rx:8,class:"mp-recu"},svg)}
+function mares(M){const g=el("g",{class:"mp-mares"},svg);for(const [n,x,y] of M){const t=el("text",{x,y,class:"mp-mar"},g);n.split("|").forEach((s,i)=>{const q=el("tspan",{x,dy:i?"1.15em":0},t);q.textContent=s})}}
+const MARES_ES=[["MAR CANTÁBRICO",395,22],["OCÉANO|ATLÁNTICO",62,640],["MAR|MEDITERRÁNEO",735,545]];
+function politicoES(D){
+ el("path",{d:D.vecinos,class:"mp-veci"},svg);rect();mares(MARES_ES);
+ const g=el("g",{},svg),ca=m=="ca",R={},cap=o=="c";
+ for(const p of D.provincias){const n=ca?p.ca:p.n;(R[n]=R[n]||{d:"",ca:p.ca,c:p.c,k:0});R[n].d+=p.d;R[n].k++}
+ for(const n in R){const r=R[n],C=(ca?K.capca:K.cappr)[n],peq=n=="Ceuta"||n=="Melilla";
+  const e=el("path",{d:r.d,class:"mp-r",style:"fill:"+COL[r.ca]+(ca?";stroke:"+COL[r.ca]:"")},g);
+  const x=peq?"Ciudad autónoma, en la costa del norte de África.":ca?K.txtca[n]+(r.k>1?" Tiene "+r.k+" provincias.":" Tiene una sola provincia."):r.ca+". Capital: "+C.n+".";
+  const d={x,num:peq?null:(ca?K.numca:K.num)[n],xy:(ca?K.etca:K.etpr)[n]||r.c,p:peq?6:ca?1:2,tiny:peq?({Ceuta:[282,700],Melilla:[440,752]})[n]:null};
+  if(cap){if(peq)d.j=false,d.e="",d.xy=null;else{d.e=C.n;d.pt=C.p[0];d.pts=C.p;d.cap=true;d.p=2;d.xy=C.p[1]?[166,848]:null}}
+  lugar(n,d,[e]);
+ }
+ const gl=el("g",{},svg);
+ if(ca)for(const c of D.comunidades)el("path",{d:c.o,class:"mp-lin"},gl);else for(const p of D.provincias)el("path",{d:p.d,class:"mp-lin"},gl);
+}
+function suelo(D){el("path",{d:D.vecinos,class:"mp-veci"},svg);el("path",{d:D.provincias.map(p=>p.d).join(""),class:"mp-tierra"},svg);const g=el("g",{},svg);for(const c of D.comunidades)el("path",{d:c.o,class:"mp-lim"},g);rect()}
+function riosES(D,R){
+ suelo(D);mares(MARES_ES);const g=el("g",{},svg);
+ for(const r of R.slice().sort((a,b)=>b.p-a.p)){if(r.p==2&&o!="2")continue;
+  const e=el("path",{d:r.d,class:"mp-rio mp-"+VER[r.v]+(r.p==2?" mp-afl":"")},g);
+  lugar(r.n,{x:(r.p==2?"Afluente del "+r.de+". ":"Vertiente "+r.v+". ")+r.t,q:"Toca el río",xy:K.etri[r.n]||r.c,li:e,p:r.p==1?1:4},[e],"mp-agua"+(r.p==2?" mp-ch":""));}
+ leyenda([["can","Vertiente cantábrica"],["atl","Vertiente atlántica"],["med","Vertiente mediterránea"]].map(([c,t])=>`<span><i class="mp-l-${c}"></i>${t}</span>`));
+}
+function sierra(g,x,cl){const G=el("g",{class:"mp-mon"},g);el("path",{d:x.d,class:"mp-area"},G);for(const t of x.g){el("path",{d:t[0],class:"mp-m1"},G);el("path",{d:t[1],class:"mp-m2"},G);if(t[2])el("path",{d:t[2],class:"mp-m3"},G)}return G}
+const cimas=x=>{const n=x.g.length,q=x.g.map(t=>t[1].match(/-?[\d.]+/g).slice(0,2).map(Number)).sort((a,b)=>a[0]-b[0]);return[.5,.35,.65,.2,.8].map(f=>q[Math.floor(f*(n-1))]).map(([a,b])=>[a,b+6])};
+function pico(g,p){const [x,y]=p.c;return el("path",{d:`M${x} ${y-8}L${x+7} ${y+5}H${x-7}Z`,class:"mp-pico"},g)}
+function relieveES(D,R){
+ suelo(D);mares(MARES_ES);const g=el("g",{},svg);
+ for(const z of R.z){const e=el("path",{d:z.d,class:"mp-zona mp-z"+z.k},g);lugar(z.n,{x:z.t,xy:z.c,p:1},[e])}
+ for(const x of R.m)lugar(x.n,{x:x.t,xy:x.c,p:2,sierra:cimas(x)},[sierra(g,x)]);
+ for(const p of R.p){const e=pico(g,p);lugar(p.n,{x:p.t,q:"Toca la cumbre",pt:p.c,p:3},[e],"mp-ch")}
+ leyenda(LEYR);
+}
+const LEYR=['<span><i class="mp-l-mon"></i>Montañas</span>','<span><i class="mp-l-mes"></i>Meseta</span>','<span><i class="mp-l-dep"></i>Llanuras y depresiones</span>','<span><i class="mp-l-pic"></i>Cumbres</span>'];
+function politicoEU(D){
+ el("path",{d:D.vec,class:"mp-veci"},svg);mares(D.mar);const g=el("g",{},svg),gm=el("g",{},svg);
+ for(const p of D.p){const ue=o=="u",cap=o=="c",peq=p.a<135;
+  const e=el("path",{d:p.d,class:"mp-r"+(ue?(p.ue?" mp-ue":" mp-noue"):""),style:ue?"":"fill:"+COEU[p.k]},g),els=[e];
+  if(peq)els.push(el("circle",{cx:p.c[0],cy:p.c[1],r:4.5,class:"mp-r mp-mini"+(ue?(p.ue?" mp-ue":" mp-noue"):""),style:ue?"":"fill:"+COEU[p.k]},gm));
+  const d={x:K.txteu[p.n]||("Capital: "+p.cap+". "+(p.ue?"Está en la Unión Europea.":"No está en la Unión Europea.")),num:peq?null:p.i,xy:p.e,p:p.a>9000?1:p.a>2500?2:p.a>600?3:p.a>135?4:6,tiny:peq?p.c:null};
+  if(peq)d.pt=p.c,d.xy=null;
+  if(cap){d.pt=p.c;d.cap=true;d.xy=null;if(p.n==p.cap&&p.a<1)d.j=false;d.e=p.cap}
+  if(ue)d.j=!!p.ue;
+  lugar(p.n,d,els,peq||p.a<700?"mp-ch":"");}
+ if(o=="u")leyenda(['<span><i class="mp-l-ue"></i>Países de la Unión Europea: 27</span>','<span><i class="mp-l-no"></i>Otros países</span>']);
+}
+function fisicoEU(D){
+ el("path",{d:D.tierra,class:"mp-tierra"},svg);const gz=el("g",{},svg);
+ if(o!="r")for(const z of D.z){const e=el("path",{d:z.d,class:"mp-zona mp-zv"},gz);lugar(z.n,{x:z.t,xy:z.c,p:1},[e])}
+ el("path",{d:D.lagos,class:"mp-lago"},svg);mares(D.mar);const gr=el("g",{},svg),gm=el("g",{},svg);
+ for(const r of D.r){const e=el("path",{d:r.d,class:"mp-rio mp-atl"+(o=="m"?" mp-fondo":"")},gr);if(o!="m")lugar(r.n,{x:r.t,q:"Toca el río",xy:r.c,li:e,p:2},[e],"mp-agua")}
+ if(o!="r"){for(const x of D.m)lugar(x.n,{x:x.t,xy:x.c,p:1,sierra:cimas(x)},[sierra(gm,x)]);
+  for(const p of D.p){const e=pico(gm,p);lugar(p.n,{x:p.t,q:p.h?"Toca la cumbre":"Toca el volcán",pt:p.c,p:3},[e],"mp-ch")}
+  leyenda([LEYR[0],LEYR[2],LEYR[3]]);}
+}
+function leyenda(h){ley.innerHTML=h.join("");ley.hidden=false}
+function rotulo(g,x){
+ const n=x.e===undefined?x.n:x.e;if(!n)return null;const t=el("text",{class:"mp-eti "+x.cl},g),w=n.split(" ");
+ const F=x.xy&&n.length>13&&w.length>1&&!/mp-agua/.test(x.cl)?(()=>{let i=1,b=1e9;for(let j=1;j<w.length;j++){const d=Math.abs(w.slice(0,j).join(" ").length-w.slice(j).join(" ").length);if(d<b&&!/^(de|del|y|la|e)$/i.test(w[j-1]))b=d,i=j}return[w.slice(0,i).join(" "),w.slice(i).join(" ")]})():[n];
+ F.forEach((s,i)=>{const q=el("tspan",{},t);q.textContent=s;if(i)q.setAttribute("dy","1.05em")});x.F=F.length;return t}
 function dibujar(){
- svg.innerHTML="";svg.classList.toggle("mp-prov",nivel=="pr");
- svg.appendChild(el("path",{d:D.vecinos,class:"mp-veci"}));
- svg.appendChild(el("rect",{x:6,y:712,width:300,height:150,rx:8,class:"mp-recu"}));
- const g=el("g",{});svg.appendChild(g);
- for(const p of D.provincias){
-  const nombre=nivel=="ca"?p.ca:p.n;
-  const r=el("path",{d:p.d,class:"mp-r",fill:COL[p.ca],"data-n":nombre,tabindex:0,role:"button","aria-label":nombre});
-  if(nivel=="ca")r.setAttribute("stroke",COL[p.ca]);
-  g.appendChild(r);
- }
- if(nivel=="ca")for(const c of D.comunidades)svg.appendChild(el("path",{d:c.o,class:"mp-lin"}));
- else for(const p of D.provincias)svg.appendChild(el("path",{d:p.d,class:"mp-lin"}));
- // Ceuta y Melilla son muy pequeñas: zona táctil más grande
- for(const [n,xy] of [["Ceuta",[282,700]],["Melilla",[440,752]]]){
-  const c=el("circle",{cx:xy[0],cy:xy[1],r:13,class:"mp-hit","data-n":n});svg.appendChild(c);
- }
- const labs=el("g",{});svg.appendChild(labs);
- if(nivel=="ca")for(const n in ETI_CA)lab(labs,n,ETI_CA[n]);
- else for(const p of D.provincias)lab(labs,p.n,ETI_PR[p.n]||p.c);
+ svg.innerHTML="";L=[];ley.hidden=true;const M=MAPAS[m];H=M.h||datos[0].h;
+ svg.setAttribute("viewBox","0 0 1000 "+H);svg.setAttribute("aria-label",M.t);clases();M.pinta(...datos);
+ const gp=el("g",{class:"mp-caps"},svg);for(const x of L)if(x.cap)for(const [a,b] of x.pts||[x.pt])el("circle",{cx:a,cy:b,r:3.2,class:"mp-cap"},gp);
+ for(const x of L)if(x.li){const T=x.li.getTotalLength();x.q2=[];for(let s=0;s<=T;s+=4){const q=x.li.getPointAtLength(s);x.q2.push([q.x,q.y])}}
+ const g=el("g",{class:"mp-nombres"},svg);for(const x of L.slice().sort((a,b)=>a.p-b.p))x.lab=rotulo(g,x);
+ el("g",{class:"mp-nums"},svg);medidas();
 }
-function lab(g,n,xy){
- const t=el("text",{x:xy[0],y:xy[1],class:"mp-eti"});
- const w=n.split(" ");
- if(n.length>14&&w.length>1){const m=Math.ceil(w.length/2);[w.slice(0,m).join(" "),w.slice(m).join(" ")].forEach((s,i)=>{const ts=el("tspan",{x:xy[0],dy:i?"1.1em":"-0.2em"});ts.textContent=s;t.appendChild(ts)})}
- else t.textContent=n;
- g.appendChild(t);
+function clases(){svg.setAttribute("class","mp-"+m+(mudo?" mp-sin":""))}
+
+/* ---------- tamaño, letras y zum ---------- */
+let papel=false;
+function medidas(){
+ const full=document.fullscreenElement==marco||marco.classList.contains("mp-grande");if(full)caja.style.height="";const W=caja.clientWidth||900;
+ const b=Math.min(W,full?caja.clientHeight*1000/H:1e9);
+ svg.style.width=b*Z+"px";svg.style.height=b*Z*H/1000+"px";caja.style.height=full?"":b*H/1000+"px";k=b*Z/1000;letras();
 }
-function regiones(n){return svg.querySelectorAll('.mp-r[data-n="'+CSS.escape(n)+'"]')}
-function limpiar(){svg.querySelectorAll(".mp-r").forEach(r=>r.classList.remove("sel","ok","mal","pista"))}
+function letras(){
+ const f=MAPAS[m].f,u=papel?f*.98:k>=1?f*Math.pow(k,-.45):Math.max(f*Math.pow(k,-.45),7/k),pon=u=>{svg.style.setProperty("--f",u.toFixed(2)+"px");return coloca(u)};
+ for(const a of papel?[1.35,1.25,1.16,1.08]:k>.8?[1.24,1.16,1.08]:[1,.92,.85])if(!pon(u*a))return;
+ pon(u);
+}
+const choca=(a,B)=>a[0]<2||a[2]>998||a[1]<0||a[3]>H||B.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
+function coloca(u){
+ // los rótulos no se pisan: si uno no cabe, se esconde hasta que se amplía el mapa
+ let fuera=0;const B=[];for(const x of L)if(x.pt&&!x.xy)for(const [a,b] of x.pts||[x.pt])B.push([a-2.6,b-2.6,a+2.6,b+2.6]);
+ for(const x of L.slice().sort((a,b)=>a.p-b.p)){const t=x.lab;if(!t)continue;t.classList.remove("no");const s=u*(/mp-ch/.test(x.cl)?.84:1);
+  const pon=(px,py,a)=>{t.setAttribute("text-anchor",a||"middle");[...t.children].forEach((q,i)=>q.setAttribute("x",px));t.setAttribute("x",px);t.setAttribute("y",py);const b=t.getBBox(),d=x.F>1;return[b.x-1,b.y+b.height*(d?0:.12)-1,b.x+b.width+1,b.y+b.height*(d?1:.9)+1]};
+  let ok=false,c;
+  if(x.xy){c=pon(x.xy[0],x.xy[1]-(x.F>1?s*.25:0));ok=!choca(c,B)}
+  if(!ok&&x.pt){const [a,b]=x.pt,r=x.cap?5:9;for(const q of [[a,b+r+s*.8],[a,b-r+s*.05],[a+r,b+s*.35,"start"],[a-r,b+s*.35,"end"],[a+r,b+r+s*.6,"start"],[a-r,b+r+s*.6,"end"],[a+r,b-r*.6,"start"],[a-r,b-r*.6,"end"]]){c=pon(...q);if(!choca(c,B)){ok=true;break}}}
+  if(!ok&&x.q2)for(const f of [.5,.36,.64,.22,.78,.1,.9]){const [a,b]=x.q2[Math.floor(f*(x.q2.length-1))];for(const q of [[a,b-s*.35],[a,b+s],[a+5,b+s*.35,"start"],[a-5,b+s*.35,"end"]]){c=pon(...q);if(!choca(c,B)){ok=true;break}}if(ok)break}
+  if(ok)B.push(c);else{t.classList.add("no");fuera++}}
+ return fuera
+}
+function zum(v){
+ const a=Z;Z=Math.max(1,Math.min(5,v));if(a==Z&&v!=1)return;const C=MAPAS[m].cen,cx=a==1?C[0]:(caja.scrollLeft+caja.clientWidth/2)/Math.max(1,caja.scrollWidth),cy=a==1?C[1]:(caja.scrollTop+caja.clientHeight/2)/Math.max(1,caja.scrollHeight);
+ caja.classList.toggle("mp-zum",Z>1);medidas();caja.scrollLeft=cx*caja.scrollWidth-caja.clientWidth/2;caja.scrollTop=cy*caja.scrollHeight-caja.clientHeight/2;
+ $("mp-menos").disabled=Z<=1;$("mp-mas").disabled=Z>=5}
+$("mp-mas").onclick=()=>zum(Z*1.5);$("mp-menos").onclick=()=>zum(Z/1.5<1.1?1:Z/1.5);
+let W0=0;addEventListener("resize",()=>{if(papel||!datos)return;if(caja.clientWidth!=W0||document.fullscreenElement){W0=caja.clientWidth;medidas()}});
+const lleno=$("mp-full");
+lleno.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(marco.requestFullscreen)marco.requestFullscreen().catch(()=>grande(true));else grande(!marco.classList.contains("mp-grande"))};
+function grande(si){marco.classList.toggle("mp-grande",si);document.body.style.overflow=si?"hidden":"";sale(si);medidas()}
+function sale(si){lleno.textContent=si?"✕":"⛶";lleno.title=si?"Salir de pantalla completa":"Pantalla completa";lleno.setAttribute("aria-label",lleno.title)}
+document.addEventListener("fullscreenchange",()=>{sale(document.fullscreenElement==marco);setTimeout(medidas,60)});
+addEventListener("keydown",e=>{if(e.key=="Escape"&&marco.classList.contains("mp-grande"))grande(false)});
+// con el ratón, el mapa ampliado se arrastra
+let ar=null,movido=false;
+caja.addEventListener("pointerdown",e=>{movido=false;if(Z>1&&e.pointerType=="mouse"&&e.button==0)ar=[e.clientX,e.clientY,caja.scrollLeft,caja.scrollTop]});
+addEventListener("pointermove",e=>{if(!ar)return;const dx=e.clientX-ar[0],dy=e.clientY-ar[1];if(Math.hypot(dx,dy)>5)movido=true;if(movido){caja.scrollLeft=ar[2]-dx;caja.scrollTop=ar[3]-dy}});
+addEventListener("pointerup",()=>{ar=null});
+
+/* ---------- tocar y jugar ---------- */
+const de=n=>L.find(x=>x.n==n);
+function busca(e){
+ const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*1000/r.width,y=(e.clientY-r.top)*H/r.height,T=t=>Math.min(12,t/k);let q=null,d=1e9;
+ const t=e.target.closest("[data-n]");if(reto&&t&&t.dataset.n==reto)return reto;   // en la duda, vale lo que se pide
+ for(const l of L){const p=l.tiny||(l.pt&&!l.cap?l.pt:null);if(p){const s=Math.hypot(p[0]-x,p[1]-y);if(s<T(15)&&l.n==reto)return reto;if(s<T(15)&&s<d)d=s,q=l}}
+ if(q)return q.n;
+ for(const l of L)if(l.q2)for(const p of l.q2){const s=Math.hypot(p[0]-x,p[1]-y);if(s<d)d=s,q=l}
+ if(q&&d<(t&&!de(t.dataset.n).li?6:Math.min(20,18/k)))return q.n;
+ return t?t.dataset.n:null}
+svg.addEventListener("click",e=>{if(movido){movido=false;return}const n=busca(e);if(n)tocar(n)});
+svg.addEventListener("keydown",e=>{const t=e.target.closest("[data-n]");if(t&&(e.key=="Enter"||e.key==" ")){e.preventDefault();tocar(t.dataset.n)}});
+const marca=(n,c,si=true)=>de(n).els.forEach(e=>e.classList.toggle(c,si));
+const barra=txt.parentNode;let altoB=0;new ResizeObserver(()=>{const h=barra.offsetHeight;if(h>altoB&&!papel&&document.fullscreenElement!=marco){altoB=h;barra.style.minHeight=h+"px"}}).observe(barra);
+function limpiar(){for(const x of L)x.els.forEach(e=>e.classList.remove("sel","ok","mal","pista"))}
+const ver=x=>{if(x.lab)x.lab.classList.add("ver")};
+const nom=x=>x.cap?x.n+": "+x.e:x.n;
 function tocar(n){
- if(!n)return;
- if(modo=="ver"){
-  limpiar();regiones(n).forEach(r=>r.classList.add("sel"));
-  let extra="";if(nivel=="pr"){const p=D.provincias.find(p=>p.n==n);extra="<small>"+p.ca+"</small>"}
-  txt.innerHTML=n+extra;ultimo=n;hablar(n);
- }else if(reto){
-  if(n==reto){limpiar();regiones(n).forEach(r=>r.classList.add("ok"));if(!fallos)aciertos++;hechas++;txt.textContent="¡Muy bien! Es "+n+".";hablar("¡Muy bien!");reto=null;marcador();setTimeout(siguiente,1300)}
-  else{fallos++;regiones(n).forEach(r=>{r.classList.add("mal");setTimeout(()=>r.classList.remove("mal"),700)});
-   if(fallos>=2){regiones(reto).forEach(r=>{r.classList.remove("pista");void r.getBoundingClientRect();r.classList.add("pista")})}
-   txt.innerHTML="Eso es "+n+". <small>Busca "+reto+".</small>"}
- }
-}
-svg.addEventListener("click",e=>{const t=e.target.closest("[data-n]");if(t)tocar(t.dataset.n)});
-svg.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.dataset.n){e.preventDefault();tocar(e.target.dataset.n)}});
-function nombres(){return nivel=="ca"?D.comunidades.map(c=>c.n):D.provincias.map(p=>p.n)}
-function marcador(){pts.textContent=modo=="jugar"?"Aciertos: "+aciertos+" de "+hechas:""}
+ const x=de(n);if(!x)return;
+ if(modo=="ver"){limpiar();marca(n,"sel");ver(x);txt.innerHTML=nom(x)+"<small>"+x.x+"</small>";ultimo=n+". "+x.x;hablar(x.cap&&x.e?x.e:n)}
+ else if(reto){
+  if(n==reto){limpiar();marca(n,"ok");ver(x);if(!repaso.has(n)){hechas++;if(!fallos)aciertos++;else{repaso.add(n);cola.unshift(n)}}
+   txt.innerHTML="¡Muy bien! <b>"+nom(x)+"</b>";hablar("¡Muy bien!");reto=null;marcador();const t=++turno;setTimeout(()=>{if(t==turno&&modo=="jugar")siguiente()},1500)}
+  else{fallos++;marca(n,"mal");setTimeout(()=>{const y=de(n);if(y)marca(n,"mal",false)},900);
+   if(fallos>=2){const R=de(reto);R.els.forEach(e=>{e.classList.remove("pista");void e.getBoundingClientRect();e.classList.add("pista")});acerca(R)}
+   txt.innerHTML="Eso es "+nom(x)+". <small>"+pide(de(reto))+"</small>"}
+ }}
+function acerca(x){if(Z<=1)return;const [a,b]=x.pt||x.xy||[500,H/2];caja.scrollTo({left:a*k-caja.clientWidth/2,top:b*k-caja.clientHeight/2,behavior:"smooth"})}
+const UN={ca:"la comunidad",pr:"la provincia",eu:"el país"};
+const pide=x=>x.cap?"Toca "+UN[m]+" que tiene por capital: <b>"+x.e+"</b>":(x.q||"Toca")+": <b>"+x.n+"</b>";
+function marcador(){pts.textContent=modo=="jugar"?"Aciertos: "+aciertos+" de "+hechas+(cola.length?" · Quedan "+cola.length:""):""}
 function siguiente(){
  limpiar();fallos=0;
- if(!cola.length){txt.innerHTML="¡Terminado! Has acertado "+aciertos+" de "+hechas+" a la primera. <small>Pulsa «¿Dónde está?» para empezar otra vez.</small>";hablar("¡Terminado!");reto=null;return}
- reto=cola.pop();txt.innerHTML="Toca: <b>"+reto+"</b>";ultimo="Toca "+reto;hablar(ultimo);
+ if(!cola.length){txt.innerHTML="¡Terminado! Has acertado "+aciertos+" de "+hechas+" a la primera. <button type=\"button\" class=\"mp-otra\" id=\"mp-otra\">Jugar otra vez</button>";$("mp-otra").onclick=empezar;ultimo="¡Terminado!";hablar(ultimo);reto=null;marcador();return}
+ reto=cola.pop();const p=pide(de(reto));txt.innerHTML=p;ultimo=p.replace(/<[^>]+>/g,"");hablar(ultimo);marcador();
 }
 function empezar(){
- limpiar();reto=null;aciertos=hechas=0;
- if(modo=="jugar"){cola=nombres().sort(()=>Math.random()-.5);siguiente()}
- else{txt.textContent=nivel=="ca"?"Toca una comunidad para ver su nombre.":"Toca una provincia para ver su nombre.";ultimo=""}
- marcador();
+ turno++;limpiar();reto=null;aciertos=hechas=0;repaso=new Set();L.forEach(x=>x.lab&&x.lab.classList.remove("ver"));
+ if(modo=="jugar"){cola=L.filter(x=>x.j).map(x=>x.n);for(let i=cola.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cola[i],cola[j]]=[cola[j],cola[i]]}siguiente()}
+ else{cola=[];const T=MAPAS[m].toca;txt.textContent=typeof T=="string"?T:T[o];ultimo="";marcador()}
 }
-function grupo(id,fn){const g=document.getElementById(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));fn(b.dataset.v)})}
-grupo("mp-nivel",v=>{nivel=v;dibujar();empezar()});
-grupo("mp-modo",v=>{modo=v;empezar()});
-grupo("mp-nom",v=>svg.classList.toggle("mp-sin",v=="no"));
-function imprimir(con){const antes=svg.classList.contains("mp-sin");svg.classList.toggle("mp-sin",!con);limpiar();setTimeout(()=>{window.print();svg.classList.toggle("mp-sin",antes)},60)}
-function soloMapa(on){let n=document.getElementById("mp-caja");while(n&&n!=document.body){for(const s of n.parentNode.children)if(s!=n)s.classList.toggle("mp-oculto",on);n=n.parentNode}}
-addEventListener("beforeprint",()=>soloMapa(true));addEventListener("afterprint",()=>soloMapa(false));
-document.getElementById("mp-imp-mudo").onclick=()=>imprimir(false);
-document.getElementById("mp-imp-nom").onclick=()=>imprimir(true);
-function ir(){const q={jugar:["#mp-nom [data-v=no]","#mp-modo [data-v=jugar]"],mudo:["#mp-nom [data-v=no]"],provincias:["#mp-nivel [data-v=pr]"]}[location.hash.slice(1)];(q||[]).forEach(x=>document.querySelector(x).click())}
+
+/* ---------- botones ---------- */
+const pulsa=(s,f)=>document.querySelectorAll(s).forEach(b=>b.setAttribute("aria-pressed",f(b)));
+function pintaOpc(){const G=$("mp-opc"),O=MAPAS[m].opc||[];G.hidden=!O.length;G.innerHTML=O.map(([v,t])=>`<button type="button" aria-pressed="${v==o}" data-v="${v}">${t}</button>`).join("")}
+async function abrir(q,op){
+ m=q;const M=MAPAS[q];o=op||(M.opc?M.opc[0][0]:"");pulsa("#mp-mapas button",b=>b.dataset.m==m);pintaOpc();
+ $("mp-titulo").textContent=M.t;let D;
+ try{D=await Promise.all(M.w.map(carga))}catch(e){M.w.forEach(f=>delete ficheros[f]);txt.textContent="No se ha podido cargar el mapa. Prueba a recargar la página.";return}
+ if(m!=q)return;datos=D;if(Z!=1){Z=1;caja.classList.remove("mp-zum")}$("mp-menos").disabled=true;$("mp-mas").disabled=false;dibujar();empezar();
+}
+const enlace=()=>{const t=[K.hash[m]],O=K.hopc[m+o];if(O)t.push(O);if(mudo)t.push("mudo");if(modo=="jugar")t.push("jugar");try{history.replaceState(null,"","#"+t.join("-"))}catch(e){}};
+$("mp-mapas").addEventListener("click",e=>{const b=e.target.closest("button");if(b){abrir(b.dataset.m);enlace()}});
+$("mp-opc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!datos)return;o=b.dataset.v;pulsa("#mp-opc button",x=>x==b);dibujar();empezar();enlace()});
+$("mp-modo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!datos)return;modo=b.dataset.v;pulsa("#mp-modo button",x=>x==b);empezar();enlace()});
+$("mp-nom").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mudo=b.dataset.v=="no";pulsa("#mp-nom button",x=>x==b);clases();L.forEach(x=>x.lab&&x.lab.classList.remove("ver"));enlace()});
+
+/* ---------- imprimir ---------- */
+function numera(){
+ const g=svg.querySelector(".mp-nums");g.innerHTML="";const X=[],libre=(a,b)=>a>10&&a<990&&b>10&&b<H-10&&X.every(q=>Math.hypot(q.a-a,q.b-b)>19.5),lejos=(x,a,b)=>L.every(l=>l==x||!l.q2||l.q2.every(p=>Math.hypot(p[0]-a,p[1]-b)>11));
+ for(const x of L.slice().sort((a,b)=>a.p-b.p)){if(!x.lab)continue;let C;
+  if(x.q2){const F=[.5,.42,.58,.34,.66,.26,.74,.18,.82,.1,.9].map(f=>x.q2[Math.floor(f*(x.q2.length-1))]);C=F.filter(c=>lejos(x,...c)).concat(F)}
+  else if(x.sierra)C=x.sierra;
+  else{const [a,b]=x.num||x.tiny||x.xy||x.pt,r=x.num||(x.xy&&!x.tiny)?0:14,D=r||19,V=[[a+D,b],[a,b+D],[a-D,b],[a,b-D]];if(!x.tiny)V.unshift(V.splice(1,1)[0]);C=(r?[]:[[a,b]]).concat(V,[[a+15,b+14],[a-15,b+14],[a+15,b-14],[a-15,b-14]])}
+  const c=C.find(c=>libre(...c))||C[0];X.push({a:c[0],b:c[1]})}
+ X.sort((p,q)=>Math.round(p.b/70)-Math.round(q.b/70)||p.a-q.a).forEach((q,i)=>{el("circle",{cx:q.a,cy:q.b,r:9.5},g);const n=el("text",{x:q.a,y:q.b+4.2},g);n.textContent=i+1});
+ const l=$("mp-lista");l.innerHTML=X.map((q,i)=>`<span>${i+1}</span>`).join("");l.style.setProperty("--n",Math.ceil(X.length/3));marco.classList.toggle("mp-larga",X.length>24);return X.length}
+function imprimir(t){
+ limpiar();$("mp-lista").innerHTML="";marco.classList.remove("mp-larga");marco.dataset.imp=t;if(t=="num")numera();
+ $("mp-titulo").textContent=MAPAS[m].t+(o=="c"?": capitales":o=="u"?": la Unión Europea":"");setTimeout(()=>print(),80)}
+function soloMapa(on){let n=marco;while(n&&n!=document.body){for(const s of n.parentNode.children)if(s!=n)s.classList.toggle("mp-oculto",on);n=n.parentNode}}
+addEventListener("beforeprint",()=>{soloMapa(true);papel=true;if(datos)letras()});addEventListener("afterprint",()=>{soloMapa(false);papel=false;delete marco.dataset.imp;if(datos)medidas()});
+$("mp-imp-mudo").onclick=()=>imprimir("mudo");$("mp-imp-num").onclick=()=>imprimir("num");$("mp-imp-nom").onclick=()=>imprimir("nom");
+
+/* ---------- enlaces directos: #rios, #relieve, #europa, #europa-capitales, #rios-mudo-jugar… ---------- */
+function ir(){
+ const t=location.hash.slice(1).split("-"),q=Object.keys(K.hash).find(c=>t.includes(K.hash[c]))||"ca";let op;
+ for(const c in K.hopc)if(c.startsWith(q)&&c.length==q.length+1&&t.includes(K.hopc[c]))op=c.slice(-1);
+ modo=t.includes("jugar")?"jugar":"ver";mudo=t.includes("mudo")||(t.length==1&&t[0]=="jugar");
+ pulsa("#mp-modo button",b=>b.dataset.v==modo);pulsa("#mp-nom button",b=>(b.dataset.v=="no")==mudo);clases();return abrir(q,op)}
 addEventListener("hashchange",ir);
-fetch("espana.json").then(r=>r.json()).then(d=>{D=d;dibujar();empezar();ir()}).catch(()=>{txt.textContent="No se ha podido cargar el mapa. Prueba a recargar la página."});
+window.mapas={get L(){return L},tocar,abrir,zum,get k(){return k},get reto(){return reto},imprimir};
+ir();
 })();
 </script><footer><p class="pie1"><a href="../../sobre-cole/">Sobre Cole</a> · <a href="../../escribeme/">Escríbeme</a> · <a href="../../licencias/">Licencias</a> · <a href="../../privacidad/">Aviso legal y privacidad</a> · <a href="../../novedades/">Novedades</a> · <a href="https://github.com/emceetea/cole">Repositorio</a></p><p>© 2026 Santiago Expósito Jiménez · Contenidos: Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1</p></footer></main><script>document.querySelectorAll(".nav,.subnav").forEach(function(n){var a=n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script></body></html>

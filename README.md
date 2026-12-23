@@ -9,9 +9,9 @@ Materiales gratuitos para docentes de Educación Primaria: se abren en el navega
 | Área | Recursos |
 |---|---|
 | Lengua | 756 dictados graduados por normas ortográficas (buscador, versión proyectable, hojas con pauta y con huecos), generador de dictados a medida, sopas de letras y crucigramas |
-| Matemáticas | Fichas de sumas y restas con solucionario, explicación paso a paso para proyectar y Colebot, un robot programable de Infantil a 6.º |
+| Matemáticas | Fichas de las cuatro operaciones con solucionario, explicación paso a paso para proyectar y Colebot, un robot programable de Infantil a 6.º |
 | Naturales | Vocabulario por ciclos: tarjetas, láminas, juegos y versión para imprimir |
-| Sociales | Mapa de España por comunidades y provincias, con juego y versión muda |
+| Sociales | Mapas de España (comunidades, provincias, ríos y relieve) y de Europa (países, capitales, ríos y montañas), con juego y fichas para imprimir |
 | Plástica | Láminas al estilo de Mondrian, Miró y Vasarely y fichas de artistas |
 | Aula | Ruleta, grupos al azar, turnos y generador de instrumentos de evaluación |
 | Fuentes | 59 tipografías escolares: Cole Ligada y Cole Imprenta (con pauta, punteadas, con flechas…), para leer, para títulos y para Matemáticas |

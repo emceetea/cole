@@ -13,7 +13,7 @@
 
 ## Material de otros autores
 
-- **Mapa de España:** contornos de [Natural Earth](https://www.naturalearthdata.com/), de dominio público.
+- **Mapas de España y de Europa:** contornos y ríos de [Natural Earth](https://www.naturalearthdata.com/), de dominio público. Los ríos cortos y el relieve son dibujos propios.
 - **Códigos QR de Colebot** (`assets/qr.js`): *QRCode for JavaScript*, de Kazuhiko Arase, licencia MIT.
 
 ## Los personajes
