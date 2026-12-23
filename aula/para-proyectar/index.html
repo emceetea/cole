@@ -200,7 +200,7 @@ const mezcla=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Ma
 const NG={num:i=>"Grupo "+(i+1),animales:i=>["Los leones","Las ardillas","Los delfines","Las tortugas","Los búhos","Las abejas","Los zorros","Las ranas","Los osos","Las mariposas","Los pingüinos","Las jirafas"][i%12],
  planetas:i=>["Mercurio","Venus","Tierra","Marte","Júpiter","Saturno","Urano","Neptuno"][i%8]+(i>=8?" "+(Math.floor(i/8)+1):""),colores:i=>["Rojo","Azul","Verde","Amarillo","Naranja","Morado","Rosa","Blanco","Negro","Gris"][i%10]};
 let GR=null;
-function hazGrupos(){const v=mezcla(items());const n=v.length;if(!n){GR=[];return}let g=S.grupos||Math.max(1,Math.ceil(n/Math.max(1,S.porGrupo||4)));g=Math.min(g,n);
+function hazGrupos(){const v=mezcla(items());const n=v.length;if(!n){GR=[];return}let g=S.grupos||Math.max(1,Math.ceil(n/Math.max(1,S.porGrupo||4)));g=Math.max(1,Math.min(Math.floor(g)||1,n));
  GR=Array.from({length:g},()=>[]);v.forEach((x,i)=>GR[i%g].push(x))}
 function pintaGrupos(){if(!GR)hazGrupos();const C=COL[S.color]||COL.cole;
  $("#ru-zona").innerHTML=GR.length?`<div class="ru-grupos">${GR.map((g,i)=>`<div class="ru-g" style="--c:${S.color=="bn"?"#fff":C[i%C.length]}"><h3>${esc((NG[S.nombresG]||NG.num)(i))}</h3><ul style="font-family:${fam(S.fuente)}">${g.map(x=>`<li>${esc(caso(x))}</li>`).join("")}</ul></div>`).join("")}</div>`:`<div class="ru-vacia">Escribe la lista de nombres (uno por línea).</div>`;
