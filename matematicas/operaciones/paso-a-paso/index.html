@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paso a paso · Operaciones · Cole</title><link rel="preload" href="../../../assets/cole-texto.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/cole-texto-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/cole-titular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/../fuentes/prueba/Cole-Tangram-Color.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon.png" sizes="96x96"><link rel="apple-touch-icon" href="../../../assets/icono-180.png"><link rel="canonical" href="https://emceetea.github.io/cole/matematicas/operaciones/paso-a-paso/"><meta name="description" content="Cómo hacer sumas y restas paso a paso, con esquemas C-D-U, tubos para las llevadas y conteo con los dedos. Para proyectar en clase."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Paso a paso · Operaciones · Cole"><meta property="og:description" content="Cómo hacer sumas y restas paso a paso, con esquemas C-D-U, tubos para las llevadas y conteo con los dedos. Para proyectar en clase."><meta property="og:url" content="https://emceetea.github.io/cole/matematicas/operaciones/paso-a-paso/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:TextoR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:118.5%;ascent-override:85.5%;descent-override:25.0%;line-gap-override:0%}
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paso a paso · Operaciones · Cole</title><link rel="preload" href="../../../assets/cole-texto.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/cole-texto-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/cole-titular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/../fuentes/prueba/Cole-Tangram-Color.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon.png" sizes="96x96"><link rel="apple-touch-icon" href="../../../assets/icono-180.png"><link rel="canonical" href="https://emceetea.github.io/cole/matematicas/operaciones/paso-a-paso/"><meta name="description" content="Cómo hacer sumas, restas, multiplicaciones y divisiones paso a paso, con esquemas, tubos para las llevadas y voz. Para proyectar en clase."><meta property="og:type" content="website"><meta property="og:site_name" content="Cole"><meta property="og:title" content="Paso a paso · Operaciones · Cole"><meta property="og:description" content="Cómo hacer sumas, restas, multiplicaciones y divisiones paso a paso, con esquemas, tubos para las llevadas y voz. Para proyectar en clase."><meta property="og:url" content="https://emceetea.github.io/cole/matematicas/operaciones/paso-a-paso/"><meta property="og:image" content="https://emceetea.github.io/cole/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:TextoR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:118.5%;ascent-override:85.5%;descent-override:25.0%;line-gap-override:0%}
 @font-face{font-family:TextoR;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");font-weight:700;size-adjust:118.2%;ascent-override:85.8%;descent-override:25.0%;line-gap-override:0%}
 @font-face{font-family:TitularR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:76.0%;ascent-override:141.1%;descent-override:39.8%;line-gap-override:0%}
 @font-face{font-family:LigadaR;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:105.1%;ascent-override:95.2%;descent-override:44.7%;line-gap-override:0%}
@@ -91,9 +91,9 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .pp-ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:12px 16px;margin:10px 0 14px}
 .pp-ctrl label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
 .pp-ctrl select,.pp-ctrl input{font:18px Num,Texto,sans-serif;padding:5px 8px;border-radius:10px;border:2px solid var(--ink);background:#fff}
-.pp-ctrl input{width:80px;text-align:center}
+.pp-ctrl input{width:92px;text-align:center}
 .pp-ctrl button,.pp-nav button{border:0;cursor:pointer;font:700 16px Texto,sans-serif;margin:0}
-.pp-ctrl .sec{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.pp-ctrl [hidden]{display:none!important}.pp-ctrl .sec{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 .pp-aviso{font-size:14px;color:#a33;width:100%;min-height:1em;margin:0}
 .pp-escena{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:18px;align-items:start}
 .pp-esq{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:10px}
@@ -106,22 +106,24 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
 .pp-txt .dice{display:inline-block;font-family:Titular;color:#c0392b;font-size:24px;margin:4px 0}
 .pp-fig{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
 .pp-fig svg{height:110px;width:auto}
-.pp-seq{font:34px Num,sans-serif;letter-spacing:.02em}
+.pp-seq{font:34px Num,sans-serif;letter-spacing:.02em}.pp-seq.pts{font-size:27px;display:flex;flex-wrap:wrap;gap:8px}.pp-seq.pts span{border:2px solid #b9c2c6;border-radius:11px;padding:3px 10px}.pp-seq.pts .si{border-color:var(--ink);background:#fff1b8;font-weight:700}
 .pp-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:12px 0 6px;flex-wrap:wrap}
 .pp-puntos{display:flex;gap:6px;flex-wrap:wrap}
 .pp-puntos span{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--ink);background:#fff}
 .pp-puntos span.on{background:var(--ink)}
 .pp-voz{width:44px;height:44px;border-radius:50%!important;background:var(--sulf)!important;color:var(--ink)!important;box-shadow:0 0 0 2px var(--ink);font-size:20px!important;padding:0!important}
-@media(max-width:760px){.pp-escena{grid-template-columns:1fr}.pp-esq{max-width:320px;margin:0 auto}.pp-txt{font-size:19px}.pp-seq{font-size:28px}.pp-fig svg{height:90px}}</style></head><body class="sec-mates"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../../lengua/">Lengua</a><a href="../../../matematicas/" aria-current="page">Matemáticas</a><a href="../../../naturales/">Naturales</a><a href="../../../sociales/">Sociales</a><a href="../../../plastica/">Plástica</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a><a class="lupa" href="../../../recursos/?buscar" aria-label="Buscar en todos los recursos" title="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></g></svg></a></nav><nav class="subnav" aria-label="Matemáticas"><a href="../../../matematicas/">Portada</a><a href="../../../matematicas/colebot/">Colebot</a><a href="../../../matematicas/operaciones/">Operaciones</a></nav><main id="contenido"><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../../matematicas/">Matemáticas</a><span>›</span>Paso a paso</p><section class="top"><div><h1>Paso a paso</h1><div class="curso">Cómo hacer sumas y restas</div></div></section>
-<p>Elige una suma o una resta, o escribe la tuya, y avanza paso a paso. Para proyectar en la pizarra digital y explicarlo en clase.</p>
+@media(max-width:760px){.pp-escena{grid-template-columns:1fr}.pp-esq{max-width:320px;margin:0 auto}.pp-txt{font-size:19px}.pp-seq{font-size:28px}.pp-fig svg{height:90px}}</style></head><body class="sec-mates"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../../lengua/">Lengua</a><a href="../../../matematicas/" aria-current="page">Matemáticas</a><a href="../../../naturales/">Naturales</a><a href="../../../sociales/">Sociales</a><a href="../../../plastica/">Plástica</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a><a class="lupa" href="../../../recursos/?buscar" aria-label="Buscar en todos los recursos" title="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></g></svg></a></nav><nav class="subnav" aria-label="Matemáticas"><a href="../../../matematicas/">Portada</a><a href="../../../matematicas/colebot/">Colebot</a><a href="../../../matematicas/operaciones/">Operaciones</a></nav><main id="contenido"><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../../matematicas/">Matemáticas</a><span>›</span>Paso a paso</p><section class="top"><div><h1>Paso a paso</h1><div class="curso">Sumas, restas, multiplicaciones y divisiones</div></div></section>
+<p>Elige una operación, o escribe la tuya, y avanza paso a paso. Para proyectar en la pizarra digital y explicarlo en clase.</p>
 <div class="pp-ctrl">
- <div><label for="pp-op">Operación</label><select id="pp-op"><option value="+">Suma</option><option value="-">Resta</option></select></div>
- <div><label for="pp-a">Arriba</label><input id="pp-a" inputmode="numeric" value="48"></div>
- <div><label for="pp-b">Abajo</label><input id="pp-b" inputmode="numeric" value="25"></div>
+ <div><label for="pp-op">Operación</label><select id="pp-op"><option value="+">Suma</option><option value="-">Resta</option><option value="x">Multiplicación</option><option value=":">División</option></select></div>
+ <div><label for="pp-tam">Números</label><select id="pp-tam"></select></div>
+ <div><label for="pp-a" id="pp-la">Arriba</label><input id="pp-a" inputmode="decimal" value="48"></div>
+ <div><label for="pp-b" id="pp-lb">Abajo</label><input id="pp-b" inputmode="decimal" value="25"></div>
+ <div id="pp-fc" hidden><label for="pp-for">Forma</label><select id="pp-for"><option value="ext">Con las restas escritas</option><option value="abr">Abreviada</option></select></div>
  <button class="btn" id="pp-ir">Empezar</button>
  <button class="btn sec" id="pp-sin">Ejemplo sin llevadas</button>
  <button class="btn sec" id="pp-con">Ejemplo con llevadas</button>
- <p class="pp-aviso" id="pp-aviso"></p>
+ <p class="pp-aviso" id="pp-aviso" aria-live="polite"></p>
 </div>
 <div class="pp-escena">
  <div class="pp-esq" id="pp-esq"></div>
@@ -133,17 +135,134 @@ a.rcard:hover{transform:translateY(-3px)}.rcard.prep{box-shadow:0 0 0 2px var(--
  </div>
 </div>
 <div class="pp-nav"><button class="btn" id="pp-ant">← Anterior</button><div class="pp-puntos" id="pp-puntos"></div><button class="btn" id="pp-sig">Siguiente →</button></div>
-<p class="peq">También con las flechas del teclado ← →. Para hacer fichas con este esquema, usa el <a href="../">generador de sumas y restas</a>.</p>
+<p class="peq">También con las flechas del teclado ← →. Para hacer fichas con estos esquemas, usa el <a href="../">generador de operaciones</a>.</p>
 <p class="otros"><a href="../">← Operaciones</a> · <a href="../../">Matemáticas</a> · <a href="../../../">Inicio</a></p>
 <script>
 (function(){
+// ---------- esquemas de las cuatro operaciones (en mm): los usan la ficha y el paso a paso ----------
+const C={u:"#3db5e8",d:"#e05a5a",c:"#5bc489",um:"#f2c230",dm:"#b39ddb",cm:"#c9cfd3",de:"#f6c3c3",ce:"#c4ead2",tubo:"#ef9a55",caja:"#fbd7b5",borde:"#c67a3c",tinta:"#1f2a30",gris:"#555",luz:"#fff6cc"};
+// de derecha a izquierda: clase, letra, nombre y color de cada columna
+const LUG=[["u","U","UNIDADES","azul"],["d","D","DECENAS","roja"],["c","C","CENTENAS","verde"],["um","UM","UNIDADES DE MILLAR","amarilla"],["dm","DM","DECENAS DE MILLAR","morada"],["cm","CM","CENTENAS DE MILLAR","gris"]];
+const LUGD=[["ce","c","CENTÉSIMAS","verde clara"],["de","d","DÉCIMAS","rosa"],LUG[0],LUG[1]];
+const lugar=(op,k)=>(op.dec?LUGD:LUG)[k];
+const dig=(n,k)=>Math.floor(n/10**k)%10,nd=n=>String(n).length,cif=(n,l)=>String(n).padStart(l," ").split("");
+// cómo se escribe un número: 12 345; con decimales, 12,5
+const fmt=(n,dec)=>{let s=dec?String(Math.floor(n/100)):String(n);if(s.length>4)s=s.replace(/\B(?=(\d{3})+$)/g,"\u00a0");if(dec){const r=String(n%100).padStart(2,"0").replace(/0+$/,"");if(r)s+=","+r}return s};
+const SG={"+":"+","-":"−","x":"×",":":":"};
+const haz=op=>op.t=="+"?op.a+op.b:op.t=="-"?op.a-op.b:op.t=="x"?op.a*op.b:Math.floor(op.a/op.b);
+const HH=6.2,FH=11.5;
+const TX=(x,y,v,sz,f,ex="")=>`<text x="${x}" y="${y}" font-family="${f}" font-size="${sz}" text-anchor="middle" fill="${C.tinta}" ${ex}>${v}</text>`;
+const CAJA=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.caja}" stroke="${C.borde}" stroke-width=".3"/>`;
+const TUB=`stroke="${C.tubo}" stroke-width=".75" fill="none" stroke-linejoin="round" stroke-linecap="round"`;
+const CEL=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${C.gris}" stroke-width=".3"/>`;
+const LIN=(x1,y1,x2,y2,g=.9)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.tinta}" stroke-width="${g}"/>`;
+const CABE=(op,X0,Y,W,n,k0=0)=>Array.from({length:n},(_,i)=>{const L=lugar(op,n-1-i+k0);return`<rect x="${X0+i*W}" y="${Y}" width="${W}" height="${HH}" fill="${C[L[0]]}" stroke="${C.tinta}" stroke-width=".35"/><text x="${X0+i*W+W*(L[1].length>1&&(op.t=="+"||op.t=="x"&&nd(op.b)==1)?.6:.5)}" y="${Y+HH*.76}" font-family="Texto,TextoR,sans-serif" font-weight="700" font-size="${L[1].length>1?Math.min(4.4,W*.4):4.6}" text-anchor="middle" fill="${C.tinta}">${L[1]}</text>`}).join("");
+// ---- suma y resta ----
+const eSR=n=>({ab:false,res:Array(n).fill(null),lleva:Array(n).fill(0),presta:Array(n).fill(null),col:null});
+function dSR(x,y,op,e,o){const {W,n,f}=o,t=op.t,s=[],X0=x+7,Yc=y+10,Y1=Yc+HH,Y2=Y1+FH,Yl=Y2+FH,xn=i=>X0+i*W+W*(t=="+"?.6:.64),q=Math.min(W,11.5)*.4,qb=Math.min(W,11.5)*.3;
+ if(e.col!=null)s.push(`<rect x="${X0+e.col*W}" y="${Y1}" width="${W}" height="${3*FH}" fill="${C.luz}"/>`);
+ s.push(CABE(op,X0,Yc,W,n));for(let r=0;r<3;r++)for(let i=0;i<n;i++)s.push(CEL(X0+i*W,[Y1,Y2,Yl][r],W,FH));
+ s.push(LIN(X0-4.5,Yl,X0+n*W+.6,Yl));if(e.ab||!o.paso)s.push(`<text x="${X0-3.6}" y="${Y2+FH*.68}" font-family="Texto,TextoR,sans-serif" font-weight="700" font-size="7" text-anchor="middle" fill="${C.tinta}">${SG[t]}</text>`);
+ for(let i=0;i<n-1;i++)if(t=="+"){const xs=X0+i*W+W*.44,ys=Yc-q-3.2,xt=X0+(i+1)*W+W*.24;s.push(`<path d="M${xs+q} ${ys+q/2}H${xt}V${Yl+.6}" ${TUB}/>`,CAJA(xs,ys,q,q),CAJA(xt-qb*.47,Yl+.6,qb,qb*1.15));if(e.lleva[i+1])s.push(TX(xt,Yl+.6+qb,"1",2.9,f),TX(xs+q/2,ys+q*.82,"1",3.6,f))}
+  else{const cx=X0+i*W+W/2,cy=Yc-4.6,r=2.5,sx=X0+(i+1)*W+W*.14,ex=sx+W*.105;s.push(`<path d="M${cx+r*.7} ${cy+r*.7}C${cx+W*.55} ${cy+5} ${ex} ${cy-1.5} ${ex} ${Y1+FH*.4}" ${TUB}/>`,`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${C.tubo}" stroke-width=".55"/>`,CAJA(sx,Y1+FH*.4,W*.21,FH*.36));
+   if(e.presta[i]!=null)s.push(TX(cx,cy+1.25,e.presta[i],3.6,f),TX(X0+(i+1)*W+W*.245,Y1+FH*.69,"1",3.7,f),`<line x1="${xn(i)-2.2}" y1="${Y1+FH*.62}" x2="${xn(i)+2.2}" y2="${Y1+FH*.54}" stroke="${C.tinta}" stroke-width=".45"/>`)}
+ const D=op.dec?v=>String(v).padStart(3,"0").padStart(n," ").split(""):v=>cif(v,n);
+ if(e.ab){D(op.a).forEach((v,i)=>v!=" "&&s.push(TX(xn(i),Y1+FH*(t=="+"?.76:.86),v,6.6,f)));D(op.b).forEach((v,i)=>v!=" "&&s.push(TX(xn(i),Y2+FH*(t=="+"?.76:.8),v,6.6,f)))}
+ e.res.forEach((v,i)=>v!=null&&s.push(TX(xn(i),Yl+FH*.86,v,6.6,f)));
+ if(op.dec)[[Y1,t=="+"?.76:.86,e.ab],[Y2,t=="+"?.76:.8,e.ab],[Yl,.86,e.res[n-2]!=null]].forEach(([Y,h,si])=>si&&s.push(TX(X0+(n-2)*W-1.25,Y+FH*h+.3,",",8,"Texto,TextoR,sans-serif",'font-weight="700"')));
+ return s.join("")}
+function pSR(op,n){const {t,a,b,dec}=op,P=[],res=haz(op),nc=Math.max(nd(a),nd(b),nd(res),dec?3:0),e=eSR(n),copia=()=>JSON.parse(JSON.stringify(e)),F=v=>fmt(v,dec),L=k=>lugar(op,k),tx=`${F(a)} ${SG[t]} ${F(b)}`,ini=`¡Empezamos SIEMPRE por las ${L(0)[2]}, a la derecha! `,una=nc==2||nc==3&&!dec;
+ const da0=k=>dec?k<Math.max(3,nd(a)):k<nd(a),db0=k=>dec?k<Math.max(3,nd(b)):k<nd(b);
+ P.push({tit:"La operación",txt:`Vamos a ${t=="+"?"sumar":"restar"} <b>${tx}</b>.<br>Miramos cada número: ¿qué cifra son las <b>${L(1)[2].toLowerCase()} (${L(1)[1]})</b> y cuál las <b>${L(0)[2].toLowerCase()} (${L(0)[1]})</b>?`,e:copia()});e.ab=true;
+ P.push({tit:"Colocamos los números",txt:dec?`Escribimos <b>${F(a)}</b> arriba y <b>${F(b)}</b> debajo. Lo importante: <b>la coma, debajo de la coma</b>. Si a un número le faltan decimales, ponemos ceros.`:t=="+"?`Escribimos el <b>${F(a)}</b> arriba y el <b>${F(b)}</b> debajo. Las unidades, debajo de las unidades (columna azul U), y las decenas, debajo de las decenas (columna roja D). El signo + va a la izquierda.`:`Escribimos el número mayor, <b>${F(a)}</b>, arriba y el menor, <b>${F(b)}</b>, debajo. Las unidades, debajo de las unidades (U), y las decenas, debajo de las decenas (D). El signo − va a la izquierda.`,e:copia()});
+ if(t=="+"){let ll=0;for(let k=0;k<nc;k++){const i=n-1-k,da=dig(a,k),db=dig(b,k),hA=da0(k),hB=db0(k);e.col=i;const pr=k==0?ini:"";
+   if(!hA&&!hB){e.res[i]=ll;P.push({tit:`Sumamos las ${L(k)[2]}`,txt:`En las ${L(k)[2].toLowerCase()} no hay números, solo el <b>1 del tubo</b>. Lo escribimos abajo.`,e:copia()});break}
+   const g=Math.max(hA?da:0,hB?db:0),otro=(hA?da:0)+(hB?db:0)-g,tot=g+otro+ll,seq=[];for(let v=g;v<=tot;v++)seq.push(v);
+   let x=pr+`Sumamos la columna ${L(k)[3]}: `;x+=ll?`<b>1 del tubo + ${hA?da:""}${hA&&hB?" + ":""}${hB?db:""}</b>. ¡No te olvides de la llevada! `:`<b>${da} + ${db}</b>. `;x+=`Guardamos el <b>${g}</b> en la cabeza`;
+   x+=ll&&otro?`, sumamos el 1 del tubo y ponemos <b>${otro}</b> ${otro==1?"dedo":"dedos"}`:ll?` y sumamos el 1 del tubo`:otro?` y ponemos <b>${otro}</b> ${otro==1?"dedo":"dedos"} en la mano`:`. Más 0 se queda igual`;x+=`. Contamos hacia delante: ¡<b>${tot}</b>!`;
+   P.push({tit:`Sumamos las ${L(k)[2]}`,txt:x,fig:{cabeza:g,dedos:otro+ll,seq},e:copia()});ll=0;
+   if(tot>=10&&k<n-1){e.res[i]=tot%10;e.lleva[i]=1;ll=1;P.push({tit:"¡No caben dos números!",txt:`En la casilla solo cabe un número. Escribimos el <b>${tot%10}</b> abajo y el <b>1</b> en la entrada del tubo naranja. ¡El 1 viaja por el tubo hasta la casilla naranja de arriba, encima de las ${L(k+1)[2].toLowerCase()}!`,e:copia()});if(k==nc-1){e.res[i-1]=1}}
+   else{e.res[i]=tot;P.push({tit:"Escribimos el resultado",txt:`Escribimos el <b>${tot}</b> abajo, debajo de la línea negra, en la columna ${L(k)[3]}.`+(dec&&k==1?" Y ponemos la <b>coma</b>, debajo de las otras comas.":""),e:copia()})}}}
+ else{const top=Array.from({length:n},(_,k)=>dig(a,k)),fin=Math.max(nd(a),dec?3:0);for(let k=0;k<fin;k++){const i=n-1-k,hB=db0(k),db=hB?dig(b,k):0;e.col=i;let tv=top[k];const pr=k==0?ini:"";
+   if(tv<db){const izq=top[k+1];top[k+1]=izq-1;tv+=10;e.presta[i-1]=izq-1;P.push({tit:"¿Me prestas una?",txt:pr+`Tendríamos que ir del ${db} de abajo al ${tv-10} de arriba… ¡pero el <b>${tv-10}</b> es más pequeño que el <b>${db}</b>! Pide ayuda a su vecino por el tubo naranja:<br><span class="dice">«¿ME PRESTAS UNA? SÍ, PERO LUEGO ME QUEDO SIN ELLA»</span><br>Tachamos el <b>${izq}</b>: ahora es un <b>${izq-1}</b> (en el circulito). El 1 que nos presta viaja por el tubo y el ${tv-10} se convierte en <b>${tv}</b>.`,e:copia()})}
+   if(!hB){const nada=tv==0&&k==fin-1;if(!nada)e.res[i]=tv;P.push({tit:`Restamos las ${L(k)[2]}`,txt:nada?`Queda 0, y un 0 a la izquierda no hace falta escribirlo.`:`Abajo no hay número: bajamos el <b>${tv}</b> tal cual.`,e:copia()});continue}
+   const r=tv-db,seq=[];for(let v=db;v<=tv;v++)seq.push(v);
+   P.push({tit:`Restamos las ${L(k)[2]}`,txt:(tv>=10||k>0?"":pr)+`Restamos <b>${tv} − ${db}</b>. Guardamos el número de ABAJO, el <b>${db}</b>, en la cabeza. Cerramos el puño y sacamos dedos contando hacia delante hasta llegar al de ARRIBA, el <b>${tv}</b>. Hemos sacado <b>${r}</b> ${r==1?"dedo":"dedos"}.`,fig:{cabeza:db,dedos:r,seq},e:copia()});
+   const cero=r==0&&k>(dec?2:0)&&Math.floor(res/10**k)==0;if(!cero)e.res[i]=r;
+   P.push({tit:"Escribimos el resultado",txt:cero?`Da 0, y un 0 a la izquierda no hace falta escribirlo.`:`Escribimos el <b>${r}</b> abajo, debajo de la línea negra, en la columna ${L(k)[3]}.`+(dec&&k==1?" Y ponemos la <b>coma</b>, debajo de las otras comas.":""),e:copia()})}}
+ e.col=null;P.push({tit:"Leemos el resultado",txt:`Juntamos las cifras de debajo de la línea: <b>${tx} = ${F(res)}</b>.`+(t=="+"&&P.some(x=>x.tit=="¡No caben dos números!")?` ¡Cuidado! El 1 del tubo naranja no se lee.`:""),fig:{seq:[`${tx} = ${F(res)}`]},e:copia()});return P}
+// ---- multiplicación: con una cifra, tubos como en la suma; con dos o tres, una fila por cifra y casillas para las llevadas ----
+const alM=nb=>nb==1?0:nb*5.4;
+function dM(x,y,op,e,o){const {W,f}=o,na=nd(op.a),nb=nd(op.b),n=na+nb,s=[],X0=x+7,Yc=y+10+(nb>1?alM(nb)-6.5:0),h=nb==1?FH:o.h||9.4,Y=r=>Yc+HH+r*h,filas=nb==1?3:3+nb,xn=i=>X0+i*W+W*(nb==1?.62:.5),q=Math.min(W,11.5)*.4,qb=Math.min(W,11.5)*.3;
+ if(e.col!=null)s.push(`<rect x="${X0+e.col*W}" y="${Y(0)}" width="${W}" height="${h}" fill="${C.luz}"/>`);if(e.colb!=null)s.push(`<rect x="${X0+e.colb*W}" y="${Y(1)}" width="${W}" height="${h}" fill="${C.luz}"/>`);if(e.cr)s.push(`<rect x="${X0+e.cr[1]*W}" y="${Y(e.cr[0])}" width="${W}" height="${h}" fill="${C.luz}"/>`);
+ s.push(CABE(op,X0,Yc,W,n));for(let r=0;r<filas;r++)for(let i=0;i<n;i++)s.push(CEL(X0+i*W,Y(r),W,h));
+ s.push(LIN(X0-4.5,Y(2),X0+n*W+.6,Y(2)));if(nb>1)s.push(LIN(X0-4.5,Y(2+nb),X0+n*W+.6,Y(2+nb)));
+ if(e.ab||!o.paso)s.push(`<text x="${X0-3.4}" y="${Y(1)+h*.68}" font-family="Texto,TextoR,sans-serif" font-weight="700" font-size="7" text-anchor="middle" fill="${C.tinta}">×</text>`);
+ if(nb==1)for(let i=n-na;i<n-1;i++){const xs=X0+i*W+W*.44,ys=Yc-q-3.2,xt=X0+(i+1)*W+W*.24,v=e.ll[0][i];s.push(`<path d="M${xs+q} ${ys+q/2}H${xt}V${Y(2)+.6}" ${TUB}/>`,CAJA(xs,ys,q,q),CAJA(xt-qb*.47,Y(2)+.6,qb,qb*1.15));if(v)s.push(TX(xt,Y(2)+.6+qb,v,2.9,f),TX(xs+q/2,ys+q*.82,v,3.6,f))}
+ else for(let j=0;j<nb;j++){const yy=Yc-1.2-(j+1)*5.1;s.push(`<text x="${X0+(n-na)*W-1.2}" y="${yy+3.4}" font-family="Texto,TextoR,sans-serif" font-size="2.9" text-anchor="end" fill="${C.tinta}">${lugar(op,j)[1]}</text>`);for(let i=n-na;i<n-1;i++){s.push(CAJA(X0+i*W+W/2-2.1,yy,4.2,4.2));const v=e.ll[j][i];if(v)s.push(TX(X0+i*W+W/2,yy+3.4,v,3.5,f))}}
+ if(e.ab){cif(op.a,n).forEach((v,i)=>v!=" "&&s.push(TX(xn(i),Y(0)+h*.77,v,nb==1?6.6:6.2,f)));cif(op.b,n).forEach((v,i)=>v!=" "&&s.push(TX(xn(i),Y(1)+h*.77,v,nb==1?6.6:6.2,f)))}
+ if(nb>1)e.par.forEach((F,j)=>F.forEach((v,i)=>v!=null&&s.push(TX(xn(i),Y(2+j)+h*.77,v,6.2,f))));e.res.forEach((v,i)=>v!=null&&s.push(TX(xn(i),Y(filas-1)+h*(nb==1?.86:.77),v,nb==1?6.6:6.2,f)));return s.join("")}
+function pM(op){const {a,b}=op,na=nd(a),nb=nd(b),n=na+nb,P=[],e={ab:false,par:Array.from({length:nb},()=>Array(n).fill(null)),ll:Array.from({length:nb},()=>Array(n).fill(null)),res:Array(n).fill(null),col:null,colb:null,cr:null},copia=()=>JSON.parse(JSON.stringify(e)),tx=`${fmt(a)} × ${fmt(b)}`,N=k=>LUG[k][2].toLowerCase();
+ P.push({tit:"La operación",txt:`Vamos a multiplicar <b>${tx}</b>. Es como sumar el ${fmt(a)}, ${fmt(b)} veces, pero mucho más rápido.`,e:copia()});e.ab=true;P.push({tit:"Colocamos los números",txt:`Escribimos el <b>${fmt(a)}</b> arriba y el <b>${fmt(b)}</b> debajo, con las unidades debajo de las unidades. El signo × va a la izquierda.`,e:copia()});
+ for(let j=0;j<nb;j++){const q=dig(b,j),fila=nb==1?e.res:e.par[j],r=nb==1?2:2+j;let ll=0;e.colb=n-1-j;
+  if(j>0)P.push({tit:`Ahora, por las ${LUG[j][2]}`,txt:`Empezamos otra fila con el <b>${q}</b> de las ${N(j)}. Dejamos ${j==1?"un hueco":"dos huecos"} a la derecha: empezamos a escribir debajo de las <b>${N(j)}</b>.`,e:(()=>{e.col=null;e.cr=[r,n-1-j];return copia()})()});
+  for(let k=0;k<na;k++){const d=dig(a,k),pr=q*d+ll,i=n-1-k-j;e.col=n-1-k;e.cr=null;
+   P.push({tit:`${q} por ${d}`,txt:(k==0&&j==0?`¡Empezamos SIEMPRE por las UNIDADES, a la derecha! `:"")+`Multiplicamos <b>${q} × ${d} = ${q*d}</b>`+(ll?`. ¡No te olvides de la llevada! ${q*d} + ${ll} = <b>${pr}</b>.`:"."),fig:{seq:ll?[`${q} × ${d} = ${q*d}`,`${q*d} + ${ll} = ${pr}`]:[`${q} × ${d} = ${q*d}`]},e:copia()});e.cr=[r,i];
+   if(pr>=10&&k<na-1){ll=Math.floor(pr/10);fila[i]=pr%10;e.ll[j][n-2-k]=ll;P.push({tit:"¡No caben dos números!",txt:`Escribimos el <b>${pr%10}</b> abajo, y el <b>${ll}</b> ${nb==1?"viaja por el tubo hasta":"lo guardamos en"} la casilla naranja, encima de las ${N(k+1)}.`,e:copia()})}
+   else{fila[i]=pr%10;if(pr>=10)fila[i-1]=Math.floor(pr/10);ll=0;P.push({tit:"Escribimos el resultado",txt:pr>=10?`Es la última cifra de arriba: escribimos el <b>${pr}</b> entero, el ${pr%10} y el ${Math.floor(pr/10)} a su izquierda.`:`Escribimos el <b>${pr}</b> abajo.`,e:copia()})}}}
+ e.col=e.colb=e.cr=null;if(nb>1){cif(a*b,n).forEach((v,i)=>{if(v!=" ")e.res[i]=v});const T=Array.from({length:nb},(_,j)=>fmt(a*dig(b,j)*10**j));P.push({tit:"Sumamos las filas",txt:`Sumamos las ${nb==2?"dos":"tres"} filas, columna a columna, empezando por la derecha: <b>${T.join(" + ")} = ${fmt(a*b)}</b>.`,e:copia()})}
+ P.push({tit:"Leemos el resultado",txt:`<b>${tx} = ${fmt(a*b)}</b>.<br>¿Tiene sentido? Redondea y compruébalo: ${fmt(red(a))} × ${fmt(red(b))} = ${fmt(red(a)*red(b))}.`,fig:{seq:[`${tx} = ${fmt(a*b)}`]},e:copia()});return P}
+const red=n=>n<10?n:Math.round(n/10**(nd(n)-1))*10**(nd(n)-1);
+// ---- división: dividendo a la izquierda, divisor en su caja y cociente debajo ----
+const filD=(op,ext)=>{const m=nd(op.a)-nd(op.b)+1;return 1+m*(ext?2:1)};
+function dD(x,y,op,e,o){const {W,f}=o,na=nd(op.a),nb=nd(op.b),mq=na-nb+1,s=[],X0=x+6,Yc=y+(e.arco!=null||o.paso?3.5:3.5),h=o.h||8,Y=r=>Yc+HH+r*h,XD=X0+na*W+3.4,fl=filD(op,o.ext),sz=Math.min(6.2,h*.78),yt=r=>Y(r)+h*.5+sz*.34;
+ (e.hl||[]).forEach(([r,c0,c1])=>s.push(`<rect x="${X0+c0*W}" y="${Y(r)}" width="${(c1-c0+1)*W}" height="${h}" fill="${C.luz}"/>`));if(e.hq!=null)s.push(`<rect x="${XD+e.hq*W}" y="${Y(1)}" width="${W}" height="${h}" fill="${C.luz}"/>`);
+ s.push(CABE(op,X0,Yc,W,na));for(let r=0;r<fl;r++)for(let i=0;i<na;i++)s.push(CEL(X0+i*W,Y(r),W,h));for(let i=0;i<nb;i++)s.push(CEL(XD+i*W,Y(0),W,h));for(let i=0;i<mq;i++)s.push(CEL(XD+i*W,Y(1),W,h));
+ s.push(LIN(XD-1.7,Yc+HH-1,XD-1.7,Y(1)+h*.0+.01,1.1),LIN(XD-1.7,Y(1),XD+Math.max(nb,mq)*W+1,Y(1),1.1),LIN(XD-1.7,Yc+HH-1,XD-1.7,Y(1),1.1));
+ if(e.ab){cif(op.a,na).forEach((v,i)=>s.push(TX(X0+i*W+W/2,yt(0),v,sz,f)));cif(op.b,nb).forEach((v,i)=>s.push(TX(XD+i*W+W/2,yt(0),v,sz,f)))}
+ if(e.arco)s.push(`<path d="M${X0+1} ${Yc-.5}Q${X0+e.arco*W/2} ${Yc-3.4} ${X0+e.arco*W-1} ${Yc-.5}" ${TUB}/>`);
+ e.q.forEach((v,i)=>s.push(TX(XD+i*W+W/2,yt(1),v,sz,f)));e.cel.forEach(([r,c,v])=>s.push(TX(X0+c*W+W/2,yt(r),v,sz,f)));
+ e.lin.forEach(([r,c0,c1])=>s.push(LIN(X0+c0*W-1.2,Y(r+1),X0+(c1+1)*W,Y(r+1),.7),`<text x="${X0+c0*W-2.4}" y="${Y(r)+h*.66}" font-family="Texto,TextoR,sans-serif" font-weight="700" font-size="5" text-anchor="middle" fill="${C.tinta}">−</text>`));return s.join("")}
+function pD(op,ext){const {a,b}=op,A=String(a).split("").map(Number),na=A.length,nb=nd(b),P=[],e={ab:false,q:[],cel:[],lin:[],hl:[],hq:null,arco:0},copia=()=>JSON.parse(JSON.stringify(e)),tx=`${fmt(a)} : ${fmt(b)}`,pon=(v,r,c)=>{const S=String(v);for(let i=0;i<S.length;i++)e.cel.push([r,c-S.length+1+i,S[i]])};
+ P.push({tit:"La operación",txt:`Vamos a dividir <b>${tx}</b>: repartimos ${fmt(a)} en ${fmt(b)} partes iguales.`,e:copia()});e.ab=true;P.push({tit:"Colocamos los números",txt:`El <b>${fmt(a)}</b> es el dividendo, lo que se reparte: va a la izquierda. El <b>${fmt(b)}</b> es el divisor y va en su caja, a la derecha. Debajo escribiremos el cociente.`,e:copia()});
+ let i=0,cur=0;do{cur=cur*10+A[i];i++}while(cur<b&&i<na);e.arco=i;e.hl=[[0,0,i-1]];const pri=+String(a).slice(0,nb);
+ P.push({tit:"¿Cuántas cifras cogemos?",txt:`En la división empezamos por la <b>izquierda</b>. `+(i==nb?`El ${b} cabe en el <b>${cur}</b>: cogemos ${i==1?"una cifra":"dos cifras"}.`:`El ${pri} es más pequeño que el ${b}: cogemos una cifra más, <b>${cur}</b>.`),e:copia()});
+ let fila=0,Q="";for(;;){const q=Math.floor(cur/b),pr=q*b,r=cur-pr,c=i-1,l=String(cur).length;e.hl=[[fila,Math.max(0,c-l+1),c]];
+  if(q==0){e.q.push(0);e.hq=e.q.length-1;Q+="0";P.push({tit:"No cabe",txt:`El ${b} no cabe en el <b>${cur}</b>: escribimos un <b>0</b> en el cociente.`,e:copia()})}
+  else{const T=[q-1,q,q+1].filter(v=>v>0&&v<10);P.push({tit:"¿Cuántas veces cabe?",txt:`¿Cuántas veces cabe el <b>${b}</b> en el <b>${cur}</b>? Buscamos en la tabla del ${b}: ${b} × ${q} = <b>${pr}</b>`+(pr==cur?", justo":q<9?`. Con ${q+1} nos pasamos`:"")+`. Cabe <b>${q}</b> ${q==1?"vez":"veces"}: lo escribimos en el cociente.`,fig:{seq:T.map(v=>`${b} × ${v} = ${b*v}`),sel:T.indexOf(q),pts:1},e:(()=>{e.q.push(q);e.hq=e.q.length-1;return copia()})()});Q+=q;e.hq=null;
+   if(ext){pon(pr,fila+1,c);e.lin.push([fila+1,c-String(pr).length+1,c]);pon(r,fila+2,c);e.hl=[[fila+2,c-String(r).length+1,c]];fila+=2;P.push({tit:"Multiplicamos y restamos",txt:`Escribimos el <b>${pr}</b> debajo del ${cur} y restamos: ${cur} − ${pr} = <b>${r}</b>.`,fig:{seq:[`${cur} − ${pr} = ${r}`]},e:copia()})}
+   else{pon(r,fila+1,c);fila+=1;e.hl=[[fila,c-String(r).length+1,c]];P.push({tit:"Restamos",txt:`${q} × ${b} = ${pr}. Hasta ${cur} van <b>${r}</b>: lo escribimos debajo.`,fig:{seq:[`${cur} − ${pr} = ${r}`]},e:copia()})}cur=r}
+  e.hq=null;if(i>=na)break;const v=A[i];cur=cur*10+v;e.cel.push([fila,i,v]);if(fila==0)e.cel.pop();const lc=String(cur).length;e.hl=[[fila,Math.max(0,i-lc+1),i]];if(fila==0)e.arco=i+1;P.push({tit:"Bajamos la cifra siguiente",txt:`Bajamos el <b>${v}</b>: ahora tenemos <b>${cur}</b>.`,e:copia()});i++}
+ e.hl=[];const R=a%b;P.push({tit:"Leemos el resultado",txt:`Cociente: <b>${fmt(+Q)}</b>. Resto: <b>${R}</b>. ${R?`El resto es más pequeño que el divisor: ya no se puede repartir más.`:`La división es exacta.`}<br>Lo comprobamos: ${fmt(b)} × ${fmt(+Q)}${R?` + ${R}`:""} = <b>${fmt(a)}</b>.`,fig:{seq:[`${tx} = ${fmt(+Q)}${R?`, resto ${R}`:""}`]},e:copia()});return P}
+// ---- tamaños de cada operación: clave, texto y para qué curso ----
+const TAM={sr:[["2","2 cifras","1.º y 2.º"],["3","3 cifras","2.º"],["4","4 cifras","3.º"],["5","5 cifras","4.º"],["d","Con decimales","5.º y 6.º"]],x:[["2x1","2 cifras × 1 cifra","3.º"],["3x1","3 cifras × 1 cifra","3.º y 4.º"],["4x1","4 cifras × 1 cifra","4.º"],["2x2","2 cifras × 2 cifras","4.º"],["3x2","3 cifras × 2 cifras","4.º y 5.º"],["3x3","3 cifras × 3 cifras","5.º y 6.º"]],":":[["2:1","2 cifras entre 1","3.º"],["3:1","3 cifras entre 1","3.º y 4.º"],["4:1","4 cifras entre 1","4.º"],["3:2","3 cifras entre 2","5.º"],["4:2","4 cifras entre 2","5.º y 6.º"]]};
+const gru=t=>t=="x"||t==":"?t:"sr",rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const ncol=op=>op.dec?4:Math.max(3,nd(op.a),nd(op.b),nd(haz(op)));
+function lleva(op){const {t,a,b}=op;if(t=="+"){let l=0;for(let k=0;k<6;k++){const s=dig(a,k)+dig(b,k)+l;if(s>=10)return true;l=0}return false}if(t=="-"){for(let k=0;k<6;k++)if(dig(a,k)<dig(b,k))return true;return false}
+ if(t=="x"){for(let j=0;j<nd(b);j++)for(let k=0;k<nd(a);k++)if(dig(a,k)*dig(b,j)>=10&&k<nd(a)-1)return true;return false}return a%b>0}
+// una operación al azar: ll = "si" | "no" | "" (da igual); tab = tablas que se usan
+function azar(t,tam,ll,tab){const T=tab=="b"?[2,3,4,5]:tab=="a"?[6,7,8,9]:[2,3,4,5,6,7,8,9],uno=L=>L[rnd(0,L.length-1)];
+ for(let i=0;i<8000;i++){let op;
+  if(t=="+"||t=="-"){const dec=tam=="d",n=dec?4:+tam,max=10**n-1,min=dec?100:10**(n-1);let a,b;
+   if(t=="+"){a=rnd(min,max-min);b=rnd(min,max-a);if(a+b>max||b<min)continue}else{a=rnd(min+min/10,max);b=rnd(n>3&&!dec&&Math.random()<.3?min/10:min,a-1);if(b>=a||b<10)continue}
+   if(dec){if(Math.random()<.45)a=a-a%10;else if(Math.random()<.45)b=b-b%10;if(a%100==0||b%100==0||b<=0||a<=b&&t=="-")continue}
+   else if(b%10==0&&Math.random()<.8)continue;
+   if(t=="-"){let ok=true,pide=0;for(let k=0;k<n;k++){const v=dig(a,k)-pide;if(v<dig(b,k)){if(dig(a,k+1)==0){ok=false;break}pide=1}else pide=0}if(!ok)continue}
+   op={t,a,b,...(dec?{dec:1}:{})}}
+  else if(t=="x"){const[na,nb]=tam.split("x").map(Number);let b=0;for(let j=0;j<nb;j++)b=b*10+uno(T);const a=ll=="no"&&nb==1?+Array.from({length:na},(_,k)=>rnd(k?0:1,Math.max(1,Math.floor(9/b)))).join(""):rnd(10**(na-1)+1,10**na-1);if(a%10==0)continue;op={t,a,b}}
+  else{const[na,nb]=tam.split(":").map(Number),b=nb==1?uno(T):uno(T)*10+uno([0,1,2,3,4,5,6,7,8,9]),q=rnd(Math.ceil(10**(na-1)/b),Math.floor((10**na-1)/b)),r=ll=="no"?0:rnd(1,b-1),a=q*b+(ll==""&&Math.random()<.5?0:r);if(nd(a)!=na||q<2||nb==2&&b%10==0&&Math.random()<.7)continue;op={t,a,b}}
+  const l=lleva(op);if(ll=="si"&&!l||ll=="no"&&l&&!(t=="x"&&nd(op.b)>1))continue;return op}
+ return t=="x"?{t,a:23,b:3}:t==":"?{t,a:48,b:4}:{t,a:t=="+"?21:47,b:t=="+"?13:23}}
+const pasos=(op,ext=true)=>op.t=="x"?pM(op):op.t==":"?pD(op,ext):pSR(op,ncol(op));
+// ¿se puede hacer con estos esquemas?
+function fallo(op){const {t,a,b,dec}=op,mx=dec?9999:99999;
+ if(t=="+")return a+b>mx?`El resultado no puede pasar de ${fmt(mx,dec)}.`:"";
+ if(t=="-"){if(a>mx)return`El número mayor es ${fmt(mx,dec)}.`;if(a<b)return"En la resta, el número de arriba tiene que ser mayor o igual que el de abajo.";let p=0;for(let k=0;k<5;k++){const v=dig(a,k)-p;if(v<dig(b,k)){if(dig(a,k+1)==0)return"Esta resta pide prestado a un 0. Prueba con otros números.";p=1}else p=0}return""}
+ if(t=="x")return a<1||b<1?"Escribe números mayores que 0.":nd(a)+nd(b)>6||nd(b)>3?"Hasta tres cifras por tres, o cuatro por dos.":"";
+ return b<2?"El divisor tiene que ser 2 o más.":nd(b)>2?"El divisor puede tener una o dos cifras.":nd(a)>4?"El dividendo puede tener hasta cuatro cifras.":a<b?"El dividendo tiene que ser mayor que el divisor.":""}
+
 const $=id=>document.getElementById(id);
-const C={c:"#5bc489",d:"#e05a5a",u:"#3db5e8",tubo:"#ef9a55",caja:"#fbd7b5",borde:"#c67a3c",tinta:"#1f2a30",gris:"#555",luz:"#fff6cc"};
-const W=11.5,HH=6.2,FH=11.5,X0=8,Ycab=12,Y1=Ycab+HH,Y2=Y1+FH,Yl=Y2+FH;
-const NOMCOL=["CENTENAS","DECENAS","UNIDADES"],LET=["C","D","U"],COLOR=["verde","roja","azul"];
-const dig=(n,k)=>Math.floor(n/10**k)%10;
-const ndig=n=>String(n).length;
-let PASOS=[],p=0;
+let PASOS=[],p=0,OP=null;
 // ---------- dibujos propios: cabeza con bocadillo y manos ----------
 function cabeza(n){
  return `<svg viewBox="0 0 120 110" role="img" aria-label="Guardo el ${n} en la cabeza"><g fill="none" stroke="#1f2a30" stroke-width="3" stroke-linecap="round">
@@ -158,124 +277,38 @@ function mano(n,x){ // n dedos levantados (0-5): índice, corazón, anular, meñ
  s+=n>=5?`<rect x="-6" y="40" width="9" height="34" rx="4.5" transform="rotate(-32 0 74)"/>`:`<rect x="-3" y="62" width="9" height="20" rx="4.5" transform="rotate(-50 2 74)"/>`;
  s+=`<rect x="0" y="58" width="48" height="42" rx="14"/></g>`;return s}
 function manos(n){
- if(n<=0)return `<svg viewBox="-12 0 66 104" role="img" aria-label="Puño cerrado">${mano(0,6)}</svg>`;
+ if(n<=0)return `<svg viewBox="-12 0 70 104" role="img" aria-label="Puño cerrado">${mano(0,6)}</svg>`;
  const m1=Math.min(n,5),m2=n-5;
- return `<svg viewBox="-12 0 ${m2>0?130:66} 104" role="img" aria-label="${n} dedos">${mano(m1,6)}${m2>0?mano(m2,72):""}</svg>`}
-function figura(f){
- if(!f)return "";
- let s="";
- if(f.cabeza!=null)s+=cabeza(f.cabeza);
- if(f.dedos!=null)s+=manos(f.dedos);
- if(f.seq)s+=`<div class="pp-seq">${f.seq.join(" → ")}</div>`;
- return s}
-// ---------- esquema ----------
-function esquema(t,a,b,e){
- const s=[`<svg viewBox="0 0 ${X0+3*W+4} ${Yl+FH+3}" role="img" aria-label="Esquema de la operación">`];
- if(e.col!=null)s.push(`<rect x="${X0+e.col*W}" y="${Y1}" width="${W}" height="${3*FH}" fill="${C.luz}"/>`);
- [["c",0],["d",1],["u",2]].forEach(([k,i])=>{s.push(`<rect x="${X0+i*W}" y="${Ycab}" width="${W}" height="${HH}" fill="${C[k]}" stroke="${C.tinta}" stroke-width=".35"/><text x="${X0+i*W+W/2}" y="${Ycab+HH*.76}" font-family="Texto,TextoR,sans-serif" font-weight="700" font-size="4.6" text-anchor="middle" fill="${C.tinta}">${LET[i]}</text>`)});
- for(let r=0;r<3;r++)for(let i=0;i<3;i++)s.push(`<rect x="${X0+i*W}" y="${[Y1,Y2,Yl][r]}" width="${W}" height="${FH}" fill="none" stroke="${C.gris}" stroke-width=".3"/>`);
- s.push(`<line x1="${X0-4.5}" y1="${Yl}" x2="${X0+3*W+.6}" y2="${Yl}" stroke="${C.tinta}" stroke-width=".9"/>`);
- if(e.ab)s.push(`<text x="${X0-3.6}" y="${Y2+FH*.68}" font-family="Texto,TextoR,sans-serif" font-weight="700" font-size="7" text-anchor="middle" fill="${C.tinta}">${t=="+"?"+":"−"}</text>`);
- const tub=`stroke="${C.tubo}" stroke-width=".75" fill="none" stroke-linejoin="round"`,sq=W*.4,sqb=W*.3;
- const caja=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.caja}" stroke="${C.borde}" stroke-width=".3"/>`;
- const num=(x,y,v,sz)=>`<text x="${x}" y="${y}" font-family="Num,sans-serif" font-size="${sz}" text-anchor="middle" fill="${C.tinta}">${v}</text>`;
- if(t=="+"){for(let i=0;i<2;i++){const xs=X0+i*W+W*.44,ys=Ycab-sq-3.2,xt=X0+(i+1)*W+W*.24;
-   s.push(`<path d="M${xs+sq} ${ys+sq/2}H${xt}V${Yl+.6}" ${tub}/>`,caja(xs,ys,sq,sq),caja(xt-sqb*.47,Yl+.6,sqb,sqb*1.15));
-   if(e.lleva&&e.lleva[i+1]){s.push(num(xt,Yl+.6+sqb*1.0,"1",2.9));if(e.lleva[i+1]==2)s.push(num(xs+sq/2,ys+sq*.82,"1",3.6))}}}
- else{for(let i=0;i<2;i++){const cx=X0+i*W+W/2,cy=Ycab-4.6,r=2.5,tx=X0+(i+1)*W+W/2,sx=X0+(i+1)*W+W*.14,ex=sx+W*.105;
-   s.push(`<path d="M${cx+r*.7} ${cy+r*.7}C${cx+W*.55} ${cy+5} ${ex} ${cy-1.5} ${ex} ${Y1+FH*.4}" ${tub}/>`,`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${C.tubo}" stroke-width=".55"/>`,caja(sx,Y1+FH*.4,W*.21,FH*.36));
-   if(e.presta&&e.presta[i]!=null){s.push(num(cx,cy+1.25,e.presta[i],3.6),num(X0+(i+1)*W+W*.245,Y1+FH*.69,"1",3.7),`<line x1="${X0+i*W+W*.64-2.2}" y1="${Y1+FH*.62}" x2="${X0+i*W+W*.64+2.2}" y2="${Y1+FH*.54}" stroke="${C.tinta}" stroke-width=".45"/>`)}}}
- if(e.ab){const A=String(a).padStart(3," "),B=String(b).padStart(3," ");
-  for(let i=0;i<3;i++){const xn=X0+i*W+(t=="+"?W*.6:W*.64);
-   if(A[i]!=" ")s.push(num(xn,Y1+FH*(t=="+"?.76:.86),A[i],6.6));
-   if(B[i]!=" ")s.push(num(xn,Y2+FH*.78,B[i],6.6));}}
- if(e.res)for(let i=0;i<3;i++)if(e.res[i]!=null)s.push(num(X0+i*W+(t=="+"?W*.6:W*.64),Yl+FH*.86,e.res[i],6.6));
- s.push(`</svg>`);return s.join("")}
-// ---------- pasos ----------
-function hacerPasos(t,a,b){
- const P=[],res=t=="+"?a+b:a-b,nc=Math.max(ndig(a),ndig(b),ndig(res));
- const e={ab:false,res:[null,null,null],lleva:[0,0,0],presta:[null,null,null],col:null};
- const copia=()=>JSON.parse(JSON.stringify(e));
- const op=`${a} ${t=="+"?"+":"−"} ${b}`;
- P.push({tit:"La operación",txt:`Vamos a ${t=="+"?"sumar":"restar"} <b>${op}</b>.<br>Miramos cada número: ¿qué cifra son las <b>decenas (D)</b> y cuál las <b>unidades (U)</b>?`,e:copia()});
- e.ab=true;
- P.push({tit:"Colocamos los números",txt:t=="+"?`Escribimos el <b>${a}</b> arriba y el <b>${b}</b> debajo. Las unidades, debajo de las unidades (columna azul U), y las decenas, debajo de las decenas (columna roja D). El signo + va a la izquierda.`:`Escribimos el número mayor, <b>${a}</b>, arriba y el menor, <b>${b}</b>, debajo. Las unidades, debajo de las unidades (U), y las decenas, debajo de las decenas (D). El signo − va a la izquierda.`,e:copia()});
- if(t=="+"){
-  let ll=0;
-  for(let k=0;k<nc;k++){
-   const i=2-k,da=dig(a,k),db=dig(b,k),hayA=k<ndig(a),hayB=k<ndig(b);e.col=i;
-   const pr=k==0?"¡Empezamos SIEMPRE por las UNIDADES, a la derecha! ":"";
-   if(!hayA&&!hayB){ // solo baja la llevada
-    e.res[i]=ll;P.push({tit:`Sumamos las ${NOMCOL[i]}`,txt:`En las ${NOMCOL[i].toLowerCase()} no hay números, solo el <b>1 del tubo</b>. Lo escribimos abajo.`,e:copia()});break}
-   const g=Math.max(hayA?da:0,hayB?db:0),pq=Math.min(hayA?da:0,hayB?db:0)+(hayA&&hayB?0:0),otro=(hayA?da:0)+(hayB?db:0)-g,tot=g+otro+ll;
-   const seq=[];for(let v=g;v<=tot;v++)seq.push(v);
-   let txt=pr+`Sumamos la columna ${COLOR[i]}: `;
-   if(ll)txt+=`<b>1 del tubo + ${hayA?da:""}${hayA&&hayB?" + ":""}${hayB?db:""}</b>. ¡No te olvides de la llevada! `;
-   else txt+=`<b>${da} + ${db}</b>. `;
-   txt+=`Guardamos el <b>${g}</b> en la cabeza`;
-   if(ll&&otro)txt+=`, sumamos el 1 del tubo y ponemos <b>${otro}</b> dedos`;else if(ll)txt+=` y sumamos el 1 del tubo`;else if(otro)txt+=` y ponemos <b>${otro}</b> dedos en la mano`;else txt+=`. Más 0 se queda igual`;
-   txt+=`. Contamos hacia delante: ¡<b>${tot}</b>!`;
-   P.push({tit:`Sumamos las ${NOMCOL[i]}`,txt,fig:{cabeza:g,dedos:otro+ll,seq},e:copia()});
-   ll=0;
-   if(tot>=10&&k<2){e.res[i]=tot%10;e.lleva[i]=2;ll=1;
-    P.push({tit:"¡No caben dos números!",txt:`En la casilla solo cabe un número. Escribimos el <b>${tot%10}</b> abajo y el <b>1</b> en la entrada del tubo naranja. ¡El 1 viaja por el tubo hasta la casilla naranja de arriba, encima de las ${NOMCOL[i-1].toLowerCase()}!`,e:copia()});}
-   else{e.res[i]=tot;P.push({tit:"Escribimos el resultado",txt:`Escribimos el <b>${tot}</b> abajo, debajo de la línea negra, en la columna ${COLOR[i]}.`,e:copia()})}
-  }
- }else{
-  const top=[0,1,2].map(k=>dig(a,k));
-  for(let k=0;k<ndig(a);k++){
-   const i=2-k,hayB=k<ndig(b),db=hayB?dig(b,k):0;e.col=i;let tv=top[k];
-   const pr=k==0?"¡Empezamos SIEMPRE por las UNIDADES, a la derecha! ":"";
-   if(tv<db){
-    const izq=top[k+1];top[k+1]=izq-1;tv+=10;e.presta[i-1]=izq-1;
-    P.push({tit:"¿Me prestas una?",txt:pr+`Tendríamos que ir del ${db} de abajo al ${tv-10} de arriba… ¡pero el <b>${tv-10}</b> es más pequeño que el <b>${db}</b>! Pide ayuda a su vecino por el tubo naranja:<br><span class="dice">«¿ME PRESTAS UNA? SÍ, PERO LUEGO ME QUEDO SIN ELLA»</span><br>Tachamos el <b>${izq}</b>: ahora es un <b>${izq-1}</b> (en el circulito). El 1 que nos presta viaja por el tubo y el ${tv-10} se convierte en <b>${tv}</b>.`,e:copia()});
-   }
-   if(!hayB){e.res[i]=tv;P.push({tit:`Restamos las ${NOMCOL[i]}`,txt:`Abajo no hay número: bajamos el <b>${tv}</b> tal cual.`,e:copia()});continue}
-   const r=tv-db,seq=[];for(let v=db;v<=tv;v++)seq.push(v);
-   P.push({tit:`Restamos las ${NOMCOL[i]}`,txt:(tv>=10||k>0?"":pr)+`Restamos <b>${tv} − ${db}</b>. Guardamos el número de ABAJO, el <b>${db}</b>, en la cabeza. Cerramos el puño y sacamos dedos contando hacia delante hasta llegar al de ARRIBA, el <b>${tv}</b>. Hemos sacado <b>${r}</b> ${r==1?"dedo":"dedos"}.`,fig:{cabeza:db,dedos:r,seq},e:copia()});
-   const ultimo=k==ndig(a)-1&&r==0&&k>0;
-   if(!ultimo)e.res[i]=r;
-   P.push({tit:"Escribimos el resultado",txt:ultimo?`Da 0, y un 0 a la izquierda no hace falta escribirlo.`:`Escribimos el <b>${r}</b> abajo, debajo de la línea negra, en la columna ${COLOR[i]}.`,e:copia()});
-  }
- }
- e.col=null;
- P.push({tit:"Leemos el resultado",txt:`Juntamos las cifras de debajo de la línea: <b>${op} = ${res}</b>.`+(t=="+"&&P.some(x=>x.tit=="¡No caben dos números!")?` ¡Cuidado! El 1 del tubo naranja no se lee.`:""),fig:{seq:[`${op} = ${res}`]},e:copia()});
- return P}
-let T="+",A=48,B=25;
-function mostrar(){
- const x=PASOS[p];
- $("pp-esq").innerHTML=esquema(T,A,B,x.e);
- $("pp-tit").textContent=x.tit;$("pp-txt").innerHTML=x.txt;$("pp-fig").innerHTML=figura(x.fig);
- $("pp-cont").textContent=`Paso ${p+1} de ${PASOS.length}`;
- $("pp-puntos").innerHTML=PASOS.map((_,i)=>`<span class="${i<=p?"on":""}"></span>`).join("");
- $("pp-ant").disabled=p==0;$("pp-sig").disabled=p==PASOS.length-1;
- $("pp-ant").style.opacity=p==0?.4:1;$("pp-sig").style.opacity=p==PASOS.length-1?.4:1;
-}
-function empezar(){
- const t=$("pp-op").value,a=parseInt($("pp-a").value,10),b=parseInt($("pp-b").value,10);
- let m="";
- if(isNaN(a)||isNaN(b)||a<0||b<0||a>999||b>999)m="Escribe dos números entre 0 y 999.";
- else if(t=="+"&&a+b>999)m="El resultado no puede pasar de 999.";
- else if(t=="-"&&a<b)m="En la resta, el número de arriba tiene que ser mayor que el de abajo.";
- else if(t=="-"){for(let k=0;k<2;k++)if(dig(a,k)<dig(b,k)&&dig(a,k+1)==0&&k+1<ndig(a))m="Esta resta pide prestado a un 0. Prueba con otros números.";}
- $("pp-aviso").textContent=m;if(m)return;
- T=t;A=a;B=b;PASOS=hacerPasos(t,a,b);p=0;mostrar();
-}
-function azar(con){
- const t=$("pp-op").value,r=(x,y)=>x+Math.floor(Math.random()*(y-x+1));
- for(let i=0;i<999;i++){
-  let a,b;if(t=="+"){a=r(11,79);b=r(11,99-a)}else{a=r(21,98);b=r(11,a-1)}
-  if(b<10)continue;
-  const ll=t=="+"?(dig(a,0)+dig(b,0)>=10||dig(a,1)+dig(b,1)>=10):(dig(a,0)<dig(b,0));
-  if(t=="+"&&a+b>99)continue;
-  if(ll==con){$("pp-a").value=a;$("pp-b").value=b;break}
- }
- empezar()}
-$("pp-ir").onclick=empezar;$("pp-sin").onclick=()=>azar(false);$("pp-con").onclick=()=>azar(true);
-$("pp-op").onchange=()=>azar(true);
+ return `<svg viewBox="-12 0 ${m2>0?136:70} 104" role="img" aria-label="${n} dedos">${mano(m1,6)}${m2>0?mano(m2,72):""}</svg>`}
+function figura(f){if(!f)return "";let s="";if(f.cabeza!=null)s+=cabeza(f.cabeza);if(f.dedos!=null)s+=manos(f.dedos);
+ if(f.seq)s+=f.pts?`<div class="pp-seq pts">${f.seq.map((x,i)=>`<span${i==f.sel?' class="si"':""}>${x}</span>`).join("")}</div>`:`<div class="pp-seq">${f.seq.join(" → ")}</div>`;return s}
+// ---------- esquema: cada operación, con su medida ----------
+const ext=()=>$("pp-for").value=="ext";
+function esquema(op,e){let w,h,d;const f="Num,sans-serif";
+ if(op.t=="x"){const nb=nd(op.b),n=nd(op.a)+nb,W=nb==1?11.5:10;w=8+n*W+4;h=nb==1?55.7:2+10+alM(nb)-6.5+HH+(3+nb)*9.4+3;d=dM(1,2,op,e,{W,f,paso:1})}
+ else if(op.t==":"){const na=nd(op.a),nb=nd(op.b),W=9.4,hh=8.8;w=7+na*W+3.4+Math.max(nb,na-nb+1)*W+4;h=5.5+HH+filD(op,ext())*hh+3;d=dD(1,2,op,e,{W,f,h:hh,ext:ext(),paso:1})}
+ else{const n=ncol(op),W=11.5;w=8+n*W+4;h=55.7;d=dSR(1,2,op,e,{W,n,f,paso:1})}
+ return`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Esquema de la operación">${d}</svg>`}
+function mostrar(){const x=PASOS[p];$("pp-esq").innerHTML=esquema(OP,x.e);$("pp-tit").textContent=x.tit;$("pp-txt").innerHTML=x.txt;$("pp-fig").innerHTML=figura(x.fig);
+ $("pp-cont").textContent=`Paso ${p+1} de ${PASOS.length}`;$("pp-puntos").innerHTML=PASOS.map((_,i)=>`<span class="${i<=p?"on":""}"></span>`).join("");
+ $("pp-ant").disabled=p==0;$("pp-sig").disabled=p==PASOS.length-1;$("pp-ant").style.opacity=p==0?.4:1;$("pp-sig").style.opacity=p==PASOS.length-1?.4:1}
+const lee=v=>{v=v.trim().replace(/[\s\u00a0.]/g,"");return/^\d+(,\d{1,2})?$/.test(v)?parseFloat(v.replace(",",".")):NaN};
+function empezar(){const t=$("pp-op").value,x=lee($("pp-a").value),y=lee($("pp-b").value);let m="",op;
+ if(isNaN(x)||isNaN(y))m="Escribe dos números. Los decimales, con coma y como mucho dos cifras.";
+ else{const dec=x%1||y%1;if(dec&&(t=="x"||t==":"))m="Los decimales, de momento, solo en sumas y restas.";else{op={t,a:dec?Math.round(x*100):x,b:dec?Math.round(y*100):y,...(dec?{dec:1}:{})};m=fallo(op)}}
+ $("pp-aviso").textContent=m;if(m)return;OP=op;PASOS=pasos(op,ext());p=0;mostrar()}
+function pon(op){$("pp-a").value=fmt(op.a,op.dec);$("pp-b").value=fmt(op.b,op.dec);empezar()}
+function cambia(){const t=$("pp-op").value,L=TAM[gru(t)],v=$("pp-tam").value;$("pp-tam").innerHTML=L.map(([k,n,c])=>`<option value="${k}">${n} (${c})</option>`).join("");if(L.some(x=>x[0]==v))$("pp-tam").value=v;
+ $("pp-la").textContent=t==":"?"Dividendo":"Arriba";$("pp-lb").textContent=t==":"?"Divisor":"Abajo";$("pp-fc").hidden=t!=":";botones()}
+function botones(){const t=$("pp-op").value,k=$("pp-tam").value,uno=t=="x"&&!/x1$/.test(k);$("pp-sin").textContent=t==":"?"Ejemplo exacto":"Ejemplo sin llevadas";$("pp-con").textContent=t==":"?"Ejemplo con resto":uno?"Otro ejemplo":"Ejemplo con llevadas";$("pp-sin").hidden=uno}
+const ejemplo=ll=>pon(azar($("pp-op").value,$("pp-tam").value,ll,""));
+$("pp-ir").onclick=empezar;$("pp-sin").onclick=()=>ejemplo("no");$("pp-con").onclick=()=>ejemplo("si");
+$("pp-op").onchange=()=>{cambia();ejemplo("si")};$("pp-tam").onchange=()=>{botones();ejemplo("si")};$("pp-for").onchange=empezar;
+["pp-a","pp-b"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key=="Enter")empezar()}));
 $("pp-ant").onclick=()=>{if(p>0){p--;mostrar()}};$("pp-sig").onclick=()=>{if(p<PASOS.length-1){p++;mostrar()}};
 addEventListener("keydown",e=>{if(e.target.tagName=="INPUT"||e.target.tagName=="SELECT")return;if(e.key=="ArrowRight")$("pp-sig").click();if(e.key=="ArrowLeft")$("pp-ant").click()});
-$("pp-voz").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(($("pp-tit").textContent+". "+$("pp-txt").textContent).replace(/−/g," menos ").replace(/\+/g," más "));u.lang="es-ES";speechSynthesis.speak(u)}catch(e){}};
-if(document.fonts&&document.fonts.load)document.fonts.load("10px Num").finally(empezar);else empezar();
+$("pp-voz").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(($("pp-tit").textContent+". "+$("pp-txt").textContent).replace(/−/g," menos ").replace(/\+/g," más ").replace(/×/g," por ").replace(/(\d) : (\d)/g,"$1 entre $2").replace(/=/g," igual a "));u.lang="es-ES";speechSynthesis.speak(u)}catch(e){}};
+function inicio(){const q=new URLSearchParams(location.search),t={suma:"+",resta:"-",por:"x",entre:":"}[q.get("o")];if(t)$("pp-op").value=t;cambia();if(t&&q.get("a")&&q.get("b")){$("pp-a").value=q.get("a");$("pp-b").value=q.get("b")}empezar();if(!PASOS.length)ejemplo("si")}
+if(document.fonts&&document.fonts.load)document.fonts.load("10px Num").finally(inicio);else inicio();
 })();
 </script><footer><p class="pie1"><a href="../../../sobre-cole/">Sobre Cole</a> · <a href="../../../escribeme/">Escríbeme</a> · <a href="../../../licencias/">Licencias</a> · <a href="../../../privacidad/">Aviso legal y privacidad</a> · <a href="../../../novedades/">Novedades</a> · <a href="https://github.com/emceetea/cole">Repositorio</a></p><p>© 2026 Santiago Expósito Jiménez · Contenidos: Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1</p></footer></main><script>document.querySelectorAll(".nav,.subnav").forEach(function(n){var a=n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script></body></html>

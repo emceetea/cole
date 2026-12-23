@@ -16,6 +16,8 @@
 - **Mapa de España:** contornos de [Natural Earth](https://www.naturalearthdata.com/), de dominio público.
 - **Códigos QR de Colebot** (`assets/qr.js`): *QRCode for JavaScript*, de Kazuhiko Arase, licencia MIT.
 
-## El duende Bartolomé
+## Los personajes
 
-El duende Bartolomé, que sale en Colebot, es una creación de Santiago Expósito Jiménez. Protagoniza el libro «Bartolomé y la escuela de magia», de Sonia Albert Ramírez (autora) y Santiago Expósito Jiménez (ilustrador). El personaje no entra en la licencia Creative Commons: para usarlo fuera de Cole, pregunta antes.
+Sancho Ruedas, el duende Bartolomé, el oso Cresposo, Dadice, el conejo Alejo y Moci son creaciones de Santiago Expósito Jiménez. Si compartes material en el que salgan, cita al autor.
+
+Bartolomé protagoniza además el libro «Bartolomé y la escuela de magia», de Sonia Albert Ramírez (autora) y Santiago Expósito Jiménez (ilustrador). Por eso no entra en la licencia Creative Commons: para usarlo fuera de Cole, pregunta antes.
