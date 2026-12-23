@@ -71,7 +71,7 @@ dialog label{display:flex;gap:8px;padding:3px 0;cursor:pointer}
 @font-face{font-family:HL;src:url(../../../fuentes/prueba/Cole-Ligada.woff) format("woff")}@font-face{font-family:HLP;src:url(../../../fuentes/prueba/Cole-Ligada-Punteada.woff) format("woff")}@font-face{font-family:HI;src:url(../../../fuentes/prueba/Cole-Imprenta.woff) format("woff")}@font-face{font-family:HIP;src:url(../../../fuentes/prueba/Cole-Imprenta-Punteada.woff) format("woff")}
 #hoja{display:none}
 @page{size:A4;margin:12mm}
-@media print{body{background:#fff}body>*:not(#hoja){display:none!important}}
+@media print{#hoja *{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}body>*:not(#hoja){display:none!important}}
 body.imp>*:not(#hoja){display:none!important}
 body.imp #hoja{display:flex}
 #hoja{flex-direction:column;width:186mm;height:271mm;color:#000;background:#fff;font-family:Texto}
@@ -127,7 +127,7 @@ a{color:var(--ink)}
 </main><script>document.querySelectorAll(".nav,.subnav").forEach(function(n){var a=n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script>
 <div id="proy" role="dialog" aria-label="Proyección"><div class="pt"><h2 id="ph"></h2><span id="pd" class="tag"></span></div>
 <div class="pc" id="pcard"><div class="pn" id="pn"></div><div class="ptx" id="ptx"></div></div>
-<div class="pf"><span id="pi"></span><span><button id="pprev">← Anterior</button> <button id="pnext">Siguiente →</button> <button id="pcl">Cerrar (Esc)</button></span></div></div><dialog id="dh"><form method="dialog"><h3>Hoja para imprimir</h3>
+<div class="pf"><span id="pi"></span><span><button id="pint">Interactuar</button> <button id="pprev">← Anterior</button> <button id="pnext">Siguiente →</button> <button id="pcl">Cerrar (Esc)</button></span></div></div><dialog id="dh"><form method="dialog"><h3>Hoja para imprimir</h3>
 <fieldset><legend>¿Para qué es?</legend>
 <label><input type="radio" name="hm" value="dictar" checked> Para dictar: solo la pauta, sin el texto</label>
 <label><input type="radio" name="hm" value="copiar"> Para copiar: con el texto de modelo arriba</label></fieldset>
@@ -185,7 +185,7 @@ function card(d,i){const rr=d.rr.length?d.rr:[d.r];
  return `<article class="card"><div class="ch" style="background:${COL[d.f]}">${IC[d.tm]||""}<span class="n">N.º ${d.n}</span><span class="t">${esc(d.t)}</span></div>
  <div class="cb"><div class="tags"><span class="tag">${NIV[d.l]}</span><span class="tag ${d.f}">${DIF[d.f]}</span>${rr.map(r=>`<span class="tag">${esc(RN[r]||r)}</span>`).join("")}<span class="tag">${d.w} palabras</span><span class="tag">${esc(d.tn)}</span></div>
  <div class="tx ${d.f}">${hl(d.x)}</div><div class="kw"><b>Palabras clave:</b> ${hl(d.k.join(", "))}</div>
- <div class="acc"><button class="btn pq" onclick="proy(${i})">Proyectar</button><button class="btn sec pq" aria-pressed="${FAV.has(d.n)}" onclick="togFav(${d.n},this)">${FAV.has(d.n)?"★ Guardado":"☆ Guardar"}</button><a class="btn sec pq" href="../nivel${d.l}/proyectable-nivel${d.l}.pdf#page=${d.s}" target="_blank">Abrir en el PDF proyectable</a><button class="btn sec pq" onclick="copiar(${i},this)">Copiar texto</button><button class="btn sec pq" onclick="abrirHoja(${i})">Imprimir hoja</button><span class="kw">Cuaderno, p. ${d.p}</span></div></div></article>`}
+ <div class="acc"><button class="btn pq" onclick="proy(${i})">Proyectar</button><button class="btn sec pq" aria-pressed="${FAV.has(d.n)}" onclick="togFav(${d.n},this)">${FAV.has(d.n)?"★ Guardado":"☆ Guardar"}</button><a class="btn sec pq" href="../dinamicas/?n=${d.n}">Modalidades</a><a class="btn sec pq" href="../nivel${d.l}/proyectable-nivel${d.l}.pdf#page=${d.s}" target="_blank">Abrir en el PDF proyectable</a><button class="btn sec pq" onclick="copiar(${i},this)">Copiar texto</button><button class="btn sec pq" onclick="abrirHoja(${i})">Imprimir hoja</button><span class="kw">Cuaderno, p. ${d.p}</span></div></div></article>`}
 function render(){res=filt();shown=30;$("nr").textContent=st.r.size?`(${st.r.size} marcadas)`:"";$("nt").textContent=st.t.size?`(${st.t.size} marcados)`:"";draw()}
 function draw(){$("cnt").textContent=res.length==1?"1 dictado":res.length+" dictados";$("pall").style.display=$("azar").style.display=res.length?"":"none";
  $("out").innerHTML=res.length?res.slice(0,shown).map(card).join(""):'<div class="vacio">Ningún dictado cumple todos esos filtros. Prueba a quitar alguno.</div>';
@@ -199,7 +199,7 @@ function showP(){const d=res[pi];$("ph").textContent=(RN[d.r]||d.r);$("pd").text
 function fitP(){const e=$("ptx");e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollHeight>e.clientHeight+2&&f>12){f*=.94;e.style.fontSize=f+"px"}}
 window.addEventListener("resize",()=>{if($("proy").classList.contains("on"))fitP()});
 function cerrar(){$("proy").classList.remove("on");if(document.fullscreenElement)document.exitFullscreen()}
-$("pall").onclick=()=>proy(0);$("azar").onclick=()=>proy(Math.floor(Math.random()*res.length));$("pnext").onclick=()=>{pi=(pi+1)%res.length;showP()};$("pprev").onclick=()=>{pi=(pi-1+res.length)%res.length;showP()};$("pcl").onclick=cerrar;
+$("pall").onclick=()=>proy(0);$("azar").onclick=()=>proy(Math.floor(Math.random()*res.length));$("pnext").onclick=()=>{pi=(pi+1)%res.length;showP()};$("pprev").onclick=()=>{pi=(pi-1+res.length)%res.length;showP()};$("pcl").onclick=cerrar;$("pint").onclick=()=>{location.href="../dinamicas/?n="+res[pi].n+"&p=1"};
 document.addEventListener("keydown",e=>{if(!$("proy").classList.contains("on"))return;if(e.key=="ArrowRight"||e.key==" "){e.preventDefault();$("pnext").click()}else if(e.key=="ArrowLeft")$("pprev").click();else if(e.key=="Escape")cerrar()});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)$("proy").classList.remove("on")});
 async function copiar(i,b){const d=res[i];try{await navigator.clipboard.writeText(d.t+"\n\n"+d.x);b.textContent="Copiado"}catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.card').querySelector('.tx'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Texto seleccionado: Ctrl+C"}setTimeout(()=>b.textContent="Copiar texto",2500)}
@@ -216,7 +216,7 @@ function imprimir(d){const modo=document.querySelector("input[name=hm]:checked")
  const hp=$("hp"),mm=hp.getBoundingClientRect().width/186,rowmm=pau=="tres"?B*4:B*3.4,n=Math.max(1,Math.floor(hp.clientHeight/(rowmm*mm)));
  const W=186,H=n*rowmm;let g="";
  for(let k=0;k<n;k++){const y=k*rowmm+(pau=="tres"?B*0.5:0);
-  if(pau=="tres"){g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#000" stroke-width=".12"/><line x1="0" x2="${W}" y1="${y+B}" y2="${y+B}" stroke="#000" stroke-width=".12" stroke-dasharray="1 .8"/><line x1="0" x2="${W}" y1="${y+2*B}" y2="${y+2*B}" stroke="#000" stroke-width=".3"/><line x1="0" x2="${W}" y1="${y+3*B}" y2="${y+3*B}" stroke="#000" stroke-width=".12"/>`}
+  if(pau=="tres"){g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#000" stroke-width=".16"/><line x1="0" x2="${W}" y1="${y+B}" y2="${y+B}" stroke="#000" stroke-width=".3"/><line x1="0" x2="${W}" y1="${y+2*B}" y2="${y+2*B}" stroke="#000" stroke-width=".3"/><line x1="0" x2="${W}" y1="${y+3*B}" y2="${y+3*B}" stroke="#000" stroke-width=".16"/>`}
   else{const yb=y+rowmm-B*0.6;g+=`<line x1="0" x2="${W}" y1="${yb}" y2="${yb}" stroke="#000" stroke-width=".25"/>`}}
  hp.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="height:${H}mm">${g}</svg>`;
  const fin=()=>{document.body.classList.remove("imp");removeEventListener("afterprint",fin)};addEventListener("afterprint",fin);

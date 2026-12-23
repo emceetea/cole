@@ -264,9 +264,10 @@ mark.vo-k{background:linear-gradient(transparent 55%,#ffe27a 55%);color:inherit;
 .vo-pc .vo-imp{font-size:26px}.vo-pc .vo-lig{font-size:26px}
 .f8 .vo-pc .vo-imp,.f8 .vo-pc .vo-lig{font-size:21px}
 .vo-pc .vo-fr{font-size:12.5px;flex:none;margin:2mm 0 0}
-.vo-pauta{height:15mm;margin-top:2mm;background:linear-gradient(#5b666c,#5b666c) 0 0/100% .5px no-repeat,linear-gradient(#9aa3a8,#9aa3a8) 0 5mm/100% .4px no-repeat,linear-gradient(#9aa3a8,#9aa3a8) 0 10mm/100% .4px no-repeat,linear-gradient(#5b666c,#5b666c) 0 15mm/100% .6px no-repeat}
-.f8 .vo-pauta{height:12mm;background:linear-gradient(#5b666c,#5b666c) 0 0/100% .5px no-repeat,linear-gradient(#9aa3a8,#9aa3a8) 0 4mm/100% .4px no-repeat,linear-gradient(#9aa3a8,#9aa3a8) 0 8mm/100% .4px no-repeat,linear-gradient(#5b666c,#5b666c) 0 12mm/100% .6px no-repeat}
+.vo-pauta{height:15mm;margin-top:2mm;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cpath d='M0 8h100M0 292h100' stroke='%23111' stroke-width='4'/%3E%3Cpath d='M0 102.67h100M0 197.33h100' stroke='%23111' stroke-width='7'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.f8 .vo-pauta{height:12mm}
 @media print{
+ .vo-hoja,.vo-hoja *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  @page{size:A4;margin:0}
  body *{visibility:hidden}
  #vo-hojas,#vo-hojas *{visibility:visible}
@@ -681,7 +682,7 @@ function sopa(words,N,diag){const g=Array.from({length:N},()=>Array(N).fill(""))
   if(y+dy*(w.length-1)>=N||x+dx*(w.length-1)>=N)continue;let ok=true;for(let i=0;i<w.length;i++){const c=g[y+dy*i][x+dx*i];if(c&&c!=w[i]){ok=false;break}}
   if(ok){for(let i=0;i<w.length;i++)g[y+dy*i][x+dx*i]=w[i];pos[w]=[y,x,dy,dx];hecho=true}}}
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!g[y][x])g[y][x]=LETRAS[Math.floor(Math.random()*27)];return {g,pos}}
-function imprimeHoja(titulo,html){const w=window.open("","_blank");if(!w)return;w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>body{font-family:Arial,sans-serif;color:#000;margin:12mm}h1{font-size:22pt;margin:0 0 4mm}table{border-collapse:collapse;margin:4mm 0}td{width:9mm;height:9mm;border:1px solid #000;text-align:center;font-size:15pt;font-weight:700}td.n{border:none}td.v{border:none}.num{font-size:7pt;position:relative;top:-3.5mm;left:-2.5mm;font-weight:400}ol,ul{font-size:13pt;line-height:1.5}.nombre{font-size:13pt;margin-bottom:4mm}@font-face{font-family:ImprentaB;src:url(../../fuentes/prueba/Cole-Imprenta-Bold.woff) format("woff");font-display:swap}
+function imprimeHoja(titulo,html){const w=window.open("","_blank");if(!w)return;w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>${[["Texto",400,"cole-texto"],["Texto",700,"cole-texto-bold"],["Titular",400,"cole-titular"]].map(([f,g,a])=>`@font-face{font-family:${f};font-weight:${g};src:url(${new URL("../../assets/"+a+".woff",location.href)})}`).join("")}body{font-family:Texto,Arial,sans-serif;color:#000;margin:12mm}h1{font-family:Titular,Arial,sans-serif;font-weight:400;font-size:26pt;margin:0 0 4mm}table{border-collapse:collapse;margin:4mm 0}td{width:9mm;height:9mm;border:1px solid #000;text-align:center;font-size:15pt;font-weight:700}td.n{border:none}td.v{border:none}.num{font-size:7pt;position:relative;top:-3.5mm;left:-2.5mm;font-weight:400}ol,ul{font-size:13pt;line-height:1.5}.nombre{font-size:13pt;margin-bottom:4mm}@font-face{font-family:ImprentaB;src:url(../../fuentes/prueba/Cole-Imprenta-Bold.woff) format("woff");font-display:swap}
 @font-face{font-family:ImprentaN;src:url(../../fuentes/prueba/Cole-Imprenta.woff) format("woff");font-display:swap}
 @font-face{font-family:ColeSerif;src:url(../../fuentes/prueba/Cole-Serif.woff) format("woff");font-display:swap}.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:middle;font-family:Texto;text-transform:none;letter-spacing:0}
 .tag.prep{border:1.5px dashed var(--ink);background:var(--sulf)}.tag.ok{border:1.5px solid var(--ink);background:var(--turq)}
@@ -878,16 +879,17 @@ mark.vo-k{background:linear-gradient(transparent 55%,#ffe27a 55%);color:inherit;
 .vo-pc .vo-imp{font-size:26px}.vo-pc .vo-lig{font-size:26px}
 .f8 .vo-pc .vo-imp,.f8 .vo-pc .vo-lig{font-size:21px}
 .vo-pc .vo-fr{font-size:12.5px;flex:none;margin:2mm 0 0}
-.vo-pauta{height:15mm;margin-top:2mm;background:linear-gradient(#5b666c,#5b666c) 0 0/100% .5px no-repeat,linear-gradient(#9aa3a8,#9aa3a8) 0 5mm/100% .4px no-repeat,linear-gradient(#9aa3a8,#9aa3a8) 0 10mm/100% .4px no-repeat,linear-gradient(#5b666c,#5b666c) 0 15mm/100% .6px no-repeat}
-.f8 .vo-pauta{height:12mm;background:linear-gradient(#5b666c,#5b666c) 0 0/100% .5px no-repeat,linear-gradient(#9aa3a8,#9aa3a8) 0 4mm/100% .4px no-repeat,linear-gradient(#9aa3a8,#9aa3a8) 0 8mm/100% .4px no-repeat,linear-gradient(#5b666c,#5b666c) 0 12mm/100% .6px no-repeat}
+.vo-pauta{height:15mm;margin-top:2mm;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cpath d='M0 8h100M0 292h100' stroke='%23111' stroke-width='4'/%3E%3Cpath d='M0 102.67h100M0 197.33h100' stroke='%23111' stroke-width='7'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.f8 .vo-pauta{height:12mm}
 @media print{
+ .vo-hoja,.vo-hoja *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  @page{size:A4;margin:0}
  body *{visibility:hidden}
  #vo-hojas,#vo-hojas *{visibility:visible}
  #vo-hojas{position:absolute;left:0;top:0;gap:0;display:block;zoom:1}
  .vo-hoja{box-shadow:none;break-after:page;page-break-after:always}
 }
-</style></head><body><div class="nombre">Nombre: ______________________________ Fecha: ____________</div><h1 aria-label="${esc(titulo)}"><span aria-hidden="true"><span style="color:#4f8f33">$</span><span style="color:#6e9a2c">{</span><span style="color:#2e7d5b">e</span><span style="color:#8a5c30">s</span><span style="color:#2f7aa3">c</span><span style="color:#4f8f33">(</span><span style="color:#6e9a2c">t</span><span style="color:#2e7d5b">i</span><span style="color:#8a5c30">t</span><span style="color:#2f7aa3">u</span><span style="color:#4f8f33">l</span><span style="color:#6e9a2c">o</span><span style="color:#2e7d5b">)</span><span style="color:#8a5c30">}</span></span></h1>${html}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+</style></head><body><div class="nombre">Nombre: ______________________________ Fecha: ____________</div><h1 aria-label="${esc(titulo)}"><span aria-hidden="true"><span style="color:#4f8f33">$</span><span style="color:#6e9a2c">{</span><span style="color:#2e7d5b">e</span><span style="color:#8a5c30">s</span><span style="color:#2f7aa3">c</span><span style="color:#4f8f33">(</span><span style="color:#6e9a2c">t</span><span style="color:#2e7d5b">i</span><span style="color:#8a5c30">t</span><span style="color:#2f7aa3">u</span><span style="color:#4f8f33">l</span><span style="color:#6e9a2c">o</span><span style="color:#2e7d5b">)</span><span style="color:#8a5c30">}</span></span></h1>${html}<script>window.onload=()=>document.fonts.ready.then(()=>window.print())<\/script></body></html>`);w.document.close()}
 function gSopa(t,ps){const ws=shuffle(ps.filter(p=>!p.w.includes(" ")&&p.w.length<=10)).slice(0,8);const W=ws.map(p=>MAYUS(p.w));const exp=(NIVT[t]||NDEF[TEMA[t].c])=="r";const N=exp?12:10;const {g,pos}=sopa(W,N,exp);
  const halladas=new Set();let ini=null;
  const pinta=()=>{J().innerHTML=`<div class="vo-sopa"><div class="rej" style="grid-template-columns:repeat(${N},1fr)">${g.map((f,y)=>f.map((c,x)=>`<button data-y="${y}" data-x="${x}">${c}</button>`).join("")).join("")}</div>
