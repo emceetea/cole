@@ -105,8 +105,9 @@ function flota(k,o){if(HO[k])return;const nuevo=!FL[k],G=FL[k]={x:20,y:20,z:1,..
  ti.addEventListener("pointerdown",e=>{e.preventDefault();const b=h.getBoundingClientRect(),w=b.width/zr,X=e.clientX;ti.setPointerCapture(e.pointerId);const m=v=>{G.z=tope((b.width+v.clientX-X)/w);h.style.setProperty("--z",zr=G.z);G.x=innerWidth-b.left-h.offsetWidth;G.y=innerHeight-b.top-h.offsetHeight;colo()},f=()=>{ti.removeEventListener("pointermove",m);guarda()};ti.addEventListener("pointermove",m);ti.addEventListener("pointerup",f,{once:true});ti.addEventListener("pointercancel",f,{once:true})});
  r.addEventListener("keydown",e=>{e.stopPropagation();if(e.target!=ba)return;const p={ArrowLeft:[30,0],ArrowRight:[-30,0],ArrowUp:[0,30],ArrowDown:[0,-30]}[e.key];if(p){e.preventDefault();G.x+=p[0];G.y+=p[1];colo();guarda()}else if(e.key=="+"||e.key=="-"){G.z=tope(G.z*(e.key=="+"?1.15:.87));colo();guarda()}});
  r.addEventListener("click",e=>{const b=e.target.closest(".ba_ button");if(!b)return;if(b.dataset.m)R.modo(b.dataset.m);else if(b.dataset.a=="cierra")cierra(k);else if(b.dataset.a=="fuera"){if(ventana(k))cierra(k,1)}});
+ const RO="ResizeObserver"in window?new ResizeObserver(()=>colo()):null;if(RO)RO.observe(pa);   // si crece por dentro, que no se salga
  const vigila=setInterval(()=>{if(!h.isConnected){arriba();colo()}},400);   // por si la página vuelve a pintar el sitio donde está
- h.cole={colo,arriba,quita(){clearInterval(vigila);vista.quita();h.remove()}}}
+ h.cole={colo,arriba,quita(){clearInterval(vigila);if(RO)RO.disconnect();vista.quita();h.remove()}}}
 /** cierra un panel. Si el reloj seguía en marcha y no se ha pasado a otra ventana, se para */
 function cierra(k,sigue){const h=HO[k];if(!h)return;delete HO[k];h.cole.quita();delete FL[k];pon("cole-flota",Object.keys(FL).length?FL:null);if(k=="r"&&!sigue&&!VIS.length){if(S.f)R.para();calla()}dispatchEvent(new CustomEvent("cole-flota-cierra",{detail:k}))}
 const DONDE={r:"../aula/temporizador/?ventana=1",s:"../aula/secuenciador/?ventana=1"},MEDIDA={r:[430,430],s:[430,620]};
