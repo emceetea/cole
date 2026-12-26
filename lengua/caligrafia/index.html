@@ -288,13 +288,18 @@ function maqueta(G){faltan=0;const[W,H]=PAP(),M=MG(),w=W-2*M,O=[],x0=M,x1=W-M,b=
    else if(al<=piso-(M+12)&&F.length){cierra();abre()}
    else{let n=0,s=0;while(n<r.length&&s+r[n].al<=lib+.01)s+=r[n++].al;if(!n&&!F.length)n=1;if(n){const q=r.slice(0,n);pon(q,r.d);const z=r.slice(n);z.d=r.d;z.uc=r.uc;if(z.length)L[i]=z;else i++;if(!z.length)continue}cierra();abre()}}
   cierra()}
- if(S.po2&&O.length)O.unshift({s:portada(W,H),t:"Portada"});return O}
+ // detrás de la portada va el abecedario: así, a doble cara, la minúscula y su mayúscula caen en la misma hoja
+ if(S.po2&&O.length)O.unshift({s:portada(W,H),t:"Portada"},...(S.t=="letra"?[{s:abece(W,H)+firma0(W,H),t:"El abecedario"}]:[]));return O}
+const firma0=(W,H)=>nor("Cole · emceetea.github.io/cole · CC BY-NC-SA 4.0",W-MG(),H-MG()+2.6,2.3,{a:"end",c:"#777"});
+/** todas las letras, con sus flechas, en una hoja */
+function abece(W,H){const M=MG(),f=fam("f"),c=W>H?7:4,r=W>H?4:7,z=W<150?7:9,y0=M+z+4,cw=(W-2*M+4)/c,ch=(H-M-y0-3)/r,g=.75,b=Math.min((ch-3)/3.3,...SOLO.map(l=>(cw-8)/(an(MAY(l),f)+an(l,f)+g)));let o=nor("El abecedario",M,M+z*.82,z,{f:"Titular"});
+ SOLO.forEach((l,i)=>{const x=M+(i%c)*cw,y=y0+(i/c|0)*ch+(ch-3*b)/2+2*b,A=an(MAY(l),f)*b,w=A+an(l,f)*b+g*b,u=x+(cw-4-w)/2;o+=pauta(x,x+cw-4,y,b,"4")+tx(MAY(l),u,y,b,f)+tx(l,u+A+g*b,y,b,f)});return o}
 const lt=(t,z)=>{lz.font="100px Titular";return lz.measureText(t).width/100*z};
 /** portada para cuando sale un cuaderno */
-function portada(W,H){const f=fam(),t=S.ti?parte2(S.ti,W-50):["Mi cuaderno","de letra"],B=Math.min(15,(W-50)/Math.max(...t.map(q=>an(q,f))));let o="",y=H*.2;t.forEach(q=>{o+=pauta(20,W-20,y+2*B,B,"4")+tx(q,26,y+2*B,B,f);y+=3*B+5});
- const D3=S.t=="letra"?LET.filter(l=>S.L.includes(l)).slice(0,3).map(l=>D.l[l].d):S.t=="trazos"?D.t.filter(q=>S.T.includes(q[0])).slice(0,3).map(q=>q[2]):["lengua/expresion-escrita/iconos/lapiz.svg","lengua/expresion-escrita/iconos/estrella.svg","lengua/expresion-escrita/iconos/cuaderno.svg"],z=Math.min(46,(W-60)/3);
- D3.forEach((d,i)=>{o+=dib(d,W/2+(i-(D3.length-1)/2)*(z+9)-z/2,H*.55,z,z)});y=H*.86;o+=nor("Nombre:",26,y,6.5,{n:1})+lin(26+NW("Nombre:")*6.5/4.1+1,y+1.2,W-26,y+1.2,.4,"#222")+nor("Curso:",26,y+14,6.5,{n:1})+lin(26+NW("Curso:")*6.5/4.1+1,y+15.2,W-26,y+15.2,.4,"#222");
- return `<path d="M20 ${r2(H*.14)}V${r2(H*.5)}" stroke="#777" stroke-width=".5"/>`+marco(8,8,W-16,H-16,6,.8).replace('fill="#fff"','fill="none"')+o}
+function portada(W,H){const f=fam(),t=S.ti?parte2(S.ti,W-50):["Mi cuaderno","de letra"],hz=W>H,B=Math.min(hz?11.5:15,(W-50)/Math.max(...t.map(q=>an(q,f))));let o="",y=H*(hz?.12:.2);t.forEach(q=>{o+=pauta(20,W-20,y+2*B,B,"4")+tx(q,26,y+2*B,B,f);y+=3*B+5});
+ const D3=S.t=="letra"?LET.filter(l=>S.L.includes(l)).slice(0,3).map(l=>D.l[l].d):S.t=="trazos"?D.t.filter(q=>S.T.includes(q[0])).slice(0,3).map(q=>q[2]):["lengua/expresion-escrita/iconos/lapiz.svg","lengua/expresion-escrita/iconos/estrella.svg","lengua/expresion-escrita/iconos/cuaderno.svg"],z=Math.min(hz?40:46,(W-60)/3);
+ D3.forEach((d,i)=>{o+=dib(d,W/2+(i-(D3.length-1)/2)*(z+9)-z/2,H*(hz?.53:.55),z,z)});y=H*(hz?.83:.86);o+=nor("Nombre:",26,y,6.5,{n:1})+lin(26+NW("Nombre:")*6.5/4.1+1,y+1.2,W-26,y+1.2,.4,"#222")+nor("Curso:",26,y+14,6.5,{n:1})+lin(26+NW("Curso:")*6.5/4.1+1,y+15.2,W-26,y+15.2,.4,"#222");
+ return `<path d="M20 ${r2(H*(hz?.08:.14))}V${r2(H*(hz?.5:.5))}" stroke="#777" stroke-width=".5"/>`+marco(8,8,W-16,H-16,6,.8).replace('fill="#fff"','fill="none"')+o}
 const parte2=(t,w)=>{const o=[];let u="";for(const p of t.split(/\s+/)){const v=u?u+" "+p:p;if(u&&an(v,fam())*11>w){o.push(u);u=p}else u=v}o.push(u);return o};
 /** hojas listas para enseñar o imprimir: con «dos en una», cada una va dos veces en la misma hoja (los nombres, de dos en dos) */
 function pliegos(){const L=hojas(),[W,H]=PAP(),sv=(c,w,h,t)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${E(t)}">${c}</svg>`;
@@ -336,7 +341,7 @@ let masOp=false;
 function panel(){const L=S.t=="papel",T=S.t=="trazos",O=S.t=="oraciones";
  const ren=T?"":opc("pa","Renglones",[["4","Cuatro líneas"],["2","Dos líneas"],["1","Una línea"],["v","Cuadrovía"],["c","Cuadrícula"],["0","Sin líneas"]].filter(x=>!L||x[0]!="0"),S.pa)+("42v".includes(S.pa)?opc("fr","Franja del centro",[["g","Gris"],["a","Azul"],["n","Blanca"]],S.fr):"");
  const hoja=opc("ho","Hoja",[["v","Vertical"],["h","Apaisada"],["2",S.t=="nombres"?"Dos en una":"Dos iguales en una"]],S.ho)
- +`<div class="ca-op"><span id="ko-qu">Qué lleva</span><div class="ca-r" role="group" aria-labelledby="ko-qu">${[["cb","Nombre y fecha"],...(["letra","palabras","trazos"].includes(S.t)?[["di","Dibujos"]]:[]),...(L||T?[]:[["ro","Rodea lo mejor"]]),...(L?[]:[["po2","Portada"]])].map(([k,t])=>bot(`data-o="${k}" data-v="x"`,t,S[k])).join("")}</div></div>`
+ +`<div class="ca-op"><span id="ko-qu">Qué lleva</span><div class="ca-r" role="group" aria-labelledby="ko-qu">${[["cb","Nombre y fecha"],...(["letra","palabras","trazos"].includes(S.t)?[["di","Dibujos"]]:[]),...(L||T?[]:[["ro","Rodea lo mejor"]]),...(L?[]:[["po2",S.t=="letra"?"Portada y abecedario":"Portada"]])].map(([k,t])=>bot(`data-o="${k}" data-v="x"`,t,S[k])).join("")}</div></div>`
  +`<label for="kq-ti">Título <small>(${L?"si quieres que lleve":"si lo dejas vacío, se pone solo"})</small></label><input type="text" id="kq-ti" data-s="ti" maxlength="60" value="${E(S.ti)}">`;
  $("ca-o").innerHTML=(L||T?"":opc("le","Letra",[["l","Ligada","le-L"],["i","Imprenta","le-I"]],S.le))+opc("b",T?"Tamaño":"Altura de la letra «a»",[3,3.5,4,5,6,8,10].map(n=>[n,String(n).replace(".",",")+" mm"]),S.b)
  +(L||T?"":`<div class="ca-op"><span id="ko-st">Para repasar</span><div class="ca-r" role="group" aria-labelledby="ko-st">${[["f","Con flechas"],["p","Punteada"],["c","A medio trazar"],["h","Hueca"],["g","En gris"]].map(([k,t])=>bot(`data-o="${k}" data-v="x"`,t,S[k])).join("")}</div></div>`
