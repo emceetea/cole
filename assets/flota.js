@@ -65,7 +65,7 @@ function reloj(z,{g=false,al,so}={}){
  const pulsa=e=>{const b=e.target.closest("[data-a]");if(!b){if(S.z)silencio();return}if(!z.contains(b))return;const a=b.dataset.a;if(a=="ya"){if(S.f)R.para();else{activa();R.empieza()}}else if(a=="cero")R.deCero();else if(a=="cya")S.c.i?R.cPara():R.cEmpieza();else if(a=="ccero")R.cCero();else if(a=="cvu")R.cVuelta();else if(a in PASO)R.suma(PASO[a]);else if(a[0]=="q")R.elige(a.slice(1)*60);else if(a=="son"){if(mudo&&S.f&&S.v)return prepara();menu(z,b,al)}},W=z.ownerDocument.defaultView;
  z.addEventListener("click",pulsa);VIS.push(V);V.r=W.setInterval(()=>{mira();V.late()},100);V.monta();despierta();return V}
 /** otra vista que depende del reloj (el paso de una secuencia): se le avisa en cada latido */
-function vista(z,late){const W=z.ownerDocument.defaultView,V={late,monta:late,quita(){VIS=VIS.filter(v=>v!=V);W.clearInterval(r)}},r=W.setInterval(()=>{mira();late()},200);VIS.push(V);despierta();return V}
+function vista(z,late){const W=z.ownerDocument.defaultView,V={sec:1,late,monta:late,quita(){VIS=VIS.filter(v=>v!=V);W.clearInterval(r)}},r=W.setInterval(()=>{mira();late()},200);VIS.push(V);despierta();return V}
 const PASO={"m+":60,"m-":-60,"s+":10,"s-":-10,"+1":60,"-1":-60};
 /** la lista de sonidos, dentro del panel: al tocar uno, suena y queda elegido */
 function menu(z,b,al){const m=z.ownerDocument.createElement("div");m.className="me_";z.classList.add("co_me");const fuera=()=>{m.remove();z.classList.remove("co_me");calla();if(S.f)prepara();al&&al();b.focus()};m.innerHTML=`${SONIDOS.map(([t,L])=>`<p>${t}</p><div>${L.map(([k,n])=>`<button type="button" data-s="${k}" aria-pressed="${S.v&&S.s==k}">${n}</button>`).join("")}</div>`).join("")}<p>Volumen</p><div>${["Sin sonido","Bajo","Medio","Alto"].map((n,i)=>`<button type="button" data-v="${i}" aria-pressed="${S.v==i}">${n}</button>`).join("")}</div><button type="button" class="ok_" data-ok="1">Listo</button>`;
@@ -106,10 +106,10 @@ function flota(k,o){if(HO[k])return;const nuevo=!FL[k],G=FL[k]={x:20,y:20,z:1,..
  r.addEventListener("keydown",e=>{e.stopPropagation();if(e.target!=ba)return;const p={ArrowLeft:[30,0],ArrowRight:[-30,0],ArrowUp:[0,30],ArrowDown:[0,-30]}[e.key];if(p){e.preventDefault();G.x+=p[0];G.y+=p[1];colo();guarda()}else if(e.key=="+"||e.key=="-"){G.z=tope(G.z*(e.key=="+"?1.15:.87));colo();guarda()}});
  r.addEventListener("click",e=>{const b=e.target.closest(".ba_ button");if(!b)return;if(b.dataset.m)R.modo(b.dataset.m);else if(b.dataset.a=="cierra")cierra(k);else if(b.dataset.a=="fuera"){if(ventana(k))cierra(k,1)}});
  const RO="ResizeObserver"in window?new ResizeObserver(()=>colo()):null;if(RO)RO.observe(pa);   // si crece por dentro, que no se salga
- const vigila=setInterval(()=>{if(!h.isConnected){arriba();colo()}},400);   // por si la página vuelve a pintar el sitio donde está
+ marca();const vigila=setInterval(()=>{if(!h.isConnected){arriba();colo()}},400);   // por si la página vuelve a pintar el sitio donde está
  h.cole={colo,arriba,quita(){clearInterval(vigila);if(RO)RO.disconnect();vista.quita();h.remove()}}}
-/** cierra un panel. Si el reloj seguía en marcha y no se ha pasado a otra ventana, se para */
-function cierra(k,sigue){const h=HO[k];if(!h)return;delete HO[k];h.cole.quita();delete FL[k];pon("cole-flota",Object.keys(FL).length?FL:null);if(k=="r"&&!sigue&&!VIS.length){if(S.f)R.para();calla()}dispatchEvent(new CustomEvent("cole-flota-cierra",{detail:k}))}
+/** cierra un panel. Si el reloj seguía en marcha y ya no se ve en ningún sitio, se queda en pausa */
+function cierra(k,sigue){const h=HO[k];if(!h)return;const foco=document.activeElement==h;delete HO[k];h.cole.quita();if(foco&&IC)IC.focus({preventScroll:true});delete FL[k];pon("cole-flota",Object.keys(FL).length?FL:null);marca();if(!sigue&&!VIS.some(v=>!v.sec||COLE_SEC.corre()>=0)){if(S.f)R.para();if(S.c.i)R.cPara();calla()}dispatchEvent(new CustomEvent("cole-flota-cierra",{detail:k}))}
 const DONDE={r:"../aula/temporizador/?ventana=1",s:"../aula/secuenciador/?ventana=1"},MEDIDA={r:[430,430],s:[430,620]};
 function ventana(k){const[w,h]=MEDIDA[k],v=window.open(new URL(DONDE[k],BASE).href,"cole-"+k,`popup=yes,width=${w},height=${h},left=${Math.max(0,screen.availWidth-w-30)},top=60`);if(v)v.focus();return v}
 /** en Chrome y en Edge, una ventanita que se queda encima de todos los programas */
@@ -126,7 +126,11 @@ addEventListener("focus",()=>{if(S.f&&VIS.length&&!enCola.length)prepara()});
 addEventListener("pointerdown",()=>{if(mudo&&S.f&&VIS.length)prepara()},true);
 addEventListener("resize",()=>{for(const h of Object.values(HO))h.cole.colo()});
 document.addEventListener("fullscreenchange",()=>{for(const h of Object.values(HO)){h.cole.arriba();h.cole.colo()}});
-window.COLE={reloj,vista,encaja,flota,cierra,ventana,encima,toca,calla,activa,R,SONIDOS,NSON,CSS,FUENTE,BASE,ico,bo,tic:()=>S,queda,enTexto,abierto:k=>!!HO[k],puedeEncima:"documentPictureInPicture"in window};
+// ---------- el icono del menú: saca el reloj, y lo recoge ----------
+const IC=document.querySelector(".nav .reloj"),marca=()=>{if(IC)IC.setAttribute("aria-pressed",!!HO.r)};
+function icono(){if(HO.r)return cierra("r");flota("r");HO.r.shadowRoot.querySelector(".ya_").focus({preventScroll:true})}
+if(IC){IC.setAttribute("role","button");marca();IC.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();icono()});IC.addEventListener("keydown",e=>{if(e.key==" "){e.preventDefault();icono()}})}
+window.COLE={icono,reloj,vista,encaja,flota,cierra,ventana,encima,toca,calla,activa,R,SONIDOS,NSON,CSS,FUENTE,BASE,ico,bo,tic:()=>S,queda,enTexto,abierto:k=>!!HO[k],puedeEncima:"documentPictureInPicture"in window};
 const saca=()=>{for(const k of Object.keys(FL)){if(HO[k])continue;if(k=="s"){const v=()=>COLE_SEC.listo.then(()=>flota("s"));if(window.COLE_SEC)v();else{const s=document.createElement("script");s.src=BASE+"secuencia.js";s.onload=v;document.head.append(s)}}else if(k=="r")flota("r")}};
 if(!document.documentElement.hasAttribute("data-sin-flota"))document.body?saca():addEventListener("DOMContentLoaded",saca);
 })();
