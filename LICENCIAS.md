@@ -15,6 +15,7 @@
 
 - **Mapas de España y de Europa:** contornos y ríos de [Natural Earth](https://www.naturalearthdata.com/), de dominio público. Los ríos cortos y el relieve son dibujos propios.
 - **Códigos QR de Colebot** (`assets/qr.js`): *QRCode for JavaScript*, de Kazuhiko Arase, licencia MIT.
+- **Pictogramas de las palabras en «Para todos»:** de [ARASAAC](https://arasaac.org/). Autor: Sergio Palao. Propiedad: Gobierno de Aragón. Licencia: CC BY-NC-SA. No están en este repositorio: el navegador los pide a ARASAAC cuando el docente los pone, y la hoja lleva la cita al pie. Los pictos de las instrucciones son dibujos propios.
 
 ## Los personajes
 

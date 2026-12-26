@@ -13,7 +13,7 @@ Materiales gratuitos para docentes de Educación Primaria: se abren en el navega
 | Naturales | Vocabulario por ciclos: tarjetas, láminas, juegos y versión para imprimir |
 | Sociales | Mapas de España (comunidades, provincias, ríos y relieve) y de Europa (países, capitales, ríos y montañas), con juego y fichas para imprimir |
 | Plástica | Láminas al estilo de Mondrian, Miró y Vasarely y fichas de artistas |
-| Aula | Ruleta, grupos al azar, turnos y generador de instrumentos de evaluación |
+| Aula | «Para todos» (adapta cualquier examen, ficha o texto según el DUA: pasos separados, pictos, palabras explicadas y tres niveles de ayuda, en papel y en la pizarra con voz), ruleta, grupos al azar, turnos y generador de instrumentos de evaluación |
 | Fuentes | 59 tipografías escolares: Cole Ligada y Cole Imprenta (con pauta, punteadas, con flechas…), para leer, para títulos y para Matemáticas |
 
 ## Fuentes Cole
