@@ -57,6 +57,7 @@ summary{cursor:pointer;font-weight:700}
 .kw{font-size:14px;color:#4a555b;margin-top:6px}
 mark{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
 .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.sel{background:#fff;border-radius:14px;box-shadow:0 0 0 2px var(--ink);padding:9px 16px;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-weight:700}.sel[hidden]{display:none}.sel span{flex:1 1 220px}
 .vacio{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:20px;text-align:center}
 #mas{display:block;margin:14px auto}
 /* proyección */
@@ -112,7 +113,7 @@ body.imp #hoja{display:flex}
 footer{margin-top:40px;padding-top:12px;border-top:1.5px solid var(--ink);font-size:14px}
 a{color:var(--ink)}
 @media(max-width:700px){.fila>.et{min-width:100%}.tx.F{font-size:23px}}
-</style></head><body class="sec-dict"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../../lengua/" aria-current="page">Lengua</a><a href="../../../matematicas/">Matemáticas</a><a href="../../../naturales/">Naturales</a><a href="../../../sociales/">Sociales</a><a href="../../../plastica/">Plástica</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a><a class="lupa" href="../../../recursos/?buscar" aria-label="Buscar en todos los recursos" title="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></g></svg></a></nav><nav class="subnav" aria-label="Dictados"><a href="../../../lengua/dictados/">Portada</a><a href="../../../lengua/dictados/buscador/" aria-current="page">Buscador</a><a href="../../../lengua/dictados/dinamicas/">Dinámicas</a><a href="../../../lengua/dictados/generador/">Generador</a><a href="../../../lengua/dictados/como-usar/">Cómo usarlos</a><a href="../../../lengua/dictados/justificacion/">Justificación</a></nav><main id="contenido"><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../../lengua/">Lengua</a><span>›</span><a href="../../../lengua/dictados/">Dictados</a><span>›</span>Buscador</p>
+</style></head><body class="sec-dict"><a class="saltar" href="#contenido">Saltar al contenido</a><nav class="nav" aria-label="Áreas de Cole"><a href="../../../">Inicio</a><a href="../../../lengua/" aria-current="page">Lengua</a><a href="../../../matematicas/">Matemáticas</a><a href="../../../naturales/">Naturales</a><a href="../../../sociales/">Sociales</a><a href="../../../plastica/">Plástica</a><a href="../../../aula/">Aula</a><a href="../../../fuentes/">Fuentes</a><a class="lupa" href="../../../recursos/?buscar" aria-label="Buscar en todos los recursos" title="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></g></svg></a></nav><nav class="subnav" aria-label="Dictados"><a href="../../../lengua/dictados/">Portada</a><a href="../../../lengua/dictados/buscador/" aria-current="page">Buscador</a><a href="../../../lengua/dictados/por-donde-empiezo/">¿Por dónde empiezo?</a><a href="../../../lengua/dictados/dinamicas/">Dinámicas</a><a href="../../../lengua/dictados/generador/">Generador</a><a href="../../../lengua/dictados/como-usar/">Cómo usarlos</a><a href="../../../lengua/dictados/justificacion/">Justificación</a></nav><main id="contenido"><p class="migas"><a href="../../../">Cole</a><span>›</span><a href="../../../lengua/">Lengua</a><span>›</span><a href="../../../lengua/dictados/">Dictados</a><span>›</span>Buscador</p>
 <h1>Buscador<br>de dictados</h1><div class="sub">756 dictados para toda la Primaria</div>
 <section class="panel" aria-label="Filtros">
 <div class="fila"><span class="et">Buscar</span><input type="search" id="q" aria-label="Buscar una palabra" placeholder="Una palabra del dictado o de sus palabras clave (por ejemplo: bicicleta)"></div>
@@ -126,11 +127,12 @@ a{color:var(--ink)}
 <div class="fila"><span class="et">Palabras</span>de <input type="number" id="wmin" aria-label="Mínimo de palabras" min="0" placeholder="0"> a <input type="number" id="wmax" aria-label="Máximo de palabras" min="0" placeholder="∞">
 <button class="chip" data-w="0-25">Cortos (hasta 25)</button><button class="chip" data-w="26-45">Medios (26–45)</button><button class="chip" data-w="46-999">Largos (más de 45)</button></div>
 <div class="fila"><span class="et">Selección</span><button class="chip" id="fav" aria-pressed="false">★ Mis dictados (<span id="nfav">0</span>)</button><button class="btn sec pq" id="reset">Borrar filtros</button></div>
-<p class="kw" style="margin:0">Pulsa «☆ Guardar» en los dictados que quieras usar (por ejemplo, los del trimestre) y luego «Mis dictados» para verlos juntos. Se guardan en este navegador.</p>
+<p class="kw" style="margin:0">Pulsa «☆ Guardar» en los dictados que quieras usar (por ejemplo, los del trimestre) y luego «Mis dictados» para verlos juntos. Se guardan en este navegador. ¿No sabes cuáles elegir? <a href="../por-donde-empiezo/">Pasa una prueba corta</a> y te lo dice.</p>
 </section>
 <div class="res"><b id="cnt"></b><button class="btn" id="pall">Proyectar estos dictados</button><button class="btn sec" id="azar">Dictado al azar</button></div>
+<p class="sel" id="sel" role="status" hidden><span></span> <button class="btn sec pq" id="selx">Ver todos</button></p>
 <div id="out"></div><button class="btn sec" id="mas">Ver más</button>
-<p class="otros"><a href="../">← Modelos de dictados</a> · <a href="../generador/">Generador de dictados</a> · <a href="../como-usar/">Cómo usarlos</a></p>
+<p class="otros"><a href="../">← Modelos de dictados</a> · <a href="../por-donde-empiezo/">¿Por dónde empiezo?</a> · <a href="../generador/">Generador de dictados</a> · <a href="../como-usar/">Cómo usarlos</a></p>
 <footer><p class="pie1"><a href="../../../sobre-cole/">Sobre Cole</a> · <a href="../../../escribeme/">Escríbeme</a> · <a href="../../../licencias/">Licencias</a> · <a href="../../../privacidad/">Aviso legal y privacidad</a> · <a href="../../../novedades/">Novedades</a> · <a href="https://github.com/emceetea/cole">Repositorio</a></p><p>© 2026 Santiago Expósito Jiménez · Contenidos: Creative Commons BY-NC-SA 4.0 · Fuentes Cole: SIL Open Font License 1.1</p></footer>
 </main><script>document.querySelectorAll(".nav,.subnav").forEach(function(n){var a=n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script>
 <div id="proy" role="dialog" aria-label="Proyección"><div class="pt"><h2 id="ph"></h2><span id="pd" class="tag"></span></div>
@@ -157,7 +159,7 @@ const DIF={F:"Fácil",M:"Medio",D:"Difícil"}, NIV={1:"Primer nivel",2:"Segundo 
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 D.forEach(d=>{d._s=norm(d.t+" "+d.x+" "+d.k.join(" "))});
 let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem("cole-mis-dictados")||"[]"))}catch(e){}
-const st={fav:false,q:"",l:new Set(),f:new Set(),r:new Set(),t:new Set(),wmin:null,wmax:null,modo:"o"};
+const st={fav:false,q:"",l:new Set(),f:new Set(),r:new Set(),t:new Set(),wmin:null,wmax:null,modo:"o",n:null};
 const $=id=>document.getElementById(id);
 function chips(el,items,set,cls){items.forEach(([v,lab])=>{const b=document.createElement("button");b.className="chip "+(cls?v:"");b.textContent=lab;b.setAttribute("aria-pressed","false");
  b.onclick=()=>{set.has(v)?set.delete(v):set.add(v);b.setAttribute("aria-pressed",set.has(v));render()};el.appendChild(b)})}
@@ -175,13 +177,13 @@ document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const[a,z]=b.dat
  st.wmin=on?null:a;st.wmax=on?null:z;$("wmin").value=on?"":a;$("wmax").value=on?"":(z>=999?"":z);if(!on&&z>=999)st.wmax=null;syncW();render()});
 function syncW(){document.querySelectorAll("[data-w]").forEach(b=>{const[a,z]=b.dataset.w.split("-").map(Number);b.setAttribute("aria-pressed",st.wmin===a&&(st.wmax===z||(z>=999&&st.wmax==null)))})}
 $("fav").onclick=()=>{st.fav=!st.fav;$("fav").setAttribute("aria-pressed",st.fav);render()};guardaFav();
-$("reset").onclick=()=>{st.fav=false;$("fav").setAttribute("aria-pressed","false");st.q="";$("q").value="";["l","f","r","t"].forEach(k=>st[k].clear());st.wmin=st.wmax=null;$("wmin").value=$("wmax").value="";
+$("reset").onclick=()=>{st.n=null;$("sel").hidden=true;st.fav=false;$("fav").setAttribute("aria-pressed","false");st.q="";$("q").value="";["l","f","r","t"].forEach(k=>st[k].clear());st.wmin=st.wmax=null;$("wmin").value=$("wmax").value="";
  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));document.querySelectorAll(".lista input").forEach(i=>i.checked=false);render()};
 let res=[],shown=30;
 function guardaFav(){try{localStorage.setItem("cole-mis-dictados",JSON.stringify([...FAV]))}catch(e){}$("nfav").textContent=FAV.size}
 function togFav(n,b){FAV.has(n)?FAV.delete(n):FAV.add(n);guardaFav();b.textContent=FAV.has(n)?"★ Guardado":"☆ Guardar";b.setAttribute("aria-pressed",FAV.has(n));if(st.fav)render()}
 function filt(){const qs=norm(st.q).split(/\s+/).filter(Boolean);
- return D.filter(d=>(!st.fav||FAV.has(d.n))&&(!st.l.size||st.l.has(d.l))&&(!st.f.size||st.f.has(d.f))&&(!st.t.size||st.t.has(d.tm))
+ return D.filter(d=>(!st.n||st.n.has(d.n))&&(!st.fav||FAV.has(d.n))&&(!st.l.size||st.l.has(d.l))&&(!st.f.size||st.f.has(d.f))&&(!st.t.size||st.t.has(d.tm))
   &&(st.wmin==null||d.w>=st.wmin)&&(st.wmax==null||d.w<=st.wmax)
   &&(!st.r.size||(st.modo=="o"?[...st.r].some(r=>d.rr.includes(r)):[...st.r].every(r=>d.rr.includes(r))))
   &&qs.every(w=>d._s.includes(w)))}
@@ -231,6 +233,10 @@ function imprimir(d){const modo=document.querySelector("input[name=hm]:checked")
  hp.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="height:${H}mm">${g}</svg>`;
  const fin=()=>{document.body.classList.remove("imp");removeEventListener("afterprint",fin)};addEventListener("afterprint",fin);
  setTimeout(()=>window.print(),60)}
-{const p=new URLSearchParams(location.search).get("q");if(p){st.q=p;$("q").value=p}}
+{const P=new URLSearchParams(location.search),p=P.get("q"),n=(P.get("n")||"").split(",").map(Number).filter(x=>D.some(d=>d.n==x)),r=(P.get("r")||"").split(",").filter(x=>RN[x]&&!x.startsWith("repaso")),dice=t=>{$("sel").hidden=false;$("sel").firstChild.textContent=t};
+if(p){st.q=p;$("q").value=p}
+if(n.length){st.n=new Set(n);dice(n.length==1?"Este es el dictado que has elegido.":"Estos son los "+st.n.size+" dictados que has elegido.")}
+else if(r.length){r.forEach(x=>{st.r.add(x);const i=$("lr").querySelector('input[value="'+x+'"]');if(i)i.checked=true});dice("Dictados de «"+r.map(x=>RN[x]).join("» y «")+"».")}
+$("selx").onclick=()=>{$("reset").click();history.replaceState(null,"",location.pathname);$("q").focus()}}
 render();
 </script></body></html>
