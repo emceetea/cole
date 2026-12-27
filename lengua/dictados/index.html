@@ -101,7 +101,7 @@ button.btn{font:inherit;font-weight:700;cursor:pointer;border:0}.dia-x{min-heigh
 const $=i=>document.getElementById(i),DIF={F:"fácil",M:"medio",D:"difícil"};
 function hoy(n){const d=new Date(),k=d.getFullYear()*372+d.getMonth()*31+d.getDate();return (k*2654435761>>>0)%n}
 function pinta(rand){const c=D.filter(x=>x.l==niv);cur=rand?c[Math.floor(Math.random()*c.length)]:c[hoy(c.length)];
-$("dia-n").textContent="N.º "+cur.n+" · "+cur.t;$("dia-r").textContent="— "+cur.r+" · "+DIF[cur.f];$("dia-x").textContent=cur.x;$("dia-x").className="dia-x "+cur.f;
+$("dia-n").textContent="N.º "+cur.n+" · "+cur.t;$("dia-r").textContent="— "+cur.r+" · "+DIF[cur.f];$("dia-x").textContent=cur.x.replace(/(\d) (cm|mm|km|kg|ml|min|m|g|l|h|°C|€|%)(?![\wáéíóúüñ])/g,"$1\u00a0$2");$("dia-x").className="dia-x "+cur.f;
 $("dia-p").href="nivel"+niv+"/proyectable-nivel"+niv+".pdf#page="+cur.s}
 fetch("datos.json").then(r=>r.json()).then(j=>{D=j;pinta(false)}).catch(()=>{$("dia-n").textContent="Abre el buscador para ver los dictados."});
 $("dia-niv").onclick=e=>{const b=e.target.closest("button");if(!b||!D)return;niv=+b.dataset.l;document.querySelectorAll("#dia-niv button").forEach(x=>x.setAttribute("aria-pressed",x===b));pinta(false)};
