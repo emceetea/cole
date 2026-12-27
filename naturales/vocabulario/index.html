@@ -784,7 +784,7 @@ function vImprimir(t){
  document.querySelectorAll(".vo-opc input,.vo-opc select").forEach(e=>e.onchange=pinta);$("#po-imp").onclick=()=>window.print();pinta()}
 // ---------- rutas ----------
 function ruta(){{const e=document.getElementById("vo-pg");if(e)e.remove()}JGEN++;document.onkeydown=null;const h=decodeURIComponent(location.hash.slice(1)),q=new URLSearchParams(h.replace(/&rotular$/,"&rotular=1"));
- {const n=q.get("n"),t=q.get("t");if(n&&TEMA[t]&&["v","a","r"].includes(n)){NIVT[t]=n;history.replaceState(null,"","#"+h.replace(/&n=[var]\b/,""))}}   // &n=a: abre el tema en ese nivel
+ {const n=q.get("n"),t=q.get("t");if(["v","a","r"].includes(n)&&(!t||TEMA[t])){(t?[t]:Object.keys(TEMA)).forEach(k=>NIVT[k]=n);history.replaceState(null,"",t?"#"+h.replace(/&n=[var]\b/,""):location.pathname)}}   // &n=a abre el tema en ese nivel; #n=a, todos
  if(VOZ)speechSynthesis.cancel();
  if(q.get("t")&&!q.get("j")&&!h.startsWith("imprimir"))vTema(q.get("t"));
  else if(q.get("p"))vFicha(q.get("p"));

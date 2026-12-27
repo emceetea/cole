@@ -239,6 +239,7 @@ function imprimir(d){const modo=document.querySelector("input[name=hm]:checked")
  setTimeout(()=>window.print(),60)}
 {const P=new URLSearchParams(location.search),p=P.get("q"),n=(P.get("n")||"").split(",").map(Number).filter(x=>D.some(d=>d.n==x)),r=(P.get("r")||"").split(",").filter(x=>RN[x]&&!x.startsWith("repaso")),dice=t=>{$("sel").hidden=false;$("sel").firstChild.textContent=t};
 if(p){st.q=p;$("q").value=p}
+const lv=+P.get("l"),bl=lv&&$("fl").querySelectorAll("button")[lv-1];if(bl){st.l.add(lv);bl.setAttribute("aria-pressed",true)}   // ?l=1, 2 o 3: solo los de ese nivel
 if(n.length){st.n=new Set(n);dice(n.length==1?"Este es el dictado que has elegido.":"Estos son los "+st.n.size+" dictados que has elegido.")}
 else if(r.length){r.forEach(x=>{st.r.add(x);const i=$("lr").querySelector('input[value="'+x+'"]');if(i)i.checked=true});dice("Dictados de «"+r.map(x=>RN[x]).join("» y «")+"».")}
 $("selx").onclick=()=>{$("reset").click();history.replaceState(null,"",location.pathname);$("q").focus()}}
